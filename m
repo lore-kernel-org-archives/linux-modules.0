@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795871701;
-	b=wxXQVMq3J1RflCMiyYiQtfXjWwFc1FFeu7ZddnUPjb6YeLU68ioSJBgtexYHSuEQX9HD
-	 o4cj5SuxGDwQbYGNtta1lYgrw24Axtuv3fh1pjZtoN1l9WJEcYKjkKuX3jK7qodEsL7vA
-	 PcUtDHZSZLBBPaEXOdaevDAq31h85RmY140sqZ9t/Nl755UiPfM7jmrMRYRM2Nlb+7eZq
-	 izp/9hc/Om2uwTeghLnMQdpurIMLCYKn87n6IMIOaSzJ9i5t5pOO9eMMogdTtMLXe6eXO
-	 l+kZUQiQ5HsXEC+TwDoa7kO/0wUwQL3W8Ko4crnU3ke9JYd61Q1spOC2ZB3UrpYILDQ==
+	t=1795944231;
+	b=2pt1qXTecZE48A70DfGY4B46MFVZAJLfmtxGk0w/kXhSZEJg0pf3eHQhY0mK+Uc1GUnX
+	 9RaSxS2wwxcfBmf/uDIQIkr/ueQiZWiCtAjg9T8HRAxanASWeuNctdULYayjoRp3UQ26P
+	 ACzxzlZPTqepBdpBjMUVC5qNm0MIuN9Y0HqJHu0kDHXtrSuA4admCyYDQkhId2oPALncT
+	 8SuWnjkehqiB1vvpN1nwMwqsOTKJnQPh8cJ95hnHesMrf0urzz13hSlgcW+rqugVJ40TI
+	 PnI+1F7vHVwZS3QE5GSkGkA9JVlzKIVHkUf2ojwbVMY4x2I7gy/AZczAP4XitHT9Rvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795871701;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Cy/7D1A0Vq3wd5wE5jIiTq8zayfOAlBLfwbp7nPEwTw=;
-	b=yNr0Uv5rFBdotiLfesB03KLUevvmYeMEo0431N+VbKYGDoQjjKkHW0x1PbKTENVkT299
-	 qQR7qeWRfc2WdK3ls3nYVUorIGERc2+HW8eG1bh089Hyuwv7glZxncqs2tBrjCeUwbBCM
-	 UKn4lqNS7JGOGRim15/n7Q0flP5suGKKVWrV0TvoMKA1NSsNnDcFdhVLPDXzxdsRIpmxv
-	 KRmPWk1VPQfgf3ybU7r0gXLNegugMN+jwncQlz4nhv8M8+HT8kdbIGgvViJGnzCkHSBEo
-	 cqs3/qnaERzBgW1lQ35ZgGRqqZeF+uDc6dx3CiyozNoQgVh6n76VYb86xSuvP+zqgOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944231;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sSMrnY9HprYbu5KsnLLUMj3GAxommnmUtX5/7SDXUrY=;
+	b=wmTgNbjt0+oI/vioSU+RfLZkfTnNFzAdA3eMkP6CzKV8mSsVDAcBz+dEX1WdTTL9h5yb
+	 MwImf0TxhMkd4qLnMNeEeXAXFkSURDefMyk/9dyYq7SnAFviqJPKPd6omL5DbTnhDWidP
+	 ANRSl0gU06buyf+kivCcB6TAw1Dg31r7hwq3lnZIfdVDt8VVpm6rEPhuF+NygZLXIs/p2
+	 aYRAnZmfWpucPBdHXFLNmjuo6rMQp1YdCb22cqT8LZAmWeaFn6EYW/fsqpStmkz3JSoU3
+	 h7xly9RhjbbPSemZS7rS3MU6Zl2OFqKxWuSHO2BD80nG2OHVrSI764RNpprGGULxtKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xQG1G60E;
-	arc=none smtp.remote-ip=95.215.58.110
-Received: from mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rKnnd67N;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD9A606A321
-	for <linux-modules@vger.kernel.org>; Sat, 28 Nov 2026 13:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD9A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC10606A31C;
+	Sun, 29 Nov 2026 09:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC10606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xQG1G60E
-X-Envelope-To: linux-modules@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o+t7kkoM0xPIxADQG4a8tq41KzztOQGyjcQhuoL7Dwo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795871698; v=1; x=1796476498;
- b=xQG1G60EQQwhG98tmJmkPbR9IBrpvG+ERu5vzuawLEd/aMZll3Ml64cz6+MN+hjJS7/UjlXw
- 4G6zXz+2u3DGLp/8dwdZJmdOolEMmSuL9ZDOdtdx8UwxHLx2QxSrEPBoUwywFc2xOXXMl0Bag4i
- JGcjlvSvZcTbBVvu7hqAoZmU=
-X-Envelope-To: linux-modules@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6661fb44f73b8ac2;
-	Sat, 28 Nov 2026 13:14:58 +0000
-X-Mizu-Trace-ID: 6661fb44f73b8ac2
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 28 Nov 2026 13:14:54 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: 958028483@qq.com
-CC: atomlin@atomlin.com, da.gomez@kernel.org, huangchao@kylinos.cn,
- linux-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mcgrof@kernel.org, petr.pavlu@suse.com, samitolvanen@google.com
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rKnnd67N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795944224; bh=sSMrnY9HprYbu5KsnLLUMj3GAxommnmUtX5/7SDXUrY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=rKnnd67NrTp71HY1UXVvVxSCXTtYMkkIHxW4X/QjxmNPl/j2hL4n3V6h11iPPX4MU
+	 5sr6bgEzEgJyNbXgqSTeU72FCOZ/nr1R+iUq4ejEAV9vqIutdoeAM4p8kDU1btblsn
+	 Qd1HxTdtLgSSzBXfphLVniAkiKfvcwbznK9LR2uQ=
+Received: from localhost.localdomain ([220.202.195.191])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 5DD3AE80; Sun, 29 Nov 2026 17:23:29 +0800
+X-QQ-mid: xmsmtpt1795944209t4bke8nk9
+Message-ID: <tencent_205B0E856C6E777084955931404FE5F85B06@qq.com>
+X-QQ-XMAILINFO: NI6TJc3opC6FisRRw4xDOo0k01KR4jhI3DfEG9iEuYAcMQB6cpzK5UAXxtqGn9
+	 FZ7DWg7ESahHXL/xC9lHRswQs/siiwNy/TvxWfmYXG1il9CzKM41lCIyuT0lwoR+w/kII0bnWf8c
+	 q6Fj8xXFGuBVLGi50GiAF7DU/9ey4B1W/SPusNFpPUSN15qeW+rHsi0ZhXavgTQo2ZUHgUyEcJJZ
+	 5BHo1dR/MBBg0amPlPnxwjRGvuY6F6AnOcCePjMYvHJngH5wbh98bvkr2o8ZKClp379p9+EJNfv2
+	 UVqoGwb1Xj9tdggPQ/+SMpK23IdA7mDSO8T1B/pajvtAWuoReQhURp3ABw9sEEsHOmP97nNjTVZA
+	 hPAMAvbzwSR7Xdy6AoUyuZi5/30bUq50OaxcW1s1U70mKccgZyy54MnmSP5mNb3hQBtEJDRq9sdf
+	 1A0xlHjQQ4BfF33QUnwYLzsVCht4ddMEEDJaZVcCzmm4bfVNJV//pO7S2riVzREO09PspKhTO/bR
+	 da/bp1B+aQdWmUGtnkbVEyhmovxoaqXIeHBnkmZzfoLk8bY5HtvfHKCl/DAshS36WEp2smsB9zFs
+	 MdBRV+W+cfGyZlIICXOXloQ0T9PFcNYkPGanfxQj4AdRj+jJt0sVWvzsI3IkTZ0THRJceCrGRa3t
+	 ED0VEinIGvZPusWouGc/IJAaNwKvetLSCfPF7vwvyw7vgxO/xSmkNrqsfVsD9aV9f9UatEy+pbmQ
+	 aGS+dvia2OAqvJB+hWvFh3gTFnaM7e/SqepBlyPjez/aDb8ZtUx4STIEMAZCfD6+HPrtudd4cgsV
+	 0z74w6kutO5bMvjJHTi3ZR+82FkunPlHQWEguTXDC0VNdOuoQN+qZTPgRuTUiTH+MJC0reUABInX
+	 MrnrYkNhRvtIl3o/3t0eLvoYWvHow9WiWLr25nIak6rEzgKCqlqxzj9pMV8QZNnHwniHQZp+gG6p
+	 Fe14rJ7QygGBCFgwokCo0fgsXfsCnuRivlxbqpzMiKXouGKy9a5H59JpPLNSiXAOwRJzeCWF9NPd
+	 r9QSEozxkYtDxp9nW4v5RAbHy3EK1nOassTTkdo7SCDQsvLV9HUZ6Q+Dq+QR+XGIOPfGVxwA==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Chao Huang <958028483@qq.com>
+To: bradley.morgan@linux.dev
+Cc: atomlin@atomlin.com,
+	da.gomez@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	mcgrof@kernel.org,
+	petr.pavlu@suse.com,
+	samitolvanen@google.com,
+	Chao Huang <huangchao@kylinos.cn>
 Subject: Re: [PATCH] module: report why forced module loading is rejected
-In-Reply-To: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
-Message-ID: <5F50ADBD-0DC8-4A40-9EA2-DD39FA51F7E8@linux.dev>
+Date: Sun, 29 Nov 2026 17:22:39 +0800
+X-OQ-MSGID: <20261129092242.16192-1-958028483@qq.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <5F50ADBD-0DC8-4A40-9EA2-DD39FA51F7E8@linux.dev>
+References: <5F50ADBD-0DC8-4A40-9EA2-DD39FA51F7E8@linux.dev>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -64,75 +85,14 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 27 November 2026 03:43:17 GMT, Chao Huang <958028483@qq.com> wrote:
->From: Chao Huang <huangchao@kylinos.cn>
->
->When CONFIG_MODULE_FORCE_LOAD is disabled, try_to_force_load() returns
->-ENOEXEC without logging why the module was rejected. For example, with
->CONFIG_MODVERSIONS enabled, finit_module() with
->MODULE_INIT_IGNORE_MODVERSIONS suppresses the version sections and causes
->the module_layout version check to take this path. Users only see
->"Invalid module format" from insmod, without a diagnostic in the kernel
->log explaining the failure.
->
->Log the module name and the supplied reason, and state that
->CONFIG_MODULE_FORCE_LOAD is not enabled before returning -ENOEXEC. This
->also diagnoses the missing vermagic and exported-symbol version paths
->that use the same helper.
->
->Fixes: 826e4506a0ac ("Make forced module loading optional")
+From: Chao Huang <huangchao@kylinos.cn>
 
-This is correct.
+Thanks for the review and the Reviewed-by!
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+I agree the comment would be a bit redundant, so I’ll leave it out. The error message should make the reason clear.
 
+Thanks!
 
->Signed-off-by: Chao Huang <huangchao@kylinos.cn>
->---
->Testing: rebuilt the x86_64 bzImage and modules with CONFIG_MODVERSIONS=y
->and CONFIG_MODULE_FORCE_LOAD disabled, and booted the patched kernel with:
->
->  vng --run out/arch/x86/boot/bzImage --cpus 2 --memory 2G \
->      --disable-microvm --verbose
->
->A matching test module loaded and unloaded successfully without flags.
->finit_module() with MODULE_INIT_IGNORE_MODVERSIONS,
->MODULE_INIT_IGNORE_VERMAGIC, or both flags failed with ENOEXEC and logged
->the corresponding reason and disabled configuration option. 
->
-> kernel/module/main.c | 2 ++
-> 1 file changed, 2 insertions(+)
->
->diff --git a/kernel/module/main.c b/kernel/module/main.c
->index 34e0204ea37c..010b5d69e50c 100644
->--- a/kernel/module/main.c
->+++ b/kernel/module/main.c
->@@ -1124,6 +1124,8 @@ int try_to_force_load(struct module *mod, const char *reason)
-> 	add_taint_module(mod, TAINT_FORCED_MODULE, LOCKDEP_NOW_UNRELIABLE);
-> 	return 0;
-> #else
-
-Suggestion:
-
-
-/* CONFIG_MODULE_FORCE_LOAD is not
- * enabled, let's just tell the user
- * that it won't forcefully load
- */
-
-I'm aware that's very long, you can shorten down or decline suggestion.
-
->+	pr_err("%s: %s: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
->+	       mod->name, reason);
-> 	return -ENOEXEC;
-> #endif
-> }
->
->base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
->
-
---- Thanks!
