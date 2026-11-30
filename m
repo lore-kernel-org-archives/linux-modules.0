@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055323;
-	b=OqVyk7vrRd5QMFAPaYkBN1o8zr5CD/kM2QeV8AAKTfGiXG694oEzQAuoeb9QFXoED4nm
-	 AcUDGvpej7he2GiRIcsTw0JGrhHNTcwWh4NWjf+wtlem+09oOfP2yrDIiy7n45f5a2TOm
-	 nnLv+nQozp4ItGswv3sils5oJbllbf5CnZdxZbHNC3kY+oI2M1q/h2duT1BIWU3m5kvEm
-	 Vg7ZeRaDoAvTren6FXNjdO5tY1i4Uczlmbgi398uGvIx6660L0sCIpFUcCnF02gPx1OhU
-	 mP9zrKmqQZsvvN9JhiPN0Rh/oYeF2tg4ummmYdjPBU1tY0OALIfKPJmDVGLX/H0+UAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055323;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eNUu9ZkjKluKtQKze42mL+cGZVlwBAlXDgoTClEfHuA=;
-	b=dcyN3fOcv8y/NI/ur5AsIc+/UR1203C5hziee7YGqaV0L+zfPadcnBBPEj7Pe4Ak8TBs
-	 laZPit6rLuozCuWD0f32w2R2GBIYb0kJs5+hXBLbQtgJwza26XsaU/h6fVILe/k+6aRfA
-	 Gy2xJj0FZTcasqTuiwmmvCgwlGOnwLiS3Z6n+WTyUBHDxcJN1KeUdtKGTAx8olw+TjobG
-	 F6SVfkSCHfsndmfFWJ8qcFth9C3a4y7jee7ZOvtSf5ZrGYyRnvd6zO59x97Mj/jK9vGeP
-	 RefHoBMZemiDk5kLqSt1K1ElHsF1JrFZikur4bgNgU2ZKOKSqf3SznYDmuxUNUKPs1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=gYuGEamH;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ooKcLX2T;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058651;
+	b=REQG0spXhyzWNEmjc5+LxNa20qTixDH/mtXVFfY3PG6xtn2N/eWEQLKhtzc1Pvl/LXSx
+	 FmGwfWF6tHd17MMuGVboRT9DGxt46IjVMvftgkVhvaT931hJBaBfUEds0qkIPdI3nPamc
+	 3ztqSmfR1Txy2NbKl5Wi34yEMfFFbmepAg5FBcffeGmhW6ES9Wa+eXeljR6ObiOss92dm
+	 vR0FOBYMtnS+XGJGuRSx5rFCTa0LqXYA06BvTTNFUyH1e33tqNwKHoOPz/zE4phr/ef76
+	 nMnRTN8lIQMjX6iNyvbhRHElMl0dL7rPxb48oTf1Vj0OFiuy0cuQgyhTFY2f2r3L65g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058651;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ib9Cz76xpwXsSJtDuf7+zFaCbQty4vaj54h9RIpez4A=;
+	b=YdLKakpurbkOMc/kmkcUoMncdIE3pBK4VYgK9ZRJ2VKoQIAK6yeGF2JoIRAwNsWNdGqV
+	 3iRtoaVK38jURFTMAxNkPppXvBG6UZq73MTm3PZjuz/rxfG06JG4Te1loD3mNjA2hnCuD
+	 er5HgFkmV3G0Yl1WaKp06KNHPYiz3PP3dSjoyk8fP9Nv9+4W/02q/D0VCS4iNCzHIvkrq
+	 E4NW1W/3UzMIylUWlC1P6ZF4c2ArW6ZvNVfg7KqBhL1hXay7wiXPuT/Z4eJhj39E8cUc2
+	 0TCQHTEoP7zdjBhmapL7biWbtwpMzYsW1BeNRs07PMlvSJBHc7Md6hTsmsAeOykEEPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uks7g9Fa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1D9606A320
-	for <linux-modules@vger.kernel.org>; Mon, 30 Nov 2026 16:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1D9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7655D606A31C
+	for <linux-modules@vger.kernel.org>; Mon, 30 Nov 2026 17:10:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7655D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=gYuGEamH;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ooKcLX2T
-DKIM-Signature: a=rsa-sha256; b=gYuGEamHx3ixOteqzm/I5/4POzvXpnAmFHGYX4u6TZEKVB9BxuD/F/NxtLmmYeJqVJzmmSSk+ZuL0giOXRomKRXPuKw9z/ATbRFeeE867M4ge7xXhEC64WY38QmZcaKqUZzcO0BvK3kmB0wvl55vP2lfswkj/0moiZorcdAJmJ3KO4X4I+fOYK58NYhPd+Ddw3Tjx6Tk83kHybgl0+XAYbfqjv/b5EaUsy7M3drTPk+wqekHilnPeTbsFdEpxd0J5lLijiC7TehN3UmkjBJkkkxuEAPkz9hsmebFCDlbENn64bxxHWIP0CcL5p8X5Xw29h8UEw2ZSIaFE/638ezd9Q==; s=purelymail3; d=atomlin.com; v=1; bh=BYk5RT5KLxBh/MuYEsMm91p5gzy5Skc/CwGBL/Mz+n8=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=ooKcLX2T/LCl4XGVUXmt4fYXAKsZvZigfj1ytEBr5TG4qeDWgvGzV7kveKOuV7Er3AY/14PbBIwEq8LYQL0IWptkhm+2AQFVNww6XWrw65aiKSyXAbR9runlQAGYISZ/a/i+uqPXz8+6I17tFbF0Qo5+/Vjt39Z88S/BPL6yBYCVN+klGVNetcfYXzOpW6S6iJv2Y18C84H+7FfoBJTmEnfmcQblx9t9N19bOfgVRq9y9g52HO7uloOdb42wZcgnQSHEQ0fAu/4DLuqkq8rrPT++Oix5AQbDJ99sLXtNkEzs+6KSkPViNXwdA3OPEStpKeo9ogBLyGVW/58K0URWZw==; s=purelymail3; d=purelymail.com; v=1; bh=BYk5RT5KLxBh/MuYEsMm91p5gzy5Skc/CwGBL/Mz+n8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-modules@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1334232522;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 16:14:48 +0000 (UTC)
-Date: Mon, 30 Nov 2026 11:14:46 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Alejandro Colomar <alx@kernel.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	linux-modules@vger.kernel.org
-Subject: Re: [PATCH] module/kallsyms: Add missing const
-Message-ID: <d6ko5whapuf4zzvj3wuvau4hny7q4hsgxpvxx7tekqsctpv5jr@elhluxkt46sk>
-References: <20c798e8dd466896b3302b1de8b838b037d0b22d.1795629256.git.alx@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uks7g9Fa
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be4716d76fso1079261e87.2
+        for <linux-modules@vger.kernel.org>; Mon, 30 Nov 2026 09:10:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058650; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ArDVGElmZW3gW0csFhE4JW25ux7wB42qvMu5zrbTASo0C1VebPaaGRrfyigcJB/vGr
+         z1Y8OHFQ2T+hh1zlDYl9/GWJITza0O+pknb7DNAkRwQujALjx8gPZRjYJTVhzWqbmyTB
+         ycPt/MmH23EqxuB3ylc1gHxooST4YabUokgu/xsGLARjB52aS6NARPvC/0L++jAJ7QFU
+         qM77h6PRCp9qyGKWeJVF4ucRjP6RbogIzu/Au/7/pntimIm0DbcvLl8twLjQ6DVf7ACl
+         XNA7CYVN1i4r10Z7SynsFNGGEtsai204/PiNXsdyP9ERixQJmTRNNyDzv3TwmEscVR8G
+         m1MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ib9Cz76xpwXsSJtDuf7+zFaCbQty4vaj54h9RIpez4A=;
+        fh=PhGu/gZ1Pw3hj+PpSZjlMQAdnr+N0/WL1FScD9LtmHc=;
+        b=VdjSpylkEjL58Az5CgHN9vhxpeTB3w1A7pr1QFxjKX/W4IVvReNmC2I9WbwnIaCuxJ
+         CDaCS97vu+SPAjDjrZJtXVBbZQ0GDX9UwReOIsS2zdL8g8wO4jm1JE8mH/i2Gl3LniMP
+         jkxmXiR6WD7X4hQwMQ8ccECiqr8u23pc61TaxH09z3zak3FX7ZxKqK3JYagVy8hXpw+O
+         hMqLEBwujSiO5M65b2TwOwCtOHabkriGry3Jq/t+yw9RNqZLryWJvmx7Q6Dt/AW2gH/K
+         aA2BscK+y6P14oR4XOUIfLfRm9WRBUmN7jlMUG7lipneq4su5s7+AjmAMRC9xgUtpV7b
+         zqOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058650; x=1796663450; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ib9Cz76xpwXsSJtDuf7+zFaCbQty4vaj54h9RIpez4A=;
+        b=Uks7g9FaT6OSrb5PAr5iFTFJZk0M8VGJHxamTC4cTunhJYDfKwgayayXL76HKdguXA
+         pK4q+JEuxfsejdPsm2AkSH3/hxh/8F+kMdeIBOVIq4rXAFsyWfqOjfTTQUYvp3aVWE46
+         VJWpisa1HzQVaGk+plrOYnFCZierdNNbrC1x8pHF8WgUE72c2c7TDMt/snECFUcmaPvI
+         jig5n2dH25Wy1NTCbJ/C/e0Ic9KSIKgZuAfAgmpJfDC/xoBI6tlfNfdq2j9uxTsLdT5o
+         Je9/61mGeysZKMLzuZlpwX9ZVfEe30wbIqgEP++FfqhGzdS+J+yPS8T7AfZzztRNreCz
+         hl1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058650; x=1796663450;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ib9Cz76xpwXsSJtDuf7+zFaCbQty4vaj54h9RIpez4A=;
+        b=yecQIFa0hBlCElr7OaI85K8fZn1MaOJh8n9JvbvHSSzseKtaue28It0t4TvKoA/1ig
+         rFI+Enkl44WqzcsmxT72fsYg6W/8J/rnCzTDIZE55/MNp1BLNVmfGMkBHoM30oY5C5uz
+         LdRhzmox6ahrEn1Enu7s9xMp2UERJwHllG0KwlDB8WiYaqzPXz5uqiJlD9c+6dbSHLcP
+         h/3mQqI1tQx0o0II+HlUHGm/BUhF9GMyD8nfRJuAvJ1aDTPEtj7P737AWw+TXzcUIwMs
+         firPwZB9n9Ur/3ORaefmKJByebRoW2DKC++VPOFu9j+EcMgDfBQAHoMao4kcom6Ya1yz
+         yolA==
+X-Forwarded-Encrypted: i=1; AL+hErEIQRnDOfBkhuSpsCaJVwh6ftM5H9bqhywOWZvxTCgM4pGJhILoQPMFgQpsqiiuvL0ROhyz9Mq2d9hKfhXR@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yDmjXh6VqM/D/q+hfM0kZi2WkRlKHFIV6PA5uA+/750gZuK6S
+	VyN9ksLC5F3afXocuNNBrkf1qf+6SbBVWAD4eVnpT5Crbaqt6ZEI9mknfwdZ0VY68y2LIvxKPx8
+	5FmoihwqAfFTftqB+Si7EyP3qPtWMVsE=
+X-Gm-Gg: AZFdTZduHD1U/x3OYNYZqbEY/JhTRy50WkjMa7vCncYmsbCoL3BfzOlX/J7qU1Of054
+	hkTSiXhkdpFxRoNlMsNUIgDf7/bwtIkjHWWrP9932TEJkfL8x2QJ3B4paYeJIasSCJGke1x/1js
+	wggvB6MJLaYugPPIJG4kpssq3T4/ClGQlB9o6JJweiq/od0zBfpokiKiIMHZlm4HO89WZmcw0tL
+	w894WEufh+xFitJijTnDX2I7GMKJvGi2K3/aigN1ICFQu97dBxlr1JMj3fnb9Cxm2S5J3KLqD9a
+	0bXNqiARGiWD4GJfSU2Hl9luLxNWIxfXhd9WJPGdIzN1SudbSbSscE6zxQPimye+TqzIUI/Xxx+
+	bx+WDM1OmJ+ic7AC9t+PqNwOAIDb2DNDapyqBd6HDYc6Q7nR+w9J38fzcsH5/L2v9nP3FMSSUbu
+	NAKaJ9F+sSn1EI7rtdcG2ivn+iOU2DngT+PCoYzObiUeCiT93PEfP16OMnTESLO5PxcnTNWFzdH
+	BNgxyJ39m5oOf1TLGlTsJxS1VRyPpFGzq41QLV0iUgqLIEeni6i8xyD8AGJ79d/0AEvH3hj
+X-Received: by 2002:a05:6512:1394:b0:5c0:da9:407b with SMTP id
+ 2adb3069b0e04-5c1bc8722ffmr12456636e87.5.1796058649673; Mon, 30 Nov 2026
+ 09:10:49 -0800 (PST)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,48 +106,46 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20c798e8dd466896b3302b1de8b838b037d0b22d.1795629256.git.alx@kernel.org>
+References: <20261112121512.1670347-1-gprocida@google.com> <20261112121512.1670347-4-gprocida@google.com>
+In-Reply-To: <20261112121512.1670347-4-gprocida@google.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 30 Nov 2026 18:10:37 +0100
+X-Gm-Features: Aa3M54qHQq6HyEPFTV8b7jLcKEuDy0VL9UzOUOX7s_j8Fk3JEjleig9gLy6mn8s
+Message-ID: <CANiq72m3X0j+tu8rX7fDhcPYHA+9e3jyvHeyj801Hf5m43KeUA@mail.gmail.com>
+Subject: Re: [PATCH v5 3/4] gpu: nova-core: convert nova_core_exports.c to assembly
+To: Giuliano Procida <gprocida@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org, 
+	Alice Ryhl <aliceryhl@google.com>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	linux-modules@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>, 
+	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 06:55:31PM +0100, Alejandro Colomar wrote:
-> This pointer is derived from other const pointers.
-> 
-> Signed-off-by: Alejandro Colomar <alx@kernel.org>
-> ---
-> 
-> Hi,
-> 
-> This was found when changing some <linux/string.h> APIs to preserve the
-> const qualifier in the return type.
-> 
-> 
-> Have a lovely night!
-> Alex
-> 
->  kernel/module/kallsyms.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-> index 1ff8ce857d92..65537faeb2df 100644
-> --- a/kernel/module/kallsyms.c
-> +++ b/kernel/module/kallsyms.c
-> @@ -425,7 +425,7 @@ static unsigned long __find_kallsyms_symbol_value(struct module *mod, const char
->  static unsigned long __module_kallsyms_lookup_name(const char *name)
->  {
->  	struct module *mod;
-> -	char *colon;
-> +	const char *colon;
->  
->  	colon = strnchr(name, MODULE_NAME_LEN, ':');
->  	if (colon) {
-> -- 
-> 2.55.0
-> 
+On Thu, Nov 12, 2026 at 1:15=E2=80=AFPM Giuliano Procida <gprocida@google.c=
+om> wrote:
+>
+> Convert `nova_core_exports.c` to `nova_core_exports.S`, emit
+> `EXPORT_SYMBOL_GPL(sym)` directly in `exports_nova_core_generated.h`
 
-Thank you Alejandro.
+With GCC, `X86_KERNEL_IBT=3Dn` and `NOVA_CORE` without `DRM_NOVA`, I see:
 
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
+    drivers/gpu/nova-core/nova_core_exports.o: error: objtool: no .symtab
 
--- 
-Aaron Tomlin
+The export list is empty in that case, GNU as does not write a symbol
+table for an empty file, and objtool rejects such an object since
+commit 4ed9d82bf5b2 ("objtool: Speed up SHT_GROUP reindexing") -- any
+empty `.S` would.
+
+Cc'ing Josh and Peter: is that intended? `read_symbols()` still has a
+comment saying that a missing symbol table is possible for an empty
+`.o`.
+
+Cheers,
+Miguel
