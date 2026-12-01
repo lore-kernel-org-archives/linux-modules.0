@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121607;
-	b=PTVrP/+xPEhVGP5PF5AiMuwwSlSgnyrroXYg2DT1Pt6flZu4EOUkEt27XGNVKjDYEvz+
-	 gCCNKar2foa2zrnYi89G6IzlSO/fhqM7Voap3iH+sGJf45wqdJeHn0zI65fMMeSQQNmBh
-	 HlYUxA3noRcPGzt0VEzfpLsOeH9YQXVP3biBIaGBfMk1ZSDZJloxmsMOpJHaATobPI+3e
-	 osOqUEGU4AGqVD0llJxwz1m9BeIcxns6oQG4XCXfLsYwLSbuanw51HyrVdeqebmPyZGsD
-	 +gEqqAabuNsrbJT/eTEVyzNPX+WtIB0BtHnLj8xVAO9OYHDkwebigedUhN/pjpvtgbQ==
+	t=1796123118;
+	b=dHF0d2o1zcuur/ixwPbsbHPKYFHSbRzDcOqhTDjjbhkutHqntMrcDLOxINUpPK1OOg9/
+	 6ihgqf4dB6VGs/VJqe+aBYa/9zRaaCk+NFWvLREpx3/FWNuarA9Mu3ni86DpR+f9G59oL
+	 tK0cQcZrc4xzCO3MDNd5AziZ2Wqy55WGb5WY8RPwuEsm75pSJuAYqf1fShEwFWiUW9KFd
+	 Lvlhfn4rRisMARx2QTed84nYOVY6lwhkafhuNAW0vGUksB43FtwQBnlZhaEzamLF+ygKT
+	 pgkK5YKOTpATIIOWlYNW31ZZNZyBiB1+c/GH91joXyFjH6+6woxjpjG/nsjriIx56bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121607;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fzp7MkRjqoN4KhxfAbhCPXOdgO8Zr4Fs9SB4tvjX6qQ=;
-	b=aoPwGPoghejID3afd+q6fAniJKg5WcHyYtKcc5RPos8jVagZZgKxX+OUPG7sR49W5sy6
-	 N9qDNuT6ejbrf2CcFCq5HmH5bKApYgveyxPJ2w0x4vIIU4+xt2DCPw8Yxxky8ajtWIytn
-	 mlzKiBAhR3L3wrPqwXU100+j0miv5nf+OpjfzcRhAf4c+dj+adZniJG5gs8WGaGOPTQew
-	 fd4gLWA3WFzeP+f1VtN54qNTg/J2ToGAx8OlTYwPghJ09f6wuDcY3Qsp2B78fLscsJBSV
-	 nZNn8OO4mvbjEdlc0vJjkoOzYPrh+5/lNPf+LbsEMOsISX38FDSnx6rgghZVqvVveuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123118;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=e/MsVkHXlPD6wJ6b07jv11V4Y1MxBw2qy2EwRb4fU/Q=;
+	b=QY17M3snfEarv31dGu6YjqIkFLbcuE81C54wIRQ+HkC+JYTfzKeOMRRC5N5vCYuWD7Hk
+	 yCai1f/lzoGdQJABH5w8TSVrUWr5k36phszFGpzF4eB4lyjTqv9wK7vUq5v7BY0V5wikf
+	 ykNSEONjS0tPP/z3qn53G1UWzc8WECcNOj4S19g9rdDUbmYOUdhMAo6+4Tv5YVpljTbNc
+	 JKTDRtzDN1XUhRCqurNlBpmnUZtljHVINpAgpZXSwL/m8njdztQrIAE/nT5UQUM/Ui/Ok
+	 /09wQPQfnOLxAIznSUkX6DpvqIYv5ZofYHv5vofJJIrpqlf7/dj/UYkJgazXfUGIY1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YqegDem7;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN1JKzC3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C64606A320;
-	Tue,  1 Dec 2026 10:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C64606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6F8606A31A;
+	Tue,  1 Dec 2026 11:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YqegDem7
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AZ1h61729171;
-	Tue, 1 Dec 2026 10:39:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=fzp7MkRjqoN4KhxfAbhCPXOdgO8Zr4Fs9SB4tvjX6
-	qQ=; b=YqegDem7elr/kX/mHWO1qgEiT/pvTEcNaRXQcpP0t1igx/aXlKNvXbuJG
-	0U9WqRYEWzdI6uEtpCx2+3Uj7asovdlKDsAPJJQqTckFVXetleXmsi4vEneBLXLh
-	K34Cfxd0X+5CgVEVr4xbQ7Wtw3TZVv5Zy9Ltym90x4AsHrWEmvu6S+6ytiaVSEcT
-	n0q6Gtp8bcc9DXawpU3PqicVt57VVjlgS/yXU3eg7KfFM+1GgBuP/Mgv66HI4s7p
-	+RvB5GjRvZAOiWx9b8tKQbF3vW0eIAm04uvqWMphviIEFlZeJk/KjHhr9zrzKXZ7
-	byKW2NVZe2+Kb5sNm4x7i8PCmLm9A==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3v9n7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:39:58 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYJ7p1470528;
-	Tue, 1 Dec 2026 10:39:57 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w0334-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:39:57 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1AduJl12845602
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 10:39:56 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7547F58060;
-	Tue,  1 Dec 2026 10:39:56 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1271458059;
-	Tue,  1 Dec 2026 10:39:56 +0000 (GMT)
-Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  1 Dec 2026 10:39:56 +0000 (GMT)
-Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 56341)
-	id 9B4F1162999; Tue, 01 Dec 2026 11:39:54 +0100 (CET)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-        samitolvanen@google.com, atomlin@atomlin.com
-Cc: linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-s390@vger.kernel.org, pasic@linux.ibm.com, wintera@linux.ibm.com,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>
-Subject: [PATCH v2] module: drain external refs before freeing a failed-init module
-Date: Tue,  1 Dec 2026 11:39:22 +0100
-Message-ID: <20261201103922.1480284-1-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN1JKzC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F29F1F0089C;
+	Tue,  1 Dec 2026 11:05:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796123117;
+	bh=e/MsVkHXlPD6wJ6b07jv11V4Y1MxBw2qy2EwRb4fU/Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lN1JKzC3yvYpvBB8I+rXVqjIMNRTJ59KIDIwRHXsh9GSFiG10Sd6eZbLS7eH+0AY0
+	 EJqrJRi5n5ksAZBgK2phUi1zXv3VUK5PmKlYLp2rD8889cwlEnhS+QsvY8D0EV7XNx
+	 pkDMR7a7jXY4j4oTrdChphCkeTOYTUZvh1+qkInq1p7GWUz46PWhbFEPW5tjieG5FV
+	 7N+/+rFuxl95GGkmShqt4etigEtxMeIKhiLg57+X3zAAixnq6HCqFO/6SCoTrERBkj
+	 Ap7no2kIxuclBJIUanfrkZRtqItAD5gdvAW5L/tFstgpczUxWNHy8d5lAWH0gZJBGC
+	 WxnXLHUNHMrdw==
+Message-ID: <sashiko-outbox-243122@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] module: drain external refs before freeing a
+ failed-init module
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mahanta Jambigi" <mjambigi@linux.ibm.com>
+Cc: linux-modules@vger.kernel.org, linux-s390@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261201103922.1480284-1-mjambigi@linux.ibm.com>
+References: <20261201103922.1480284-1-mjambigi@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 11:05:16 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -93,266 +61,211 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX4y68+yWhwAz9
- lU6Ef4TcRLBJ2MY9ODeswyHk5hWTPJEFhtoXnAdX1DJ183XU9Yda1+uLs/AzbPZ0W/Mz44g3Qow
- dU/BvDw/tPV0D/FRPWFkLitJNyX3Eck=
-X-Proofpoint-ORIG-GUID: FUFpVjXT00NOdq9WWnR87BoCB9SDakZq
-X-Proofpoint-GUID: sFirHauU6sQOEUiR6KhmDG0EsXPifymR
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0ea3fe cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=nbrXC89k-Zn08c6dyHkA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX2gtYXMRWIZKA
- NY0dFkEerL1tUzG1irQT/9QqtZh2yO+nGuvrruxFwYD4DUz1eIQjF1/eW9jyMfGLhVThc4eGJ2T
- cD6O7RtQdgs3kOoP0QHfzE8UzL2Yw1jpKinwlh5Kee7jKspF735AjGwGeFj/CWxhGfFOSlaS2Et
- qbT8h3aH7Yvd6AbiCkCzpz/3UEQ4coZilLFPwHFdH+kdU8sA3ig8vz7uXa8g1oyDUS4IpANmkDr
- uxDBoYOuvI2mFPaDXLoYQBoS7u/L4peBzZgLRHOuEqclKcSCYE8kkepzSM5kxkwEMi9GzRR0BX5
- RnCrp407vInHiV0w5+hw5KM/oqstd5lu6jw3ksR5IdIdjlHrL4D/qWGbJpHbTBxz0JFQAblNvYf
- 1C0rDIxBLPlsWUgAbeARd1yS7zVChkT396ECOqUXqpgRCuhbYctFWlP/ZYA+sKuGM7SJwaEth0y
- i0p/pIYi+a1ZO61CEwQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010042
 
-When a module's __init makes it externally reachable and a later __init
-step fails, do_init_module() frees the module while callers that entered
-through that interface and called try_module_get() may still be running
-module code. The normal unload path in try_stop_module() refuses to
-proceed while references are held; the init-failure path has no such
-check.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] module: premature MODULE_STATE_GOING teardown before draining
+  refs in do_init_module()
+- [Medium] module: use-after-free in module_put() calling
+  trace_module_put() after final put
+- [Medium] module: premature module_wq wakeup and idempotent_complete()
+  in do_init_module()
+- [Medium] module: invalid wait context in module_put() waking
+  spinlock_t module_refs_wq
+--
 
-Drop the base reference so no new reference can be taken, then wait for
-the remaining ones to be put before calling free_module(). Duplicate and
-idempotent loads of the failed module are released first, so they are
-not blocked behind the wait.
+commit 519bf26934925ffafd7a4badb1b58d2efcf6b1ce
+Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-The wait is not interruptible and has no timeout. A reference that is
-never put keeps the module in MODULE_STATE_GOING and the loading task
-waiting, which the hung task detector reports.
+module: drain external refs before freeing a failed-init module
 
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
----
-Link: https://lore.kernel.org/all/5dc1fe2b-289e-4786-b9e9-e181dda8d4e9@linux.ibm.com/
-      [RFC] module: init-failure path can free a module with live
-      try_module_get() users
+When module initialization fails in do_init_module(), this commit drops
+MODULE_REF_BASE and waits on module_refs_wq for external module references
+to drain before calling free_module(), after waking module_wq and completing
+idempotent loads.
 
-Changes in v2:
-- Use a global wait queue instead of a completion in struct module. The
-  new wake-up path in module_put() touches no module memory, so it
-  cannot race with free_module() reached through delete_module().
-- Drop the base reference and wait on the raw count. try_module_get()
-  then fails once the count reaches zero, so a racing getter cannot
-  resurrect the module, and module_put() wakes only on the last
-  reference. module_refcount() reports one less than the held
-  references until the module is freed.
-- Release duplicate and idempotent loads before the wait, and keep the
-  trailing module_wq wake-up so a loader that finds the module UNFORMED
-  during free_module() is not left asleep.
-- Make idempotent_complete() a no-op on the second call for the same
-  request, so entries from a newer finit_module() during the wait are
-  left alone.
-- Run the wait after the GOING notifier chain, so a consumer that a
-  notifier tears down drops its reference before the loader blocks on
-  it.
-- A load of the same name that starts during the wait now fails with
-  -EBUSY instead of blocking; callers retry it.
-- No change to ref_module(): strong_try_module_get() already refuses
-  MODULE_STATE_COMING, so a failed init cannot be pinned through a
-  module dependency.
-- Without CONFIG_MODULE_UNLOAD there are no reference counts and nothing
-  to drain; the wait is compiled out. The wait is not interruptible,
-  since after the base reference is gone nothing else can free the
-  module.
+Link: https://lore.kernel.org/all/5dc1fe2b-289e-4786-b9e9-e181dda8d4e9@linu=
+x.ibm.com/
 
- kernel/module/main.c |   64 +++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 57 insertions(+), 7 deletions(-)
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index b405ba5fccb6b..02e789f1aef7d 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -660,6 +660,12 @@ EXPORT_TRACEPOINT_SYMBOL(module_get);
+>  /* MODULE_REF_BASE is the base reference count by kmodule loader. */
+>  #define MODULE_REF_BASE	1
+> =20
+> +/*
+> + * Wait queue for a failed init that is draining the references taken
+> + * by other tasks before the module can be freed.
+> + */
+> +static DECLARE_WAIT_QUEUE_HEAD(module_refs_wq);
+> +
+>  /* Init the unload section of the module. */
+>  static int module_unload_init(struct module *mod)
+>  {
+> @@ -969,6 +975,13 @@ void module_put(struct module *module)
+>  		ret =3D atomic_dec_if_positive(&module->refcnt);
+>  		WARN_ON(ret < 0);	/* Failed to put refcount */
+>  		trace_module_put(module, _RET_IP_);
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..b3c301790d5d 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -659,6 +659,12 @@ EXPORT_TRACEPOINT_SYMBOL(module_get);
- /* MODULE_REF_BASE is the base reference count by kmodule loader. */
- #define MODULE_REF_BASE	1
- 
-+/*
-+ * Wait queue for a failed init that is draining the references taken
-+ * by other tasks before the module can be freed.
-+ */
-+static DECLARE_WAIT_QUEUE_HEAD(module_refs_wq);
-+
- /* Init the unload section of the module. */
- static int module_unload_init(struct module *mod)
- {
-@@ -968,6 +974,13 @@ void module_put(struct module *module)
- 		ret = atomic_dec_if_positive(&module->refcnt);
- 		WARN_ON(ret < 0);	/* Failed to put refcount */
- 		trace_module_put(module, _RET_IP_);
-+		/*
-+		 * Zero is only reached once the base reference has been
-+		 * dropped by a failed init, which then waits for the last
-+		 * reference to go.
-+		 */
-+		if (!ret)
-+			wake_up_all(&module_refs_wq);
- 	}
- }
- EXPORT_SYMBOL(module_put);
-@@ -3095,13 +3108,17 @@ void flush_module_init_free_work(void)
- static bool async_probe;
- module_param(async_probe, bool, 0644);
- 
-+struct idempotent;
-+
-+static int idempotent_complete(struct idempotent *u, int ret);
-+
- /*
-  * This is where the real work happens.
-  *
-  * Keep it uninlined to provide a reliable breakpoint target, e.g. for the gdb
-  * helper command 'lx-symbols'.
-  */
--static noinline int do_init_module(struct module *mod)
-+static noinline int do_init_module(struct module *mod, struct idempotent *idem)
- {
- 	int ret = 0;
- 	struct mod_initfree *freeinit;
-@@ -3233,6 +3250,28 @@ static noinline int do_init_module(struct module *mod)
- 				     MODULE_STATE_GOING, mod);
- 	klp_module_going(mod);
- 	ftrace_release_mod(mod);
-+
-+	/*
-+	 * Release duplicate and idempotent loads before waiting below, so
-+	 * a failed init delays only the task that ran it.
-+	 */
-+	wake_up_all(&module_wq);
-+	if (idem)
-+		idempotent_complete(idem, ret);
-+
-+#ifdef CONFIG_MODULE_UNLOAD
-+	/*
-+	 * Dropping the base reference gates new references: once the count
-+	 * reaches zero, try_module_get() fails. Wait for the remaining
-+	 * references to go before the module memory is freed. Until then
-+	 * module_refcount() reports one less than the references held.
-+	 *
-+	 * A negative count means the module dropped a reference it never
-+	 * took; puts are no-ops on it, so waiting for it would never end.
-+	 */
-+	if (atomic_sub_return(MODULE_REF_BASE, &mod->refcnt) > 0)
-+		wait_event(module_refs_wq, atomic_read(&mod->refcnt) <= 0);
-+#endif
- 	free_module(mod);
- 	wake_up_all(&module_wq);
- 
-@@ -3450,7 +3489,7 @@ static int early_mod_check(struct load_info *info, int flags)
-  * zero, and we rely on this for optional sections.
-  */
- static int load_module(struct load_info *info, const char __user *uargs,
--		       int flags)
-+		       int flags, struct idempotent *idem)
- {
- 	struct module *mod;
- 	bool module_allocated = false;
-@@ -3610,7 +3649,7 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	/* Done! */
- 	trace_module_load(mod);
- 
--	return do_init_module(mod);
-+	return do_init_module(mod, idem);
- 
-  livepatch_cleanup:
- 	if (is_livepatch_module(mod))
-@@ -3687,7 +3726,7 @@ SYSCALL_DEFINE3(init_module, void __user *, umod,
- 		return err;
- 	}
- 
--	return load_module(&info, uargs, 0);
-+	return load_module(&info, uargs, 0, NULL);
- }
- 
- struct idempotent {
-@@ -3695,6 +3734,7 @@ struct idempotent {
- 	struct hlist_node entry;
- 	struct completion complete;
- 	int ret;
-+	bool completed;
- };
- 
- #define IDEM_HASH_BITS 8
-@@ -3710,6 +3750,7 @@ static bool idempotent(struct idempotent *u, const void *cookie)
- 
- 	u->ret = -EINTR;
- 	u->cookie = cookie;
-+	u->completed = false;
- 	init_completion(&u->complete);
- 
- 	spin_lock(&idem_lock);
-@@ -3731,6 +3772,9 @@ static bool idempotent(struct idempotent *u, const void *cookie)
-  * up completing the operation. We now need to walk the list,
-  * remove everybody - which includes ourselves - fill in the return
-  * value, and then complete the operation.
-+ *
-+ * Only the first call for a request walks the list, so entries of a
-+ * newer request for the same file are left alone.
-  */
- static int idempotent_complete(struct idempotent *u, int ret)
- {
-@@ -3741,6 +3785,10 @@ static int idempotent_complete(struct idempotent *u, int ret)
- 	struct idempotent *pos;
- 
- 	spin_lock(&idem_lock);
-+	if (u->completed)
-+		goto out;
-+	u->completed = true;
-+
- 	hlist_for_each_entry_safe(pos, next, head, entry) {
- 		if (pos->cookie != cookie)
- 			continue;
-@@ -3748,6 +3796,7 @@ static int idempotent_complete(struct idempotent *u, int ret)
- 		pos->ret = ret;
- 		complete(&pos->complete);
- 	}
-+out:
- 	spin_unlock(&idem_lock);
- 	return ret;
- }
-@@ -3774,7 +3823,8 @@ static int idempotent_wait_for_completion(struct idempotent *u)
- 	return u->ret;
- }
- 
--static int init_module_from_file(struct file *f, const char __user * uargs, int flags)
-+static int init_module_from_file(struct file *f, const char __user *uargs, int flags,
-+				 struct idempotent *idem)
- {
- 	bool compressed = !!(flags & MODULE_INIT_COMPRESSED_FILE);
- 	struct load_info info = { };
-@@ -3810,7 +3860,7 @@ static int init_module_from_file(struct file *f, const char __user * uargs, int
- 		info.len = len;
- 	}
- 
--	return load_module(&info, uargs, flags);
-+	return load_module(&info, uargs, flags, idem);
- }
- 
- static int idempotent_init_module(struct file *f, const char __user * uargs, int flags)
-@@ -3822,7 +3872,7 @@ static int idempotent_init_module(struct file *f, const char __user * uargs, int
- 
- 	/* Are we the winners of the race and get to do this? */
- 	if (!idempotent(&idem, file_inode(f))) {
--		int ret = init_module_from_file(f, uargs, flags);
-+		int ret = init_module_from_file(f, uargs, flags, &idem);
- 		return idempotent_complete(&idem, ret);
- 	}
- 
+[Severity: Medium]
+Can trace_module_put() dereference module after free_module() has already
+freed it?
+
+CPU0 (failing loader)             CPU1 (external caller)
+do_init_module()
+  ...
+  atomic_sub_return(MODULE_REF_BASE,
+                    &mod->refcnt)
+                                  module_put(mod)
+                                    atomic_dec_if_positive(&mod->refcnt)
+                                    <preempted>
+  wait_event(module_refs_wq,
+             atomic_read(&mod->refcnt) <=3D 0)
+  free_module(mod)
+    ...
+    free_mod_mem(mod)
+                                    trace_module_put(mod, _RET_IP_)
+                                      mod->name  <-- use-after-free
+
+Once atomic_dec_if_positive() drops the last reference, do_init_module() can
+see mod->refcnt =3D=3D 0 and run free_module() to completion without waitin=
+g for
+wake_up_all().  If CPU1 is preempted before entering the tracepoint's RCU
+read-side section, synchronize_rcu() in free_module() does not wait for it,
+and trace_module_put() reads mod->name and mod->refcnt from unmapped module
+memory.
+
+> +		/*
+> +		 * Zero is only reached once the base reference has been
+> +		 * dropped by a failed init, which then waits for the last
+> +		 * reference to go.
+> +		 */
+> +		if (!ret)
+> +			wake_up_all(&module_refs_wq);
+>  	}
+>  }
+>  EXPORT_SYMBOL(module_put);
+
+[Severity: Medium]
+Does calling wake_up_all(&module_refs_wq) from module_put() violate lock
+nesting rules when a reference is dropped under a raw_spinlock_t?
+
+module_refs_wq is a regular wait_queue_head_t protected by a spinlock_t,
+which is a sleeping lock on PREEMPT_RT.  Callers such as
+clockevents_exchange_device() and clockevents_replace() invoke
+module_put(dev->owner) while holding raw_spin_lock(&clockevents_lock) with
+interrupts disabled (including from __clockevents_unbind() in hardirq IPI
+context).  If the last reference is dropped in that context after
+MODULE_REF_BASE has been subtracted, waking module_refs_wq acquires a
+spinlock_t inside a raw_spinlock_t, triggering a lockdep
+PROVE_RAW_LOCK_NESTING splat and sleeping in atomic context on PREEMPT_RT.
+
+[ ... ]
+
+> @@ -3234,6 +3251,28 @@ static noinline int do_init_module(struct module *=
+mod)
+>  				     MODULE_STATE_GOING, mod);
+>  	klp_module_going(mod);
+>  	ftrace_release_mod(mod);
+> +
+> +	/*
+> +	 * Release duplicate and idempotent loads before waiting below, so
+> +	 * a failed init delays only the task that ran it.
+> +	 */
+> +	wake_up_all(&module_wq);
+> +	if (idem)
+> +		idempotent_complete(idem, ret);
+
+[Severity: Medium]
+Does waking module_wq and completing idempotent requests before
+free_module() break concurrent symbol resolution and retries?
+
+At this point mod is still linked on the modules list in MODULE_STATE_GOING
+and its sysfs directory is still present:
+
+1. If another module load is waiting in resolve_symbol_wait() for a weak
+   (STB_WEAK) symbol exported by mod, waking module_wq while mod is in
+   MODULE_STATE_GOING causes find_symbol() to find mod and ref_module() ->
+   strong_try_module_get() to return -ENOENT.  resolve_symbol_wait() then
+   returns ERR_PTR(-ENOENT) instead of NULL, which bypasses the weak-symbol
+   fallback in simplify_symbols() and fails the dependent module load with
+   -ENOENT.
+
+2. Completing idem unhashes and returns concurrent idempotent finit_module()
+   callers to userspace before free_module() tears down /sys/module/<mod>
+   and unlinks mod from modules (even when no external references are held
+   and wait_event() does not sleep).  An immediate retry from userspace is
+   no longer coalesced by idempotent(), enters
+   module_patient_check_exists(), finds mod still on the list, and fails
+   with -EBUSY.
+
+> +
+> +#ifdef CONFIG_MODULE_UNLOAD
+> +	/*
+> +	 * Dropping the base reference gates new references: once the count
+> +	 * reaches zero, try_module_get() fails. Wait for the remaining
+> +	 * references to go before the module memory is freed. Until then
+> +	 * module_refcount() reports one less than the references held.
+> +	 *
+> +	 * A negative count means the module dropped a reference it never
+> +	 * took; puts are no-ops on it, so waiting for it would never end.
+> +	 */
+> +	if (atomic_sub_return(MODULE_REF_BASE, &mod->refcnt) > 0)
+> +		wait_event(module_refs_wq, atomic_read(&mod->refcnt) <=3D 0);
+> +#endif
+>  	free_module(mod);
+>  	wake_up_all(&module_wq);
+
+[Severity: High]
+Should MODULE_REF_BASE be dropped and external references drained before
+running the MODULE_STATE_GOING notifier chain, klp_module_going(), and
+ftrace_release_mod()?
+
+In delete_module(), try_stop_module() drops MODULE_REF_BASE and ensures no
+external references remain before MODULE_STATE_GOING teardown runs, so
+GOING handlers assume no task is executing inside the module anymore.  In
+do_init_module(), running that teardown while callers holding
+try_module_get() are still executing module code breaks several consumers:
+
+- kprobes_module_callback() calls kill_kprobe(), which assumes no thread can
+  reach the probed function and calls arch_remove_kprobe() to free
+  p->ainsn.insn and set it to NULL without disarming the breakpoint in
+  module text:
+
+kernel/kprobes.c:kill_kprobe() {
+	...
+	/*
+	 * Here, we can remove insn_slot safely, because no thread calls
+	 * the original probed function (which will be freed soon) any more.
+	 */
+	arch_remove_kprobe(p);
+	...
+}
+
+  If the active try_module_get() caller hits that kprobe before calling
+  module_put(), single-stepping jumps to NULL or freed slot memory and
+  crashes the kernel.
+
+- srcu_module_going() calls cleanup_srcu_struct() and free_percpu(ssp->sda)
+  on the module's static srcu_struct instances while active module code may
+  still be in an SRCU read-side critical section, either hitting
+  WARN_ON(srcu_readers_active(ssp)) and leaking ssp->sda or causing a
+  per-CPU use-after-free.
+
+- klp_module_going() unpatches the module without a consistency transition
+  and clears livepatch relocations while tasks are still running patched
+  module functions, and ftrace_release_mod() frees the module's ftrace
+  records while functions remain active.
+
+In addition, keeping MODULE_REF_BASE alive across synchronize_rcu() and the
+GOING teardown means mod->refcnt stays at least 1 even when no external
+references were held when mod->init() failed, so a non-RCU try_module_get()
+caller that passed module_is_live(mod) just before mod->state became
+MODULE_STATE_GOING can still succeed in atomic_inc_not_zero(&mod->refcnt)
+after MODULE_STATE_GOING teardown has already run.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201103922.1480=
+284-1-mjambigi@linux.ibm.com?part=3D1
