@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796171520;
-	b=eMXloJWA59LRszJtlXB/QNSy4C9jFKziJgHb8NwwyE7dbeAebTUo8F9g9YuxGjtNqdQp
-	 B22CvMYHgVpdDv9CQf05e7fkJvIeI7BY7C4ccIlsidO8jsUMEeWOvAWumGBPu2xDtg2iZ
-	 9lZDwAZ950sDSBa0wSgvvxHEny4Tlm6k/tt0EEQSsWWm5nLw+pXorceaH0iS+QqPmUqJs
-	 SwMTJxO/b88ai6vF2dRmJzqCAOniqC5sT1kYBmvFlPik+jRI8w1OLil0PhpTkPpNeripm
-	 U24hAi85g736QWk8iqvM9dHxp7b7Rn8VTP09MkPXCnXnhb8dOjj/3LUYxV+FumGjAdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171520;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
-	b=CfihTyuA9482jhMkhPH+NgPN5eiLkrKa3jzGGSk2R/wWcMlvwQeLSMNepxEKvE+PLNag
-	 2spN/Xe0WcWzmdor8i/O+oWE7nvnBkb3JpTOwjjSNTKJHcBwdgVWzaL1fZ+NQtcjvP1Ou
-	 lEWeLBv+P7kyiHYihIPBrZbkEMZg7Q5ZiQYvVjPOIdSKUVyydV1iNtcKAX+5Qh/n4Vhjx
-	 LjvQWlENxXvrSA5INdNjeqqy4mV6JPXoO7u1TJiJ1TyeO/KEnKyorj3TshCVFdGhEPXQd
-	 WtGipkr0bHYJ5b2NxgBeoZ1gA0O+ftPI1Ax8/w3w/reQwJBp94NH9mlJM+xElBPI4eg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0Xx7vno;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796173157;
+	b=OVYqeFV/lMm/SAqjQmuyXY2Prhd9AB+h7hugX4F33FIoUyYPts3X94NNlueZDvUALuN3
+	 zSUUAkImQGkq0jyL2Asc2uR4yykFU8eDs4mZKxBV8et5odDJJAtkYND634IrX3rmuHFBO
+	 U9INg7RQpNmQBcL44GFl5wzzF9NyRGv7PHK+JEaPBGYNlqG/xTXqPKmu2+ZXrfQrJFv1B
+	 R9pN0gASqnk0357Ab4o4HylKGpec/mQHYnC0KlE5/d8LMPMpGMiKs4TByEbNSLk4XkuRS
+	 D7LT/OpHbw9ofRfN6Kt4yY4GGxeIaVHG9NhFa2GUijMwcp7gb/ZSxYJYS3D8g4d/uPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173157;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	b=AZm/zmBkpO6g2xvAa5rPaXKZlU3QySHXoWxPAUft3hnmkI/XhvwkOcbXRCIW7bDxrutP
+	 0U3zLfgbwFB/YJc961DL1yi+MSF3o4YOUCLYkGhv/UwqyTG93gGH55hdQdlkbUajoobdo
+	 BVMd08viimFQnlnSfZiuo7X0OagG2HxaiEvhc2XzGSeG5bLhJbVH9RfgsgDXj70MbSyCt
+	 QwM2NMsD3HO6v+UTSuAqZ/uURDP16vkKXM49O//qHoeFoP/ChrU+T5BrBWBkh15pW3mQL
+	 bKBpXFCS4fQdQKLWBYRpRV4dcuYuVAcObwCnZhPgIL4mGa/kxwVahvh+niT54YuzCsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094B2606A323
-	for <linux-modules@vger.kernel.org>; Wed,  2 Dec 2026 00:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094B2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC03606A31A;
+	Wed,  2 Dec 2026 00:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0Xx7vno
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso1870681966b.3
-        for <linux-modules@vger.kernel.org>; Tue, 01 Dec 2026 16:31:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796171518; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nivv4nH5NOeKSl8WRR86Uji5AGurleI602igN/E9zGM43EYwBEKoLsqnikEAcs4iAC
-         yHzyKjxa0s4bByP9LHobCyTOjjSx1SxOCglgVv7vGzCODTBx3rDPgprHOFRO52pXJCLr
-         F9kHe7zgr7e09/6s/IOT7WFrej2mh0/ccjaFoQJDq9ir0ZhEn3nEJMdn4cPxsxBWFhcX
-         kx0T0KAPxajDN2sPbdg8upEN9qakOIKprii/9oq1VnpsBhT5E11kIvz8dUQf68nGHNa1
-         2RKRudC0wfOP9/SbX03WaNnZlJZERyneQ3aJ6eVReecckTVMqvGCsnTZklp8hKWtQpG3
-         pI2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
-        fh=RwrkiwX2oYUvGO3EjmnxFKztObMGqyQQYTKPfUE+lSA=;
-        b=j8/q9yP3i8RqTtKZPy4R2zt7ePVLGR9DAN6jUzChYk/8uQEPOCXa01CvBJzK1yxabv
-         PEeTk9Q+hdTPfCLBi4HXaHukFmJ8tAOxTeEP4GptZqodaBkQq4BZPPdEjzVViVz8TuDY
-         EE+Uw0EocqVRUaINl0klVQ2dBkHIVy3CzZxzY6I6uOnOmhpwE7Ee2WgXNYJET1S+Qozb
-         DVdy8Tl8ezSfP5IMv9fOA3Malm/ntnmeq8R5Cs1jHMtCFKaz4W+D2tF0PFuj+BNzYZ/y
-         /sThevfFj43/6+BSPQfK+Y8jJWqbltcO7+rMm7ZZRnyLRbNXDgUAEhr+/VQD1BqwTsSo
-         JRcw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796171518; x=1796776318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
-        b=X0Xx7vnoDJkcOHB/MEzs7rNRv74lyYYtzwmePs4xVIHV8zbjcXEkxviQCI2fKkhlkD
-         V3F9DNG75Zoe3m3DeL/cp/VfNMpuwoiuYXk6lngA7pfJCiFDYGFh16/aeB4RKEW2ZpD8
-         kITHZBQHqwfMOiAAflTbrdAKSLAWpQaTYeGFRyrn53kz9FFC/DsgZcOQAsM9pF3POhF+
-         6tcktALqeC/MsyyaF6IJhwIuZoRBgI9fcIFRy39Tepqa4V6kBD8Ja72dvYk3wKfz08o/
-         wV0vUvj5tAaTwCCXSTSfaSyfmvkbs8ACLGMCf+FDHQG2j1Y3WZCbnDZb/a4t0LrQgMjh
-         2Tag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171518; x=1796776318;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=04RTsxgjiD5XpWjMdMVzSKEo6opvp9lZoSVfWu6jnmQ=;
-        b=S4ePAQzqRdfWX9j9QzCPLkTeejQrnvUiX9HghGvSmaq9R3U/8TL0+mjy6KayUyeZum
-         BNK98NLd2iyespkVELmfAxcKZ+nkV5YUxg9ykR541ocG65QtGZ1CCpBfCA9mTDk5rg0j
-         vhSp0/Baa7n3wGt9ekxQ7vTrym+UGREyMSTsHpbVOQt6p5FGzCPLCWr+K1EsnycCb6Qh
-         Nh8G3/oySEAbT5yuZ6k63P4ht8qNlIX0/HbhLoJCTmtRBelRKS8+YGjMk/+NFK3OPPIy
-         WaMI2BetG7W5DgmKzUTwVdVVeo2YROACDTKOAUUhVknTHLP29w8cp4eHqqRc8hPZmNi4
-         S98Q==
-X-Forwarded-Encrypted: i=1; AL+hErHLPF+XPbIrErRXpU5rDWWroo2QAVMCrqTKKcdoAqL70K+GJ7TjQVkQV0fyp4gHSpBhW+nPG6xZbElFPTZ8@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Fns/A1Y2GhXKWrzt9VgS5WA7BJj/GgHhbdd73lVPMYglen7sq
-	XWl9oE+B4WxfK93e/vsbmM3Gqr3wDDReZjX2EtT8LV/tQiPyoZtZFYWn3nzkotDMkUwFt1/o/tH
-	G1WIL5z7zqquvXgfvFb7ydsBHyj2p8rP0ulg7WHXv
-X-Gm-Gg: AZFdTZfQqiwk5U4ie6tS+NbgFHyzx+5kjtXaRJ0DiXAYzpIl7LhlJjO6TBH/Wn3AYXy
-	b5Dv10cGwJSKypTnb/0V3nk4bADlg+VZts+Je2yohTnPm+jFwK7bJiVf+ILOHRkPo3zB+417jiZ
-	2OXcPJ2nMu1nGcvP2RyNdrU4Acy996NB57SmkwDERjIfizLM10Z4uMih5T8cLDveLlMij+CCTjq
-	O35L/5yOQMcL9t9nNwhQZoKXVWzCvgP5sDnnaIqhKeyI9PLitoXCGUEaO3sx7S2qDViah9XUzYl
-	/Vwxg4Yqt0JXzNKEHTBg48Uq4KxtxDmEin2aV1zN63RezvV+t95ThLTFyLPlKl68+h9GxrH/Db7
-	D7dg99vQ5HSeG5WySlAupDLJvWcVSLAFO6Bnz1Nqbirsx6Ux3PMaykFlpb+b74LTSGlS+1+s=
-X-Received: by 2002:a17:906:dc91:b0:c40:231:6ea1 with SMTP id
- a640c23a62f3a-c513ac48cd7mr2968169966b.43.1796171517998; Tue, 01 Dec 2026
- 16:31:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2641F000C1;
+	Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796173157;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PPjkBxoRnqFX3dPoKc0RJ+o7nEXT6rlJ2EfElPG2KlShgq7faa5ZQfE/uxpiuz8KC
+	 F5hbcltrj01R2F0I6iYtbHB6yxbQKg+nPR4/DIS3KgobLBQPGzM3EJT5uAyNjh6DLt
+	 XP1Q9qhQdWwKYrTYhFqIZN6+uAi9R9f0dERL/0B9M6W4yONPke/J8yFGqjmD4f6VxV
+	 cMX2wd19JsmSbBlrORVNC24LH3sFp3kFP2Frjs2zpRtdvak+sCxEnNmHwLSCAnheY/
+	 P0vjN76sMQ6CoMex7uOYHgt90TjGMwj7TjIj3DUk+72p/G5SCvaymYHhmZ2+qBREBu
+	 6J/R6sD4xNubQ==
+Content-Type: multipart/mixed; boundary="===============2901454638864950353=="
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -104,32 +49,121 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
- <20261202001344.2721429-20-wusamuel@google.com> <sashiko-outbox-244500@kernel.org>
-In-Reply-To: <sashiko-outbox-244500@kernel.org>
-From: Samuel Wu <wusamuel@google.com>
-Date: Tue, 1 Dec 2026 16:31:45 -0800
-X-Gm-Features: Aa3M54q6o1KFyBGdor4DpMeglHk1Z9MMrpjSjx8aJxsAQfQnnje9Vrt0MZLCqO4
-Message-ID: <CAG2Kctro7fSAdtHwp23iEZ4EyVJMcmyj38g=iP2vgxgBwKobKg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 08/10] selftests/proc: Add KALLSYMS_QUERY_*
- ioctl tests
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
-	Petr Pavlu <petr.pavlu@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <bf9eae04e0794041d3636b815e35f95a712aa39360d46a30baa1543e7aa13850@mail.kernel.org>
+In-Reply-To: <20261202001344.2721429-21-wusamuel@google.com>
+References: <20261202001344.2721429-21-wusamuel@google.com>
+Subject: Re: [PATCH bpf-next v4 09/10] libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+From: bot+bpf-ci@kernel.org
+To: wusamuel@google.com,corbet@lwn.net,skhan@linuxfoundation.org,rdunlap@infradead.org,ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,mcgrof@kernel.org,petr.pavlu@suse.com,da.gomez@kernel.org,samitolvanen@google.com,atomlin@atomlin.com,viro@zeniv.linux.org.uk,brauner@kernel.org,jack@suse.cz,nathan@kernel.org,ndesaulniers@google.com,morbo@google.com,justinstitt@google.com
+Cc: david.laight.linux@gmail.com,akpm@linux-foundation.org,pmladek@suse.com,wusamuel@google.com,kernel-team@android.com,linux-kernel@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-doc@vger.kernel.org,bpf@vger.kernel.org,linux-modules@vger.kernel.org,linux-kselftest@vger.kernel.org,llvm@lists.linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
 
-On Tue, Dec 1, 2026 at 4:25=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> [Severity: Low]
-> Could this test use kselftest_harness.h (FIXTURE() / TEST_F() with
-> ASSERT_*() and EXPECT_*()) or report results through the kselftest.h
-> wrappers (ksft_print_header(), ksft_set_plan(), ksft_test_result_*(),
-> and ksft_finished()) instead of running sequential raw assert() checks
-> in main() and exiting with a bare return 0?  As written, passing runs
-> emit no KTAP header, test plan, or result lines, and failures abort with
-> SIGABRT instead of reporting a kselftest failure.
+--===============2901454638864950353==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Intentionally used assert() and return 0 to match the existing tests
-in tools/testing/selftests/proc/. But not a strong preference, I can
-update if others have different thoughts.
+> libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+
+TL;DR: Dropping the old 'd'-only restriction on ".llvm." matches may make some
+typeless ksym externs fail with -ENOTUNIQ or bind new addresses on ThinLTO
+kernels. Standalone libbpf builds may also lack the linux/fs.h definitions.
+
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/bpf.h>
+>  #include <linux/btf.h>
+>  #include <linux/filter.h>
+> +#include <linux/fs.h>
+>  #include <linux/limits.h>
+
+This isn't a bug, but libbpf.c now depends on KALLSYMS_QUERY_BY_NAME,
+KALLSYMS_QUERY_NAME_PREFIX, struct kallsyms_query_by_name and struct
+kallsyms_query_sym coming from <linux/fs.h>.
+
+The in-tree build is fine since tools/include/uapi is used.  The
+stand-alone build from the mirror would pick up the system <linux/fs.h>,
+and with a header older than this series libbpf.c would fail to compile.
+
+libbpf.c usually guards constants from headers it does not carry with
+fallbacks, for example #ifndef BPF_FS_MAGIC and #ifndef MFD_CLOEXEC.
+Should local definitions be added here, or should the commit message
+state that the mirror must start shipping linux/fs.h (and the
+linux/mount.h and linux/fscrypt.h it includes)?
+
+[ ... ]
+
+> +static int query_ksym_by_name(int fd, struct extern_desc *ext, bool lto_prefix)
+> +{
+[ ... ]
+> +	if (lto_prefix) {
+> +		n = snprintf(prefix_buf, sizeof(prefix_buf), "%s.llvm.", ext->name);
+> +		if (n < 0 || n >= sizeof(prefix_buf))
+> +			return 0;
+> +		q.query_name = ptr_to_u64(prefix_buf);
+> +	}
+> +
+> +	while (!ioctl(fd, KALLSYMS_QUERY_BY_NAME, &q)) {
+> +		if (!ext->is_set) {
+> +			ext->is_set = true;
+> +			ext->ksym.addr = sym.sym_addr;
+> +			pr_debug("extern (ksym) '%s': set to 0x%llx\n", ext->name, ext->ksym.addr);
+> +		} else if (sym.sym_addr != ext->ksym.addr) {
+> +			pr_warn("extern (ksym) '%s': resolution is ambiguous: 0x%llx or 0x%llx\n",
+> +				ext->name, ext->ksym.addr, (unsigned long long)sym.sym_addr);
+> +			return -ENOTUNIQ;
+> +		}
+> +		q.pos++;
+> +	}
+
+Was dropping the 'd' restriction on the "<name>.llvm." match intended?
+
+The text parser this replaces only did that for 'd' (static data)
+symbols:
+
+	res = strstr(sym_name, ".llvm.");
+	if (sym_type == 'd' && res)
+		ext = find_extern_by_name_with_len(obj, sym_name, res - sym_name);
+	else
+		ext = find_extern_by_name(obj, sym_name);
+
+That restriction came from c56e59776f46 ("libbpf: Handle
+<orig_name>.llvm.<hash> symbol properly").  KALLSYMS_QUERY_BY_NAME does
+not filter by type and struct kallsyms_query_sym does not return the
+type, so the old rule cannot be kept.  The commit message ("exact names,
+plus "<name>.llvm." prefix matches") does not mention this.
+
+On Clang ThinLTO kernels, promoted static functions, bss and rodata
+appear as 't'/'b'/'r' foo.llvm.<hash>, which gives two visible changes.
+
+First, suppose there is an exact global symbol foo (type 'T') and an
+unrelated static foo.llvm.<hash> of type 't', 'b' or 'r' at another
+address.  The old code resolved extern foo uniquely.  Now the exact
+lookup sets ext->ksym.addr, the prefix lookup finds a different address
+and returns -ENOTUNIQ, and bpf_object__resolve_typeless_ksyms() skips
+the text fallback for -ENOTUNIQ.  Can this make
+bpf_object__resolve_externs() return -EINVAL for an object that loaded
+before?
+
+Second, a weak typeless extern that used to stay 0, because only a
+non-'d' foo.llvm.<hash> existed, now binds to that symbol's address.
+Does this change `if (&foo)` style feature checks?
+
+Also, the ambiguity message prints ext->name rather than the symbol that
+matched, so the user sees "'foo': resolution is ambiguous" without
+knowing which foo.llvm.<hash> caused it.  The old message printed
+sym_name.  Should the matched name be reported?
+
+If the 'd' restriction was dropped intentionally, should the changelog
+say so and explain why ambiguity against non-data .llvm. symbols should
+fail the load?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46779970959
+--===============2901454638864950353==--
