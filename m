@@ -1,65 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251413;
-	b=FsSZqqVyCIfukhtVbhF++0fGLe4wik0DvycAp+QGUTXJS06yUyXD3ZhXHgUrUiUVzBsj
-	 jWRRwGWO32TreztZe+Mlc7MaFH/0293V9G0aN1YWgVNDYAPtYezeOL3qDUPH/ojmx1rP9
-	 w6K5zhXDkxBhQyDm+MwjQKlxxMaYQUHDHh8AV70KDmyXnakLshKNmNli5jFLQAXrl8/Xj
-	 Gu95e8mX3oUqjO/sSfzUjKecuKvehKnvvhoFJdQzMzC6lbR+4RqwlQa01iSlwRWD+TvG4
-	 Yk34Ayg4DlsFq1muKHu1lCZ0dN3HDKHrM+50L8S3Pk473FVNaw/tP2v0aUO2uysAEDA==
+	t=1796267756;
+	b=cjhaIWxgV600RTL7B0u0sWwKfmYM8zRPxSlv92MB8nQH1Ws1+miWSK+DfzxpLMLzlXnm
+	 oU1vb+C68K/+iIEFM10RA4dWopXlty+7dvF87iX2NcH9cxLnO4OugAzOdf+4ouVmKsVGW
+	 I2ivQR07ZnYjQ10YbQSYyUl6bOZ8zgmoRVEBIk+G3gFwVoJHtBqz/c77uZuiVmfHmEG1s
+	 XdAe2O/+AUe3DViyAKyMNIXMofbu7/EG2jvaq0Jjv/aimF0UhL0tJjvJZuj8X9NdJtv4x
+	 mtzVLa+pY1DmDRx066/RBrAikK2lnyiKJyUQBsAPUpTmxF58GfDsNpv7GUo3YZgVoCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251413;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=G3GiRCBkaiydUS/NnJxNsdqJ5r+b+8KwZa08D1sd19c=;
-	b=bXR3+gbGqML3wPQeqOMECR/y2hiJawTp3Z1B9D8uOvObHi9bbq/HyO0ENu7j2MFA+Afw
-	 WENxrz+VbO8+/DsIKQ4L5Muy1wnwah2l29MCRTnXC2Gl8iZFjBTa/fnrzXH2DXvkfJXEd
-	 v0uM+obytP8ZxlOyDSSmQmCqxRzphBgIiDK5jpG4x96B15RsS8v1HoezIpg1p1P7JWX7V
-	 XIC7g0Ojgx4hvdeVmVzfvljRpcpI5KQicigqboDrtviwZx0tit00OF1e8bUMUJIO1FL+Q
-	 AXIdgIw0qzY7ZOH3PhCmGxW927kE67vH6fN3chSLtT+MsOIiJq/EgERyL3780NHuWIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267756;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=f7qowLBKZ/ph1s0nGiDSpFjYySR92VAm8HF0MFWH6cU=;
+	b=pZgXQPQWfQyVaj3sz5fD6/XpxknuKZPC/XndvwDUf717fVIvN9cXg1R2JAu4kklh+7Tx
+	 gvmCcuJtL2tOSM7teMUcrpggPkktR0RGxttCVmzI77DvyDNL8t9ldCkvmKovHrutiGLvq
+	 uayvOdefELKowiD4jfb8zQ3mfe+PvCGfpri7nlxMzk3Q0TJzU2kaHb9RpH9yI6BnmAHbH
+	 QKYSvSmSWRXaJF1GrqjGY5jD59qPF0Cpp36q4brOB0KUmcD2xHXQHtt6Uqij5aNNLFdCn
+	 TTa0/myTRmvILWY8FvQXEnkeWYanr2oLiteDXDPBHMQUnhF82mDdeLPjrzNV9xQFmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj6rj6lX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F239606A322;
-	Wed,  2 Dec 2026 22:43:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj6rj6lX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10EE01F00893;
-	Wed,  2 Dec 2026 22:43:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251413;
-	bh=G3GiRCBkaiydUS/NnJxNsdqJ5r+b+8KwZa08D1sd19c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yj6rj6lXuxwvFZk5pyDLfXxSCmqPpvQnCNjUf0Dwf6TH3FC+fvW78wgjY2uNBTqIi
-	 LBWqwi8GIf+YgLPXOTvBdf9+BguWq6qMpEEZxGiQ25cXuoc4Z+NtmZ8Qn7GEkiXBBg
-	 Iip5jKxs7E57aut5nij1HfdRDXqjVvlmRIGKoQ6TOq6vVxrjnyZ3fiLscRtyYKU4OV
-	 2s9TW0aO95h3VvXyipQHHA4inbw8252z962lWQBToY4O5ZNCa2HjKwlPkZW3WUXDAy
-	 UT6Oim8a89ya0Wap0OF3HaySsRg3s+6fFQIJ5d8sBYo1e1RmQiAvCxdu1MMlW782jj
-	 nZTm1++lMlXDA==
-Date: Wed, 2 Dec 2026 14:43:30 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Giuliano Procida <gprocida@google.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org, 
-	Alice Ryhl <aliceryhl@google.com>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-modules@vger.kernel.org, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>
-Subject: Re: [PATCH v5 3/4] gpu: nova-core: convert nova_core_exports.c to
- assembly
-Message-ID: <axCZ2ANJN5rUWkHN@jpoimboe>
-References: <20261112121512.1670347-1-gprocida@google.com>
- <20261112121512.1670347-4-gprocida@google.com>
- <CANiq72m3X0j+tu8rX7fDhcPYHA+9e3jyvHeyj801Hf5m43KeUA@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E69E606A322;
+	Thu,  3 Dec 2026 03:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E69E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJHp3hBrJV1FAg--.1512S2;
+	Thu, 03 Dec 2026 11:15:53 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Anshuman <anshumantewari123@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	kees@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	petr.pavlu@suse.com
+Subject: Re: [PATCH 01/11] params: bound array element output to the caller's page buffer
+Date: Thu,  3 Dec 2026 11:15:50 +0800
+Message-ID: <20261203031550.49186-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261004104741.51238-1-anshumantewari123@gmail.com>
+References: <20260521133326.2465264-1-kees@kernel.org> <20261004104741.51238-1-anshumantewari123@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -69,71 +57,40 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72m3X0j+tu8rX7fDhcPYHA+9e3jyvHeyj801Hf5m43KeUA@mail.gmail.com>
+X-CM-TRANSID:rQCowAC3wJHp3hBrJV1FAg--.1512S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrAF48Gw1DKw1UZr4rKw1ftFb_yoWxArb_Wa
+	yqkF1kJ3y0vFnFvw47ua15t39xCayUZ340k34DtrZxJw1rGa1kWrZ0qrn3CFs7Ga17ZF97
+	KFnrt3WxKr43ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb4AFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_
+	Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
+	1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
+	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
+	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
+	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267
+	AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_
+	Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjiID7
+	UUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-On Mon, Nov 30, 2026 at 06:10:37PM +0100, Miguel Ojeda wrote:
-> On Thu, Nov 12, 2026 at 1:15 PM Giuliano Procida <gprocida@google.com> wrote:
-> >
-> > Convert `nova_core_exports.c` to `nova_core_exports.S`, emit
-> > `EXPORT_SYMBOL_GPL(sym)` directly in `exports_nova_core_generated.h`
-> 
-> With GCC, `X86_KERNEL_IBT=n` and `NOVA_CORE` without `DRM_NOVA`, I see:
-> 
->     drivers/gpu/nova-core/nova_core_exports.o: error: objtool: no .symtab
-> 
-> The export list is empty in that case, GNU as does not write a symbol
-> table for an empty file, and objtool rejects such an object since
-> commit 4ed9d82bf5b2 ("objtool: Speed up SHT_GROUP reindexing") -- any
-> empty `.S` would.
-> 
-> Cc'ing Josh and Peter: is that intended? `read_symbols()` still has a
-> comment saying that a missing symbol table is possible for an empty
-> `.o`.
+Hi Anshuman and Kees,
 
-Definitely a bug, presumably the below fixes it?  Feel free to take this
-patch if it's exposed by one of yours, otherwise let me know.
+Yes, the bounded copy in 01/11 can leave part of the last element.
+The intention was to keep writes inside the sysfs page, not to define
+a partial element as a valid representation. Mainline still calls the
+element getter at buffer + off; the truncating copy you're asking
+about is in the proposed series.
 
----
+I'd prefer not to publish a partial element as if it were a complete
+one. Staging each element first lets us check that the separator and
+the whole element fit before changing the output. I'd coordinate that
+choice with Kees's series rather than submit a second version of the
+same bounds fix independently.
 
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-Subject: [PATCH] objtool: Fix "no .symtab" error for empty object files
-
-Since commit 4ed9d82bf5b2 ("objtool: Speed up SHT_GROUP reindexing"),
-objtool no longer gracefully handles .o files with no symbols:
-
-  drivers/gpu/nova-core/nova_core_exports.o: error: objtool: no .symtab
-
-A file without a symbol table section can't have any SHT_GROUP sections
-referencing said section, so it shouldn't be an error.
-
-Fixes: 4ed9d82bf5b2 ("objtool: Speed up SHT_GROUP reindexing")
-Reported-by: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Closes: https://lore.kernel.org/CANiq72m3X0j+tu8rX7fDhcPYHA+9e3jyvHeyj801Hf5m43KeUA@mail.gmail.com
-Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
----
- tools/objtool/elf.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index a791f4ea6ec19..755ac77ca9c2c 100644
---- a/tools/objtool/elf.c
-+++ b/tools/objtool/elf.c
-@@ -732,10 +732,8 @@ static int mark_group_syms(struct elf *elf)
- 	struct symbol *sym;
- 
- 	symtab = find_section_by_name(elf, ".symtab");
--	if (!symtab) {
--		ERROR("no .symtab");
--		return -1;
--	}
-+	if (!symtab)
-+		return 0;
- 
- 	for_each_sec(elf, sec) {
- 		if (sec->sh.sh_type == SHT_GROUP &&
--- 
-2.56.1
+Thanks,
+Pengpeng
 
