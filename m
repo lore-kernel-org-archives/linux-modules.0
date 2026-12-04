@@ -1,73 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397116;
-	b=ujttr9DzzAtTxYSghSe1qhdPwnfjoBFyDp0mmTJ/vgASDzcawtmI+eoRS6m43UJ7XjSI
-	 85eTkArWvLZme9ZGS3W8oMPX5B+nz8Jdw1p7JYV8yZw+c22fRXrJx2aLxcbTcS2KwXp4A
-	 THIvwXxeOzeNPtndelZUIYX/3P26AIs4v2pIYfQKxeeT1V4sSag9r0s+2bvjb2Sz87mQ9
-	 ho5341H/UP5d8f+l8PO6ji97bJr+yelt2hU+fkDpcuQoL7JSIjWvpGFv4KPaU6D+6pky+
-	 RXpxCgNpjszUC+zqBsanOIlxkOKelYzmGrirrolqKgW8uESl8+39Wp9WppFeiSSUotg==
+	t=1796400172;
+	b=ykmlmVkX7pF36R+SqGnMBvOr804MzfIAO2tmR9rlwo+x/dXUDSeFg6UMuIRr0954sT/E
+	 Dnd/h7sPgv2aaaI2XiWHc1N4zqBNOw2OyaA8ieGdH4rvb+GDXI8lh0CV6OOARdhlrJppd
+	 HkP4XubodocBfB+N8zcmlS7fFgyhoNjromrXSDW9OItMjwgQeUYR1UnIcHhtIEBCs4lBl
+	 /SErH5rzlz7SaRdwLiuX2jBpJRDg283mYUpviv6ez1ZBobnsq5FR/EUv8Vun584FPytOF
+	 5w4tqrRtQuXHpXkDJPUKj0zg8BTDlqwcCsHfxHc5BdsZYktG5NCza7lpLXBkj4xaHUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397116;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=10Ym/KVWieBysucXYZgqtcvLOMXfgsEVeb119lRjGuc=;
-	b=ZxYCgBS4a9QFTKeOQXdiohbiK4AptJuUrxg2doGvEGUKoRVcb+jIbVfXD4vKYvQ3UqZt
-	 qBEJOz1ZgWCbyFxZS2s1nmlUjk1gxoEK+mhLoCg4+ra/q3bRfpXT3ti5AmKr7fdvKqHty
-	 ti4DXMuvZO/KDVVJXa3+N7rcYQv4dqA+UAFiMKynXfsyBQkd6KNKFjk78MEx0KnI3HvRo
-	 EfPc56gORHIbPw84QoigHtzQ4XxkdZMpsRZJ2dMywqA1Trh2h7B/64mkUig37v9+Md4wc
-	 rCqJ7Zi8i6bq/+3feRF4nXmyC5NYyuzo0IqtGeJHHTY3dNHdZHrhoNiQ2A3U0nYDn+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400172;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization:x-ms-reactions:X-purgate-ID:X-purgate-type:
+	 X-purgate-size:X-purgate:X-purgate:X-pfmilter;
+	bh=QrXNzbWx5g7bQleTcREXxPLV54nzmWpVKOefEuA1FJQ=;
+	b=dpsXe81PHcIbkxdP7NEVGjVaW/qVBz2kTxAmqwF74Q96i9ijsOEH/Dgrmv50wetUPEB8
+	 uWGYGoOAx18+wyWKZwqLy84wrFDWWWGiW0fYuYADMspIMSzkAQHo2Rqw5mFs9/PJ7EURX
+	 KrFWWLwvyd1w4o8JDfBABQf/vlPCUUI0fl6FKDw5I7XtSAo5FUdUh348o3NelHkw5x2Tt
+	 KndqMV+OqAwecg+wpWfFXVmZQxYgchorSk39drdqFyx9cuRCWzjtoDLag9ZFjCKb1TXB4
+	 HAWRF20G378GOYVMpS1hDopyodc0FGrh4euFL1bvJXEQNR8EnRhr8hFYBMAdOHxHz/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx1O61FX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX;
+	arc=none smtp.remote-ip=212.42.244.94
+Received: from mail.avm.de (mail.avm.de [212.42.244.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B33606A32F
-	for <linux-modules@vger.kernel.org>; Fri,  4 Dec 2026 15:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FD9606A32D;
+	Fri,  4 Dec 2026 16:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FD9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx1O61FX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6EF1F00897;
-	Fri,  4 Dec 2026 15:11:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397116;
-	bh=10Ym/KVWieBysucXYZgqtcvLOMXfgsEVeb119lRjGuc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Fx1O61FXAfzOL1Ghhi/usdVNVdWwaZOD66qGATodgHai3pukrXdSnhyxDzXCtcnXf
-	 Yjjju9W73p84aMwNpCSjNmHp785Cl9Dy6ecfssltwq73TnYuP0oIQjbMGgaRQhd+hn
-	 l3LjhuSu7XIy/SzAJCN2eQ8M4wrJh/nhvl3nV/YMB7Jx7Stxi/bq+Vw0W2qNSIyHQg
-	 bDbbKILOOAgPhjJ4Yb+YlOi5fIJDADpBePGo6dVAFjCeF3h2Ogl4W45E/kV7UbPiyu
-	 DBNIQwgZ9d6AI9k2/bmqfjZgX9U4y0cWeWNoiXMbsV+8wvnYxkbyFlX2r57tzgpTMb
-	 A4ZmUNUXnSbyQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id A0638780043;
-	Fri,  4 Dec 2026 10:11:55 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:11:55 -0500
-X-ME-Sender: <xms:O9gSa9o5I_XNTLcvrWDWFt57aAQ3XhSo98dQjPBBIG_6GY_hPGZNew>
-    <xme:O9gSa6dRgELLA1JgXt7fmb4668oJaohP4eA2DagZZk5CIKwvc1WQc_Z1bcCR4EgCc
-    _zAq1aOxZk_2DX0wIPAmIeXZ3rBPeulAq1Tvkn94F1d1TO5CKZraOA2>
-X-ME-Proxy-Cause: dmFkZTEiK8ldRt4o8xkfxokI+UIGxOnwmoQ6Rr8I+BSnkAlmry4xy3kEwrL/mLXsIsGDdF
-    Is+zyIaiZ52MAzZaRJGzpRZ9eDok/zMzwamqQiaqJzfIpxmEWHcZrpIr7vkmU8ycAHZWNb
-    2I5TqsfvrzUdVMwhmVcxJ1aVdmqvtSEOaZl8DvYcdnkL2sP5mgOUZNC+Ny6yvDC1jDzzWJ
-    tgSBjtAU4tHA983/GBMhh1mkJxGLrocpe6qcD831CHr/2QtCZ4ZIEML4fGU31ZZvwW6jm0
-    mSJRybl0bzpheEgClhYQJgmd327ZDaYwMs5qrnpn8glHaCtNH9QPkShyg3mUDKLpQUS9NP
-    wsFMbDJwdeARHnc8UiFJS/GaNsaRbw5PIokFQ1wdJSou6r/ndJe4pnUco7QlRsjXtZ9pMI
-    JvmiSi4j3xiZ+GpJRVGT5m1Xq2lIvE/PnEPx5B4bEiFsN61Sz5Pe42kKyeksqcQoKClvxQ
-    mbcwrMs0CsDJwmDFjCLUda0HMi5ozJLGLDfRow5aTN/gDtZERsFvOVg4ObX2qNfeNOxIq+
-    xG6eDUQmOCup+bDbW8wVHXNffzGjuClFXPiqqx1A2eqVih9EAsjXH7p63kex02HnqRFGCH
-    BH9PUxVeAuQ7eeVpwINcgxQUmssojCdWhrZ49Q4HlWaCJ3vPB8RH1/kSfR5g
-X-ME-Proxy: <xmx:O9gSa-Rx5J-dJNVzlTIUTSqNpJ_NVzOZ_NPio_BewbdV0tcSW5ZBUQ>
-    <xmx:O9gSa63sIsmKjGuG-KhpMUQt89FSn0SE38ess53_oUf2lIZkSGNfxg>
-    <xmx:O9gSazhVyENcXecxAdzJj9sprH2KnLYZFqGlFt5yJAf3OZQ_UtQQ-g>
-    <xmx:O9gSawZNi8L5M5NhanlZnZ62FmUzQ5l-RGPIPaB8aPon37QCh8iwJg>
-    <xmx:O9gSa0M9xbDlhN96768jV6ePAWLVTY5tVsNYT_QNISX_k9j_TPZkJpeN>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 4C15BF60088; Fri,  4 Dec 2026 10:11:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=U4dmrXrX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796400169; bh=NyIJ5asqgg0Ij7xQkCzDVR6KMldobEE90eZMthOeluU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=U4dmrXrXaq1qiPR1JtzHVaZVDpMoa4e5mB4jxZm7Mq7dqI2CQ4FaJ8ZMDkeIpSVyz
+	 gdWDYb4+Qn4IxIDooyqg8ejgBo2T/MxnUZwL7418Xk9zfGykOZouEKZ2rDzMAh6TKB
+	 1LJYAvRRypOo0hdgxeLg+x/yKStrjBh5+OsofPyhEjgKq2PhH7Inzz3NgchfXi1IEB
+	 NUdhHMFq1zE5C834OfzW4pY90iwnMYGcPmO5Cv56OwyIyGffyBna//sneS7Cc5gAMX
+	 FH71FpktjIJD8SBvk1+j6608j1nzS8SaXQpoJgBue311U6UWNEOr1yWykhcFdGNFs1
+	 oRaini6+l70lg==
+Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b12e429-072e-7f0000032729-7f0000019118-1
+	for <multiple-recipients>; Fri, 04 Dec 2026 17:02:49 +0100
+Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 17:02:49 +0100 (CET)
+Date: Fri, 4 Dec 2026 17:02:47 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+	linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+Message-ID: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
+References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+ <axLT1tUkIwtwx4W7@monoceros>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -77,51 +97,55 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_SAWFsGwxXw
-Date: Fri, 04 Dec 2026 10:11:35 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Jiri Olsa" <olsajiri@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, song@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, yonghong.song@linux.dev, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, rostedt@goodmis.org, mhiramat@kernel.org,
- mathieu.desnoyers@efficios.com, mjambigi@linux.ibm.com, petr.pavlu@suse.com,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1796389320.2.31741.0@kernel.org>
-In-Reply-To: <axKQe6swZjR5d65A@krava>
-References: <20261203202617.31741-1-mason@kernel.org>
- <20261203202617.31741-3-mason@kernel.org> <axKQe6swZjR5d65A@krava>
-Subject: Re: [PATCH bpf 2/2] bpf: Reject kprobe_multi links on coming modules
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <axLT1tUkIwtwx4W7@monoceros>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796400169-6259AA2B-991F2E03/0/0
+X-purgate-type: clean
+X-purgate-size: 1595
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-03  mail-id: 4C393A05ED  external: no
 
-On Fri, 4 Dec 2026 11:05:47 +0100, Jiri Olsa wrote:
-> On Thu, Dec 03, 2026 at 03:26:17PM -0500, Chris Mason wrote:
->> bpf_kprobe_multi_link_release() hits a use-after-free on struct module
->> if a probed module fails to load.
->>
->> get_modules_for_addrs() pins each probed module with try_module_get(),
->> which also succeeds in MODULE_STATE_COMING. But the error paths of
->> load_module() and do_init_module() free the module without checking
->> refcnt:
-[ ... ]
->> The fix used here is to pin a module only once it is live, as
->> btf_try_get_module() does.
->
-> I wonder this is a problem in other places as well, like in
-> trace_event_try_get_ref and possibly other places
+On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-K=C3=B6nig wrote:
+> On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > A typical kernel build consists of a frustratingly large amount of time
+> > spent stuck in single-threaded bottlenecks.
+> >=20
+> > It turns out that there's a lot we can do about this and doing so
+> > significantly impacts kernel build times.
+> >=20
+> > This series makes allmodconfig builds up to 36% faster, incremental bui=
+lds
+> > up to ~70% faster, and noop builds up to ~90% faster.
+>=20
+> On top of next-20261130 a build test with ARCH=3Dm68k of mine experienced:
+>=20
+> 	cp vmlinux vmlinux.tmp
+> 	m68k-linux-gnu-strip vmlinux.tmp
+> 	gzip -9c vmlinux.tmp >vmlinux.gz
+> 	cp vmlinux vmlinux.tmp
+> 	gzip: vmlinux.tmp: file size changed while zipping
+> 	rm vmlinux.tmp
+> 	m68k-linux-gnu-strip vmlinux.tmp
+> 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
+> 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
+> 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] E=
+rror 1
+>=20
+> It built fine on retrying (which I guess isn't a big surprise).
+>=20
+> I didn't try to bisect, but it seems to fit the other errors reported
+> here, so I just throw in my error, too.
 
-Yeah, trace_event_try_get_ref() has the same bug, and perf events, triggers,
-function probes and eprobes all use it.  I had scanned my pending queue
-just for bpf, and this one missed the cut.  Thanks for flagging:
+Thanks for the report.  This is actually a long-standing issue that=20
+shows up now.  'make -j2 ARCH=3Dm68k vmlinux.gz vmlinux.bz2' was able to=20
+trigger that before.  A fix is proposed at
+https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-fil=
+es-v1-1-afcc9016a0ce@fritz.com
 
-  https://lore.kernel.org/all/20261204130200.15208-1-mason@kernel.org/
-
-From the code, it looks like register_kprobe(), validate_probe_symbol() and
-trace_fprobe_create_internal() have similar issues.  They drop their
-reference before they return, and Mahanta's patch handles things:
-
-  https://lore.kernel.org/all/20261204104104.1711861-1-mjambigi@linux.ibm.com/
-
--chris
+--=20
+Nicolas
