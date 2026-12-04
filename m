@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416070;
-	b=B46scTVngCzsQdRK32XSCzMqRdfDhs8uPvrazv1U5Mnv1pSkxLk6KpEHAIWNd/br4785
-	 tvBbw8h39cIBG7Em+DkafXMrN0DYBN/X+v1CYs0mrRbjyvxoV5NRXDA8Gd/8fXm7RvhEK
-	 Y4CJmHM7dh1Zo5+ln2KTp0xpFnxP70vvdNfTXDBdWk+U1jtp1mApveKQGFclv2zvLWFCw
-	 eN7rsIWVlzYFhrp4Rv5VQDJ9chyzeF2UjvCvDV1JLe6LMK9Z+/NvsiJc34HQzerqlDRoA
-	 7Id6wai9+ehKY5Uqt/S8TimZb7ICJy7iUFC4iZMyzChRKgrN7JPVvonLCLh/IAUp6bw==
+	t=1796416079;
+	b=irQWOMwprCOkrptbFTvOFDbAauO+9NAUBXFlngZXD44zoFzz1QI49YEQ5YSAUlujaoWO
+	 A9hgmT8jbsgYbbcNyebwBIiDjveIshTY+C69bF5eCnxZjrCn8PLv3Bwly6eOoPf+Oo756
+	 p1HVLY9vUp+/01IJ0Xq6wUmT1xKD6Ef8oe6CeqzRhWaBRvoGehA4pzjF63/0wenMb9nQ/
+	 jgBHY4+SpO2HgbbTDPL0oj2YK8czt9G3Wa3c7vYjsKpER1Ug+Mlhqd3jKXFV8XZSuhnPq
+	 XUf92dF8owzf9xvYTFG+h9hv4KH4w4rdF8IeSOOGwmYfW3ZhEqaFNwprkGSjcH1ySJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416070;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CJizNg7X0YRXoHsoVfdATkE4UWXvOgot1svi6VjNTrs=;
-	b=PqbGDILT3P2yg45zMqqeoxZqkG63UMAS2Js+XQRirE9UcJD2bPQwSgLJRW3siXc4Ge07
-	 aNa7tDYXonQCSGepkioE0JGHN9VmEA8wpkABRv9CQjoH8kLwpYU2gT7mIetnWl2UMP1eS
-	 rU3ngMdkT6IPhjsRtHAF+FyAhs7F3uM2HMzTc8wJP7l9dbGYPPDZTgppaBj4l2g+0io9Z
-	 x3K2LnohxhMv5CUw55RNdnO0MCNX4nswdFLG0rtFTQozvwU40a7wFjqzvpgwyPDohLPyg
-	 c1UvkBRV0Pqed9EoAfSbLJaX14BCCaojMnlrTvQHa3e1EKJfgz/b+24YZtrIp6V0yww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416079;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=KXyTN4hgKjRG5cSaTTCW55kZQR4hUGwZ0zYquUwFryQ=;
+	b=rQkruBuZ+cgJ70vkrJFzyR93hIhtJviwMcRGOUqEc2g+unc5Ll54CFCfBDq5K2RfhAgN
+	 aBtixnmbktB9wbhDJHm48kCCQjmGuABVSm8bJWxH8+AKaERfWKAh8S1m1X/bGbtiJ0rZG
+	 rs1I1SEqGoojK+gWky7mfRHFpACf59/PMi7qI17oO4xLYaOlYn6z4qTNV7YvDnZeJcKpn
+	 PmTJDJiAweL/yq5AcohiXscBqdL+2D48eF1ElhGgpkkD8WyNvWfcdbW27fOx864TgqX4k
+	 eMCv+eSPupAOnyeHq08fdW/VMGz6Ks+4xKATrdZLOb26N9+j0CwqB4G4nysn6n7cNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miE4SWVf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG6oFc+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712E4606A322;
-	Fri,  4 Dec 2026 20:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F07B606A32D;
+	Fri,  4 Dec 2026 20:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miE4SWVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4271F00A10;
-	Fri,  4 Dec 2026 20:27:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG6oFc+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24571F00936;
+	Fri,  4 Dec 2026 20:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416070;
-	bh=CJizNg7X0YRXoHsoVfdATkE4UWXvOgot1svi6VjNTrs=;
-	h=From:Subject:Date:To:Cc;
-	b=miE4SWVf0U8eSwjSkTpozti2wGohXbK+YULj9a2uwOCeiklyon+GW4FXz7qzAYB+D
-	 Mop4ZpWqF43zknGrfKf1ww9X7KTvYdfcXmBF+kMM90Aos+juV+lPbjQUu/G+do7fJG
-	 8Uj+WZX6Dom6Ms00+RzzmAKwjXbZnr4qfcMg/us7It0roSjecoa/LknwAvsuv0c/D8
-	 FXE8tR2nAkvZrYB/oSzK5si8YRsGbVRYhz5DIQJybDR13nHILHzP+X/fgeeKIYT4RC
-	 Jk/+tvncAwi483/BSLMNedk0oRE/HaxpNbc16ns/EPmRJS2NI+mChAp4UzKjHZh667
-	 CCWSEPOV3Wl1Q==
+	s=k20260515; t=1796416078;
+	bh=KXyTN4hgKjRG5cSaTTCW55kZQR4hUGwZ0zYquUwFryQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=nG6oFc+UuVmg4SHKGRuIvHmNkx81Vspmrfr8yHaPBAT/9EKnQoz52mTGEoWD9esP0
+	 6cnGkbEeP8GnaVqh5Nj7EwR+Szd0JbAVQ5VDTefHM5Bg+as3CBYUSQaNMgf6zVCGii
+	 0x3aFDBoJko1/ZCN/+NyWoRD66LBcgPAT3wrCw1Y06M85h9GfDHPBK1H6DvhOtCdsn
+	 xHzjVLRvKc4q7ciAc/jLlyuSgvY9pKcBYZLYRAuuDYoyH6JK1WxNbw1yBbNu/TbMGm
+	 5P+foM+smymjA25r9JPVWSc76/2kcHqK1qXZmkldsYdlEQbayMjtNPIhxHwQH6k0oV
+	 PyJ45xpAU3oww==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: [PATCH v7 0/7] kbuild: significantly speed up kernel builds
-Date: Fri, 04 Dec 2026 20:27:31 +0000
-Message-Id: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+Date: Fri, 04 Dec 2026 20:27:32 +0000
+Subject: [PATCH v7 1/7] kbuild: calculate list, composite object state per
+ object
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -54,14 +54,10 @@ List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XRwW7DIAyA4VeJONeVDQSSnPYeUw8EnJZtbTpIo
- k1V331Kq01ZckTy94PwTWROkbNoiptIPMUc+4toCrsrhD+5y5EhBtEUQqI0WKOGdowfAfKVOYx
- XkCUTOcRWBRS7QlwTd/Hr0Xs9PM95bN/YD3NknjjFPPTp+3HhRPPcb7tatScChDJ4ch7JWBle3
- jld+GPfp6OY45NccFo/bZKAoOqKLPsytFJtuFpyu+YKEGr2nSajuk6ZDdcLLtWaa0CwimRVYe2
- 00xte/nGizb9OJSBgZ5CqlqvgeMPNgssNN4BAmpzuKkPe2H/8/lxM4s8x5jg8tyValxl8fz7Ho
- Skmu9eQPInD/f4DbzRbHCQCAAA=
-X-Change-ID: 20260904-build-speedup-25e11a00b3d0
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-build-speedup-v7-1-19a89034d8d1@kernel.org>
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+In-Reply-To: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>, 
  Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
  Nick Desaulniers <ndesaulniers@google.com>, 
@@ -86,483 +82,96 @@ Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org,
  linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
  rust-for-linux@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22764; i=ljs@kernel.org;
- h=from:subject:message-id; bh=GWaE9mWAKrOwBos2NZwGfSKdw2J39cJ5NiO8rur9zxo=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKFlaxatB5UaqhnOvIVV/Eu3MHKr/opfLlmTljStZq2P
- y5T1PU7SlkYxLgYZMUUWZ5/Ed8fJBI2r/OCvxvMHFYmkCEMXJwCMJFiVkaGi8yXM3/mWoVMiklO
- 7a1xs55tWlxzgH9+ZXmDpOYmlZMejAzXj+7yezdJM2nyT/+5S+r+bv/w55H117SNDPKtoZsucLu
- zAwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3607; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=q8kD1OuubqsSyKV0BCLYpZ1YDIXvR9hKxAeKGrqIaOw=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKFlWwrPmyob7780HnK4Z+XHKv+zJtoWjvl/+YVeuprN
+ 8bqq3Us6ihlYRDjYpAVU2R5/kV8f5BI2LzOC/5uMHNYmUCGMHBxCsBFHjMy/LFd+Yz/dMbJ27vY
+ fl2+Z3sgaNLD/9Wuryv+Tgtv503nkmH4Z36lMc1kztXqmRvdYgzSrd59DWJ5ajn53qJ36/vm7Ns
+ 7gRMA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-A typical kernel build consists of a frustratingly large amount of time
-spent stuck in single-threaded bottlenecks.
+When each object's command line is expanded, kbuild has to figure out on
+multiple occasions whether it's built-in or part of a module and which
+composite object it belongs to.
 
-It turns out that there's a lot we can do about this and doing so
-significantly impacts kernel build times.
+This causes the time spent on each directory in the kernel tree to grow
+O(n^2) with its object count, which is especially problematic for instance
+in drivers/gpu/drm/amd/amdgpu with 310 objects.
 
-This series makes allmodconfig builds up to 36% faster, incremental builds
-up to ~70% faster, and noop builds up to ~90% faster.
+No-op builds (i.e. make -j $(nproc) when nothing has changed) are
+particularly impacted by this.
 
-Builds are faster across the board on every device I tested.
+Fix the issue by calculating this data once and looking it up thereafter
+instead of recomputing it over and over again.
 
-Machines used for perf testing:
+This has a particularly large impact on allmodconfig builds.
 
-* Threadripper -   x86, AMD Threadripper 9980X, 64 cores, 128 threads
-* EPYC         -   x86, 2 socket EPYC 9754, 256 cores, 512 threads
-* M2           - arm64, 2022 M2 macbook pro, 8 cores, 8 threads
-                        (4 perf, 4 efficiency)
+Whole build, 128-thread Threadripper 9980X, best of N runs:
 
-Cutting to the chase:
+                                         before   after     delta
+                                         -------------------------------
+  x86 defconfig, no-op make, gcc            1.1s     1.1s    -0.02s (-2%)
+  x86 defconfig, no-op make, clang          1.3s     1.3s    -0.01s (-1%)
+  x86 allmodconfig, no-op make, gcc        15.3s    14.5s    -0.83s (-5%)
+  x86 allmodconfig, no-op make, clang      16.2s    15.5s    -0.65s (-4%)
+  x86 allmodconfig, touch mm/vma.c, gcc    35.0s    34.3s    -0.77s (-2%)
+  x86 allmodconfig, touch mm/vma.c, clang  33.7s    33.2s    -0.51s (-2%)
 
-		== IMPORTANT NOTE on dependencies/build configuration ==
-
-Performance numbers are based on a build which:
-
-* Is based on v7.4-rc1, which contains the first 11 patches of v4 (see
-  the Patches section).
-* Was measured with these series applied (neither are required, but do
-  shift the numbers by a few seconds):
-	https://lore.kernel.org/linux-modules/20260731-module_ver_remove-v2-0-c9163858f382@linuxfoundation.org/
-	https://lore.kernel.org/all/cover.1788899473.git.jpoimboe@kernel.org/
-* Includes objtool changes from v5 (or equivalent pending rewrites).
-* Runs `make KRUSTFLAGS=-Zthreads=8 -j $(nproc) ...`.
-* Runs with the pigz tool installed locally.
-
-		== allmodconfig FULL build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc       344.2s   278.6s    -65.6s (-19%)
-Threadripper, clang     342.6s   266.8s    -75.8s (-22%)
-EPYC, gcc               188.0s   121.1s    -66.9s (-36%)
-EPYC, clang             259.5s   184.6s    -74.9s (-29%)
-
-		== allmodconfig INCREMENTAL build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc        40.1s    15.4s    -24.7s (-62%)
-Threadripper, clang      40.3s    15.6s    -24.8s (-61%)
-EPYC, gcc                70.9s    24.3s    -46.6s (-66%)
-EPYC, clang              70.4s    24.3s    -46.1s (-65%)
-
-		== allmodconfig NO-OP build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc        15.3s     1.4s    -13.9s (-91%)
-Threadripper, clang      16.2s     1.8s    -14.4s (-89%)
-EPYC, gcc                30.6s     1.5s    -29.1s (-95%)
-EPYC, clang              32.3s     2.2s    -30.1s (-93%)
-
-		== defconfig FULL build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc        32.5s    26.3s     -6.1s (-19%)
-Threadripper, clang      34.5s    27.2s     -7.3s (-21%)
-EPYC, gcc                28.7s    20.6s     -8.1s (-28%)
-EPYC, clang              39.8s    32.2s     -7.6s (-19%)
-M2, gcc			564.7s   512.1s    -52.6s (-9%)
-M2, clang		615.1s   564.1s    -51.0s (-8%)
-
-		== defconfig INCREMENTAL build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc        11.2s     6.0s     -5.3s (-47%)
-Threadripper, clang      11.3s     5.4s     -5.9s (-52%)
-EPYC, gcc                18.6s     9.2s     -9.4s (-51%)
-EPYC, clang              19.6s     8.6s    -11.0s (-56%)
-M2, gcc                  18.0s     9.9s     -8.1s (-45%)
-M2, clang                18.1s     8.2s     -9.9s (-55%)
-
-		== defconfig NO-OP build ==
-
-                        before    after     delta
-                      ----------------------------------
-Threadripper, gcc         1.1s    0.60s    -0.50s (-45%)
-Threadripper, clang       1.3s    0.66s    -0.63s (-49%)
-EPYC, gcc                 1.7s    0.66s     -1.0s (-61%)
-EPYC, clang               2.0s    0.80s     -1.2s (-60%)
-M2, gcc                   6.4s     1.7s     -4.7s (-74%)
-M2, clang                 7.1s     1.7s     -5.4s (-76%)
-
-Further performance numbers are provided for each commit giving a sense of
-what each contributes to the final result.
-
-			== Testing ==
-
-Beyond x86, allmodconfig was built with the series for arm64, arm, riscv,
-powerpc64, s390 and loongarch, and for arm64, arm, s390 and loongarch the
-System.map is identical to what the previous shell mksysmap produces for
-the same vmlinux.
-
-Also tested were parisc64 and m68k build as far as mainline lets them
-(a driver's static assertion and an undefined-symbol check on parisc, gcc
-16 internal compiler errors on m68k, none of it from this series).
-
-Kernels for x86, arm64, arm, riscv, loongarch, powerpc64, s390, m68k and
-parisc64 all boot under qemu, every text symbol of System.map is in
-/proc/kallsyms at the relocated address, and a module loads and unloads.
-The s390, arm and loongarch kernels also pass the kallsyms selftest.
-
-An x86 kernel with CONFIG_MODVERSIONS, CONFIG_EXTENDED_MODVERSIONS and
-CONFIG_MODULE_SRCVERSION_ALL boots, loads and unloads modules. External
-modules build against both in-tree and O= builds, and every commit builds
-on x86 defconfig.
-
-Build times are the best of several runs, no unexpected errors or
-warnings were seen.
-
-While some aspects of the build process have been changed, all tooling
-should function identically to before.
-
-			== LLM usage ==
-
-An LLM was used to first determine where the bottlenecks were then to
-figure out how to improve them.
-
-It generated a lot of code, much of it hideous.
-
-I extensively audited and rewrote a lot of it, and heavily edited commit
-messages, the cover letter and comments.
-
-The LLM has also orchestrated build runs, testing, debugging and analysis.
-
-I have manually checked for correctness in both build and running kernels
-generated with this series applied.
-
-Performance improvements were also verified manually.
-
-			== What was changed? ==
-
-Fundamentally the series improves build times by parallelising
-single-threaded tasks as much as possible and improving the efficiency of
-code used in the build process.
-
-kbuild, kallsyms, modpost, mksysmap and the rust build system were all
-updated as part of this change.
-
-Nothing too controversial was included. There are further improvements that
-could be made, but they would either by very invasive (large scale C header
-changes) or generate diminishing returns.
-
-                        == Patches ==
-
-Patches marked [upstream] are already in v7.4-rc1. Those marked [dropped]
-have been taken over by Josh Poimboeuf, who will repost his rewrite.
-
-   kbuild:           [upstream] Make .modinfo an INFO section.
-
-   kallsyms:         [upstream] Some efficiency improvements through use of a
-                     cache.
-
-   sorttable:        [upstream] Parse nm output correctly, for the next patch.
-
-   kbuild:           [upstream] Don't sort nm output unnecessarily, do not
-                     include relocations in the kallsyms trial links.
-
-   elf-parse:        [upstream] Section flags, symbol binding and a read-only
-                     mapping, for the next patch.
-
-   kallsyms:         [upstream] Don't use nm, read the ELF symbol table
-                     directly.
-
-   kbuild (1, 2):    Implement a cache to track objects, check dependency
-                     timestamps more efficiently.
-
-   kbuild:           [upstream] Move the toolchain checks into their own
-                     Kconfig file.
-
-   kbuild:           [upstream] Probe compiler, linker flags once at top of
-                     build.
-
-   modpost (3):      Improve performance through use of a cache.
-
-   modules (4, 5):   Emit module descriptors as assembly (*.mod.S) rather
-                     than C (*.mod.c), reducing CPU seconds taken by 10x to
-                     perform the task. Also shard module finalisation
-                     rather than running 10's of thousands of tiny runs.
-
-   objtool:          [dropped] Replace reloc hash with a per-section index,
-                     size the instruction hash to the code rather than
-                     hard-code it, and decode large objects over multiple
-                     threads.
-
-   rust (6, 7):      Set correct dependencies and build crates in parallel
-                     with C code, retaining the requirement that rust/
-                     crates are built first.
-
-   kbuild:           [upstream] Default to using a parallel implementation of
-                     gzip (pigz) if available on the system.
-
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Reviewed-by: Kees Cook <kees@kernel.org>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-v7:
-* Updated 2/7 to leave single-target builds such as 'make foo.s' to make,
-  as depcheck cannot see a header generated without a .cmd file being
-  remade, as per Miguel.
-* Updated 2/7 to compare dependency paths without a leading ./, which rustc
-  emits, as per Sashiko.
-* Updated 2/7 to fail, so make falls back to the .cmd files, when one cannot
-  be read, as per Sashiko.
-* Updated 2/7 to treat a dependency list cut off by the end of its .cmd file
-  as stale, as per Sashiko.
-* Updated 3/7 to keep one cache per class of source section rather than
-  clearing it for every relocation section, which was quadratic in the
-  number of sections with per-function sections, as per Sashiko.
-* Updated 5/7 to write the chunk rule as a static pattern rule, as per
-  Nicolas.
+ scripts/Makefile.build | 8 ++++++++
+ scripts/Makefile.lib   | 7 +++----
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-v6:
-* Dropped the objtool patches (were 6-9/11) as per Josh, he will submit
-  a rewrite.
-* Updated 2/7 to build depcheck after fixdep, which its build rule runs, as
-  per Sashiko and Miguel.
-* Updated 2/7 to write each depcheck run's fragment to its own temporary
-  file, so two make instances in one directory cannot corrupt it, as per
-  Sashiko and Miguel.
-* Updated 2/7 to delete .depcheck.mk files from packaged external module
-  build trees, as per Sashiko.
-* Updated 4/7 to drop the unnecessary .previous directives from the .mod.S
-  output, as per Petr.
-https://lore.kernel.org/r/20261124-build-speedup-v6-0-141a4f861c67@kernel.org
+diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+index 6127feb970c6..bbe9555c47a8 100644
+--- a/scripts/Makefile.build
++++ b/scripts/Makefile.build
+@@ -122,6 +122,14 @@ multi-obj-m	:= $(addprefix $(obj)/, $(multi-obj-m))
+ subdir-ym	:= $(addprefix $(obj)/, $(subdir-ym))
+ endif
+ 
++# Cache which list each object is in and which composite objects it belongs to,
++# once per object for $(part-of-builtin), $(part-of-module) and $(modname-multi).
++$(foreach o, $(real-obj-y) $(lib-y), $(eval part-of-builtin_$o := y))
++$(foreach o, $(real-obj-m), $(eval part-of-module_$o := y))
++$(foreach m, $(multi-obj-ym), \
++	$(foreach o, $(call suffix-search, $m, .o, -objs -y -m), \
++		$(eval modname-multi_$o += $(m:.o=))))
++
+ ifndef obj
+ $(warning kbuild: Makefile.build is included improperly)
+ endif
+diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+index 19e96b30a122..8936925d4d50 100644
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -2,8 +2,7 @@
+ 
+ # Finds the multi-part object the current object will be linked into.
+ # If the object belongs to two or more multi-part objects, list them all.
+-modname-multi = $(sort $(foreach m,$(multi-obj-ym),\
+-		$(if $(filter $*.o, $(call suffix-search, $m, .o, -objs -y -m)),$(m:.o=))))
++modname-multi = $(sort $(modname-multi_$*.o))
+ 
+ __modname = $(or $(modname-multi),$(basetarget))
+ 
+@@ -149,8 +148,8 @@ endif
+ # If $(is-kernel-object) is 'y', this object will be linked to vmlinux or modules
+ is-kernel-object = $(or $(part-of-builtin),$(part-of-module))
+ 
+-part-of-builtin = $(if $(filter $(basename $@).o, $(real-obj-y) $(lib-y)),y)
+-part-of-module = $(if $(filter $(basename $@).o, $(real-obj-m)),y)
++part-of-builtin = $(part-of-builtin_$(basename $@).o)
++part-of-module = $(part-of-module_$(basename $@).o)
+ quiet_modtag = $(if $(part-of-module),[M],   )
+ 
+ modkern_cflags =                                          \
 
-v5:
-* Rebased onto v7.4-rc1, which contains the cc-option-str series, so that
-  is no longer a separate prerequisite.
-* Dropped the first 11 patches of v4, taken by Nathan for 7.4-rc1.
-* Dropped the Assisted-by: tags, as the kernel no longer uses them.
-* Updated 3/11 (was 13/22) to keep the section mismatch cache in struct
-  elf_info, alongside the existing symsearch cache, as per Petr.
-* Updated 3/11 (was 13/22) to name the destination section index
-  to_secndx in the cache helpers, as per Petr.
-* Updated 3/11 (was 13/22) to take the elf_info first in
-  get_section_mismatch() like the rest of modpost, as per Petr.
-* Updated 4/11 (was 14/22) to fold the ksymtab string and flag emitters
-  into add_asm_ksymtab(), as per Petr.
-* Updated 4/11 (was 14/22) to inline export_is_kept() at its only call
-  site, as per Petr.
-* Updated 4/11 (was 14/22) to drop a const qualifier on a local, as per
-  Petr.
-* Updated 4/11 (was 14/22) so the extended version name loop uses
-  skip_unversioned() rather than repeating its condition, as per Petr.
-* Updated 4/11 (was 14/22) to shorten the module-offsets.c comment, as per
-  Petr.
-* Updated 4/11 (was 14/22) to remove the now unused MODULE_ARCH_INIT from
-  include/linux/module.h and m68k, as per Petr.
-https://lore.kernel.org/r/20261104-build-speedup-v5-0-0f6018be8dae@kernel.org
-
-v4:
-* Added tags, thanks everybody!
-* Fixed broken m2 numbers in cover letter as per Linus.
-* Rebased onto 36d4a11b56aa as per Nathan, see
-  https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git/commit/?id=36d4a11b56aa
-* Also rebased onto the cc-option-str series at
-  https://lore.kernel.org/linux-kbuild/20260919005923.i.879-kees@kernel.org/
-  as per Kees (impacts 12/22).
-* Updated cover letter to declare these dependencies.
-* Updated 1/22 to use /dev/null for objcopy output file, as per Kees.
-* Updated 1/22 so the .modinfo dump no longer picks up the arch's image
-  OBJCOPYFLAGS, as per Nicolas.
-* Updated 2/22 to define NR_TOKENS for token count as per Kees.
-* Updated 2/22 to Use ARRAY_SIZE() for token_profit iteration in
-  find_best_token() as per Kees.
-* Updated 2/22 to restore erroneously deleted comments as per Kees.
-* Added 4/22, fixing an already-existing sorttable bug that didn't matter
-  before but which the next patch can trigger in a problematic way, as
-  vaguely kinda-reported by Sashiko (incorrect analysis, but right to query
-  sorttable).
-* Updated 6/22 to add a comment noting that --emit-relocs comes from
-  link-vmlinux.sh, as per Kees.
-* Updated 7/22 to provide elf_open_ro()/elf_close() and struct elf_file, as
-  per Kees.
-* Updated 7/22 to also handle the section 0 overflow case (SHN_XINDEX, zero
-  e_shnum) in elf_open_ro() matching what sorttable does.
-* Updated 8/22 to lay out omit tables one entry per line, resurrecting
-  comments from the old mksysmap script, as per Kees.
-* Updated 8/22 to add sysmap_omit_patterns[] rather than open-coding, as
-  per Kees.
-* Updated 8/22 to check ferror() before closing System.map output,
-  as per Kees.
-* Updated 8/22 to grow the kallsyms table by doubling rather than in fixed
-  steps, as per Kees.
-* Updated 8/22 to use the elf_file helper in elf-parse rather than
-  open-coding it, as per Kees.
-* Updated 9/22 to reword the commit message to say the object state is
-  calculated rather than cached, as per Kees + Nicolas.
-* Updated 10/22 to zero depcheck's dependency entries on allocation, as per
-  Kees.
-* Updated 10/22 to never treat targets in the dependency list as fresh, so
-  that objects including a header regenerated in the same make run are
-  rebuilt in the same run, as per Kees.
-* Updated 10/22 so depcheck is not run for a non-existent directory/one
-  that doesn't have .cmd files. Came up in a private tree kernel robot run
-  for sh allnoconfig, as per kernel robot.
-* Updated 11/22 to put the toolchain Kconfig entries in
-  scripts/Kconfig.toolchain as per Kees, Nathan + Nicolas.
-* Updated 11/22 to add scripts/Kconfig.toolchain to the KCONFIG entry in
-  MAINTAINERS.
-* Updated 12/22 to use Kees's new [cc, ld]-option-str functionality as per
-  Kees and Nathan.
-* Updated 12/22 to check negative options using the positive form, as gcc
-  accepts unknown -Wno-xxx options without complaint, only warning later in
-  the build. Came up in a private tree kernel robot run for arc, parisc
-  randconfig's. As per kernel robot.
-* Updated 14/22 to emit each export's ksymtab entry and CRC in one walk, as
-  per Petr.
-* Updated 14/22 to fold extended version emitters into one function, as per
-  Petr.
-* Updated 14/22 to fold dependency collection into add_asm_depends(), as
-  per Petr.
-* Updated 14/22 to add a weak __this_module symbol to module-common.c so
-  debug info continues to be provided for it, as per Petr.
-* Updated 17/22 to split the DWARF skipping in objtool into its own commit,
-  as per Josh.
-* Updated 17/22 to index out-of-order relocations over a sorted order
-  rather than doing a linear scan, as per Josh.
-* Updated 19/22 to rebuild dropped relocation index under a lock as a
-  belts+braces measure (contention shouldn't actually happen).
-* Updated 21/22 to add rust as a dependency to rustdoc and rusttest, as per
-  kernel robot.
-* Updated 22/22 (was 20/20) to add pigz to scripts/ver_linux as per Manuel
-  (and previously I think Kees suggested it also? :)
-https://lore.kernel.org/r/20260923-build-speedup-v4-0-73128809a4a4@kernel.org
-
-v3:
-* Rebased on Linus's master branch.
-* Fixed link to Josh's series, which was wrongly pointing at a single
-  commit as per Andre (off-list).
-* Fixed typo in 11/20 (+ fixed a couple more), as per John.
-* Hardened depcheck in 9/20 against a .cmd file with an empty name as per
-  Sashiko.
-* Updated 14/20 so only the top-level make instance builds .module-common.o
-  the chunk instances treat it as a plain prerequisite, to prevent a child
-  accidentally building it as per Sashiko.
-* Updated 15/20 to drop the relocation hash altogether, building one
-  section at a time incrementally, falling back to linear scan for anything
-  out of order (not sure that'll ever happen though?) as per Josh, Linus.
-* Updated 17/20 to limit the parallelisation to the --link step only (in
-  practice - objtool's processing of vmlinux.o) + updated commit msg to
-  reflect, as per Kees.
-* Updated the commit message in 14/20 to give clearer rationales for the
-  batching of modfinal instances, as per Kees.
-* Dropped what was 18/21 - the rustc front end threading patch, as the
-  parallel flag name is still uncertain and a user can set
-  KRUSTFLAGS=-Zthreads=8 to get the behaviour without it. Also updated
-  cover letter pre-requisite section to mention this, as per Miguel.
-* Updated 19/20 (was 20/21) so modules_prepare no longer builds rust/
-  when a goal that builds the tree is also given, ensuring duplicate rust/
-  builds do not happen, as per Kees.
-* Updated 20/20 (was 21/21) to remove the reproducible build doc update,
-  as per Kees.
-* Updated 20/20 (was 21/21) to have pigz use the make job server and to
-  define a specific kernel build variable for this - KPGZIP - also fold
-  in a further suggestion which eliminates a wrapper script, as per Kees.
-https://lore.kernel.org/r/20260917-build-speedup-v3-0-9ecf4163ff36@kernel.org
-
-v2:
-* Rebased on Linus's master branch.
-* Removed the first 2 fix patches as they have been taken to upstream in
-  commit 281b61d408d4 ("scripts/mksysmap: drop the MODULE_INFO() symbols
-  from kallsyms") and commit 59351365ac27 ("scripts/mksysmap: fix escape of
-  '$' in the __pi_ pattern") - thanks Nicolas!
-* Fixed patch 3/21 (previously 4/23) to check error on close via ferror()
-  and fclose() as per David Laight.
-* Updated 21/21 to not use threads for modules, only for vmlinux, and
-  updated docs to reflect this.
-* Dropped patches (as was) 13 and 17 as the equivalent work is being
-  performed upstream:
-  https://lore.kernel.org/linux-modules/20260731-module_ver_remove-v2-0-c9163858f382@linuxfoundation.org/
-* Updated the cover letter to mention the dependency on this series for
-  perf numbers.
-* Fixed various typos.
-* Checked all of the hallucinated sashiko reports. Replied inline to emails
-  to keep a record of them but not going to repeat here, unless people want
-  a list.
-* Fixed up 9/21 (was 11/23) to fix the bit of sashiko's report that wasn't
-  hallucinated - check ferror() to bring depcheck in line with fixdep and
-  kallsyms.
-* Fixed up patch 13/21 (was 15/23) to emit the __this_module fields in
-  offset order to handle CONFIG_RANDSTRUCT as per Sashiko.
-* Fixed up patch 19/23 (now 17/21) to resolve various races. Sashiko
-  hallucinated a lot of the report, and missed some stuff thread sanitizer
-  found. Resolve call destinations serially to resolve most of the valid
-  stuff and add a lock around pv_ops, and instruction hash freed
-  properly. Tested and confirmed resolved locally, as per Sashiko.
-* Fixed up patch 20/21 (was 22/23) to only build rust/ when modules_prepare
-  is one of several make goals, rather than the only one. This matches the
-  rest of the Makefile's behaviour on this and ensures rust components are
-  built if multiple build choices are passed to make, as per Sashiko.
-* Fixed up patch 5/21 (was 6/23) to test CONFIG_ARCH_VMLINUX_NEEDS_RELOCS
-  directly in link-vmlinux.sh rather than plumbing a var through, for a far
-  smaller patch as per Nathan.
-* Moved patch 1/21 (was 9/23) to the front of the series and dropped two
-  comments, as per Nathan, so it can go in ahead of the rest.
-* Added patch 10/21 moving the existing toolchain checks out of
-  init/Kconfig into init/Kconfig.toolchain, as per Nathan, with 11/21
-  adding to it.
-* In 11/21 (previously 12/23) Moved -fno-stack-clash-protection back to
-  the Makefile to fix an issue with ppc32 as per Nathan.
-* Updated patch 15/21 (was 18/23) to drop the dead end cache as Josh has
-  one in his noreturn series:
-  https://lore.kernel.org/9d4b8ccfed745ac47a954aa2e1de62a85197122d.1788899473.git.jpoimboe@kernel.org
-* Also updated patch 15/21 (was 18/23) to hash relocation sections objtool
-  creates itself and moved cache-to-hash copy into elf_create_reloc(), as
-  per Josh.
-* Split the instruction hash sizing out of patch 17/21 (was 19/23) into its
-  own patch 16/21, as per Josh.
-* Made the rustc parallel front end opt-in in patch 18/21 (was 20/23) via
-  KBUILD_RUST_THREADS, as its output is not yet reproducible, and dropped
-  the probe for the planned -j flag, as per Björn, Miguel and Nicolas.
-* Tested changes to ensure any flagged issues were resolved and that
-  nothing broke.
-* Did a re-run of profiling numbers to reflect changes and updated cover
-  letter and commit messages.
-https://lore.kernel.org/r/20260914-build-speedup-v2-0-39817ec5db23@kernel.org
-
-v1:
-https://lore.kernel.org/r/20260908-build-speedup-v1-0-5dc1ac01672d@kernel.org
-
----
-Lorenzo Stoakes (ARM) (7):
-      kbuild: calculate list, composite object state per object
-      kbuild: implement and use depcheck to check dependency timestamps
-      modpost: cache section relocation mismatch state
-      modpost: emit module descriptors as assembly
-      kbuild: batch module finalisation
-      rust: make exports.o depend on the headers generated for it
-      kbuild: build rust crates in parallel with the rest of the build
-
- .gitignore                           |   1 +
- Kbuild                               |   5 +
- Makefile                             |  22 +-
- arch/m68k/include/asm/module.h       |   6 -
- include/linux/module.h               |   3 -
- include/linux/vermagic.h             |   2 +-
- rust/Makefile                        |   5 +
- scripts/Makefile.build               |  32 +-
- scripts/Makefile.lib                 |   7 +-
- scripts/Makefile.modfinal            |  40 ++-
- scripts/Makefile.modpost             |   2 +-
- scripts/basic/.gitignore             |   1 +
- scripts/basic/Makefile               |   5 +-
- scripts/basic/depcheck.c             | 520 +++++++++++++++++++++++++++
- scripts/mod/.gitignore               |   1 +
- scripts/mod/Makefile                 |   8 +
- scripts/mod/modpost.c                | 667 ++++++++++++++++++++++++++---------
- scripts/mod/modpost.h                |  11 +
- scripts/mod/module-offsets.c         |  32 ++
- scripts/module-common.c              |   3 +
- scripts/package/install-extmod-build |   2 +-
- scripts/tags.sh                      |   5 +-
- 22 files changed, 1183 insertions(+), 197 deletions(-)
----
-base-commit: bc71431221f5ba8bb33918399552636e059c2c45
-change-id: 20260904-build-speedup-25e11a00b3d0
-
-Cheers,
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
