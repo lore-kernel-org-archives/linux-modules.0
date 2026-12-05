@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438722;
-	b=eYUBJR8FwVIny8tjt4FKtt4E10K4kPo0qTK7zNaOKO53lI00OdQ54CEwHRRwdV9dvJcM
-	 ebDHNuYUAwE1Ar6x5Z0IVsKLTzXcG02Jis1PhLam71zC24UdzAjj1J6NO6AkDDHBRDP3z
-	 R+xmjFvLjbTIZVeT7/9loa77NwIQjWMVCGwAnYTevhTb5ZRsW1E417b5sKWUMyj7sE0CU
-	 s3yDyXl2854f/uHPVgGc/4qV/BmSkpGmGN5/meSDEDizDMucA5WBj2RHzputtB7xEcKM4
-	 djH74VBayip72fWNkLeresiVM1fmPChdVf/Z9CuaKZo+VLksmNUzvbTVMKUiSrTjYSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438722;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kZN9tC4kcRu6/E8YWG+CSRt11wn/FeVBBpn+kRr7KAk=;
-	b=zUYNNR+zYgHFk0QjMGu003Rzom0QC1wKfI5VERQnsz4Gbm7+oR6oFUa/ovBXk/bycM6L
-	 kFGZqO7f+ECbQrAN1s4jRWMRSpi3Md1FUDMDoS8zgUoAPL/xx7WmYwxyvRXcmzftNHuG6
-	 +h0C2W5G5g5BLJz7r+ux7Pfuj9r/e0Bee+vwYxSt7s6+Joc8ANtNpJll49J4dpK7WJ7I3
-	 bFkS6ZJMukB3J9nAOqoTSa0vCDR9IxpFvQ5Z6xzE7IlCPZwJADBVX6GBMKDDrTkUGIw0q
-	 QMqsdAyxM6rok4+HPTUULxn9bt418pjHTgNIOs7/GUWijsQNgBRLtRqwr5+9xs7BcKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796485376;
+	b=osKEc54YFJRCvwo3+CCKuWgEQcEDNgZvRQ1DzA/ZvPMuZ/BPGkE4RYJEle556wzAmLAv
+	 IQJ36grHQe4coXfUZUObczPuO1Go55fPyfKRjoWhmX78Y/+c61acOuLr6DlQUssqMB/P5
+	 ZtusrMQ7Sw4U2QVWaq6JxVtbi9EcRd3uct+6JRZqIDhXcz9vnshnFbdHcVrPdZeTsxT6g
+	 WFfKO5SrOw7y2inRJ+nve4I0L76xcOjBstVdgAVaMDw8Z6DtIXw+Feu3Cd+Fe9h33B0nu
+	 SGJH7n5nGw/VguyjYZO8T2wyP8FfI6TywuveFX+x7q03go6JklkB4uj6PGEOOgfF7Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485376;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WPCgAb1/cyLmuHL+Iu4aLGLGpNZDFXDYm8nEMgBRKjc=;
+	b=yKM3RzQ9ODVGvFo48Vk0hKoyoPhyOos9ltbQf9UE06ljh2H1jdzq+EmFjf0cF2x70eyz
+	 YEbT5GFAQG4BP41FJQLH2bVgDsVRjKy/FPsse0AI4nDNpM5MQfrHg2Dn3NGpO/bn+dekE
+	 meHrVAAxp7qg9pxhoBY2ZTB1UW3CAJbwQrSiXNKfa3WShU21k6k8ZEIaYeCj8yrfllM/8
+	 vOGIbeqSrVIceFcNekFEZh92ZVMAmXsZHbejYW+399P7Ke9lwC5mEDkymwaiMxrl3B3gV
+	 OtGzG+8k47HKzYyEGNemzm0+iI0cgMD25kuRVHFuRv+WdkJwFNVWr9qraAsv36fs3AQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTySCn6M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5D1606A32D
-	for <linux-modules@vger.kernel.org>; Sat,  5 Dec 2026 02:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5D1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543D2606A332
+	for <linux-modules@vger.kernel.org>; Sat,  5 Dec 2026 15:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 543D2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR
-DKIM-Signature: a=rsa-sha256; b=bMujiroscUihf3NEkp9ZxGCIHHdc7Fe7dJXD+u5YxMNMUjp7bV6FpeGgrJVcuYtPR1vNOqPS+JpGU8joPnoQjIq6tkGM7lwsXHCJZLh9eGOkbexyQ0Co1f0V4n4WSGC8+cqpE6gQsse/LdW3DWU+z8yR8TA3q0BdWe+uxRulaldSgc3jcWZYsL2hS2trasy4Bpj35gXNxA9ZwlPXLP/chZRnBQWsz/ixUzgDBxgzsYozdjDJbZUjPMLS3S7bmzwU9m2+Y4fU3AvJm4Q5CNT/63ksFTqIwJN4qrzY/rDQRlYD4uwzOLwX+qCxWW3SVPBbqIAyyEx2J1jVmjOmSW5g8g==; s=purelymail1; d=atomlin.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Lv6T57RRKFsfWd2p9cnMfbe9TkteL+dpsmavsrhrKKITgs+gnnfMJoA2eRlejAka4EvUX1unJizSwaf6wbIR1IFhmP5wd2Gd88dL8214UFnw2PFpj3SmiPgM/hyNCVx68VzFz8A+kJNTAGBzMlf3DKbdJ4O1/HO6fxMilTrhAbW7M8VNFVPlRBrhPuSu4JLfL9FEv5gSV8cwMKu8qO45JbhVMulscQC/xkFQ+7CT9Kv+XDp5Ab3WhCLzJij27gH8rKe5QkNiPx8yjOxjGVo6YR72G1aeeKR/4IM2uGiKHrAG8z+vMitygD+i3/LlopBAUW5lWNBMYe5tHjpKkGCA/w==; s=purelymail1; d=purelymail.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-modules@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1769384614;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 02:44:30 +0000 (UTC)
-Date: Fri, 4 Dec 2026 21:44:29 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net
-Cc: akpm@linux-foundation.org, gregkh@linuxfoundation.org, 
-	mhiramat@kernel.org, boqun@kernel.org, neelx@suse.com, da.anzani@gmail.com, 
-	sean@ashe.io, chjohnst@mail.com, mproche@mail.com, nick.lane@mail.com, 
-	linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTySCn6M
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3afef63434bso2462621fa.1
+        for <linux-modules@vger.kernel.org>; Sat, 05 Dec 2026 07:42:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796485374; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fxJDuF8PVnz1hfT75y4GSQcFUEA5iPZD4p7LTYwTzrRixN2GsmQcVuzBwY7+4qvthR
+         z8J4/xOfBNDsr+JhZRdTktAGi66qbOgeX5ZKHFKEsaodCgN5npG3Fqgbli9fNF73N5Gs
+         k+U5uUETMkj5NH4Q6xPg8niSZgiBSvueH8GROmiIizNeV7KyM8E1PJu8L+stwhfCGRx+
+         kCRGKgtOyMlpHVIOc8qw4NCQ8sE9ktA3GwEeOdr030p074ZLgyRJABtcMdLyxa/RzSNf
+         dBSjmiKm2BzPZi/L8C7lmO41PUxKKNk9ZXZ8qOxJvhGtd6ZkTyKLpg6nM80cODd0xwR4
+         OzFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WPCgAb1/cyLmuHL+Iu4aLGLGpNZDFXDYm8nEMgBRKjc=;
+        fh=xuPpLDiVjNv5k5N0nTX9xUPc/8MY5c1Jefp9/iRTBSw=;
+        b=kDp7INZfYM/aepobEwdoo+kX3hINR/70o9u6IU5AJktlYNgapew8DwgUz1CiLWi04c
+         ER5vrnZYFCW0618T2fnyeeZY+Zi5RUwqH3iG0jbT6lVBzZj5UOOwWOix3b7z9CUXrTzg
+         GPmYdovp4+fZJweY7xKySeDUAzEQBm9IvVm2ct+MkGI7XOE2nPx9yyayz5YQ5DLDOfyF
+         wNfPtV17i7KpmjP4YvnEmCmZzfkpHLxl9pDZ4YDC4KGaS0pJEPfZBpV58+Bdi1BmuyYD
+         d8q6uaNA9YQ4bBDy5Ad74K7lSvu9STA4mIFaAGzXxrtJf3G3VO4l53/ll6/6Hn51gzxT
+         Tkjw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796485374; x=1797090174; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WPCgAb1/cyLmuHL+Iu4aLGLGpNZDFXDYm8nEMgBRKjc=;
+        b=pTySCn6M07I1xfUHDaTTClHu7Xzxe4r7/t4zLBjSaJUIOPv4kBW3grt5hMcQAUjPDa
+         der6fTt8uzKRgDUqxo/I1txbTwNO11yAH/8S0/ou9uyig4yBzXpf3ySXyRYGFIoyTpPS
+         aF0aGpBc3G8cFQ8/xWlxPhzGGhnjkMOHMPgWJW8NFO5xxbI09UZkvg5WSlImNNpqNU7j
+         iMU7QD7loN87ISQNDO+2mzO5rlwxZCt3Xu6OefEf97TxOhKvSx4soNxZ//oxooD08Ec+
+         qu946/SvfSW5Yuiz55/+7SqITOQoVq6NmqdrU6+AXghg6pBPKk2akKNdMARQuhFzFDPs
+         Jccw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796485374; x=1797090174;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WPCgAb1/cyLmuHL+Iu4aLGLGpNZDFXDYm8nEMgBRKjc=;
+        b=Q9Ity4Y4Z3c/Y/q6hVFtAHI8EdwQWW6vvVa3Sflp1deQWH1td/KkqiN7+arcIjorDK
+         gfPqxd0Cvq+sP9RRxUwLgfZGMQlyTHzJqGw8Dw5ja5jSTVmWoYMDjRcO96q6sAH3PCzq
+         Nc0hHGW9wNgxn9WaDRrOq+rALzadLancbqUDgzjvznsizp7P95aN9je4x4mYZINBXpcu
+         qTEMCSBG8e1mJJxGgXQgremcTsognMHbVagCEM4O9vOEKVmZoq1xVUEFOezWzz/MS8Ah
+         kIrg++fz6Vv9PTZxj2Y/8loGdq05iDj7/JWaHnhjdS+C25qab0qPiiKJ7D3ixuNUsL3n
+         5Ryg==
+X-Forwarded-Encrypted: i=1; AL+hErGkypV5nBYGHdlhTYC56Kw3kGxpBcejvQrH8wtPqQvEjP9onQPRKIwZNYxSrWSckrfuCABQX4dZYXPcTY5v@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtt1rllQC3h/4ib3phMFkXUs1Rp8yScrkSb4FFCQrWpqob/PTV
+	pKW7lLYNCIQyDdxGingUyjzdK/XYCi/DZKR0mwDpTjoWBwiso/9C+63Emrj/mIvYzEk1OcOZz8G
+	8mmFvB+u6xdkEixLJZj8mbmB5zXed8g0=
+X-Gm-Gg: AZFdTZdA9ATTSVHDoYgvyYAQhmyHmyzLg1inprZ0J3Pzh52quFaVUvxz7WCY10znsv2
+	tvcp92R47x5T0yldvmgd3X7tJeYfXu5r4nc62QfuCx4alM2w+1BBpuNCy+IC2DT2CbddbVTMvxr
+	bt5P63dH2TmUahmzZJiHVh133ij/uf48qMB/AIB2psFgWO/n7c1T8UXzgD9dZT7IU/IKw31p26L
+	fTeHmXmTcgDttmaA7Usx9+zOms1A1btxMT2e3mFOG5Fk7Wyv/O+jKkKv+4MPpj/x252CplqRCoQ
+	x0T0RJ7lKq3pajwNiosV3gPMSBI3RGW+vwPMQUlu10b1eKmhuAe5qhCT1oDT/OKkUSGv12+3qEt
+	cixRVYCmpp8MA7q/9kgDt+oSq4F09Q367BnRCtyjAXXl62h7jiPVPlqquwYSmCTKOnRt2jtFIc7
+	yUv3aeGtyPwsBGfjtt2FHKdpkC/+jTEMJwrh1Vnca8HBy3ujlFEiB+yxAqTqSjZwcDam5JCSLvv
+	dv7DFyWNl2CZB/vnktS0s5LIdZjF+09qw9KzpbFKYYXAclCaCOmm7JUkTHOadbbNZ0umQ==
+X-Received: by 2002:a05:6512:304a:b0:5c0:465:3fc6 with SMTP id
+ 2adb3069b0e04-5c38baffaf3mr765913e87.4.1796485374109; Sat, 05 Dec 2026
+ 07:42:54 -0800 (PST)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -66,64 +106,44 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261106164521.116168-1-atomlin@atomlin.com>
+References: <20261106164521.116168-1-atomlin@atomlin.com> <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+In-Reply-To: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Sat, 5 Dec 2026 16:42:42 +0100
+X-Gm-Features: Aa3M54qoX6ytJruWtQR89rMYCyC1i_t3DgjZqQowipRcc7xpsm3JSxEWniqhJJ8
+Message-ID: <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
+ built-in modules
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, petr.pavlu@suse.com, 
+	da.gomez@kernel.org, samitolvanen@google.com, peterz@infradead.org, 
+	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, 
+	neelx@suse.com, da.anzani@gmail.com, sean@ashe.io, chjohnst@mail.com, 
+	mproche@mail.com, nick.lane@mail.com, linux-arch@vger.kernel.org, 
+	linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 06, 2026 at 11:45:18AM -0500, Aaron Tomlin wrote:
-> This patch series extends the module_blacklist= command-line parameter (and
-> its modern alias module_denylist=) to intercept built-in modules during
-> early boot. Currently, when a driver is compiled statically into the kernel
-> (=y), the parameter is silently ignored, precluding administrators from
-> suppressing problematic drivers during boot-time disaster recovery. This
-> series resolves that discrepancy by mapping built-in modules to their
-> initialisation routines via transient metadata that is freed post-boot,
-> providing a predictable and consistent administrative interface regardless
-> of whether a driver is built as a loadable module or compiled into the
-> kernel image. Below is a detailed breakdown of the motivation, operational
-> rationale, and concrete use cases addressed by this work.
+On Sat, Dec 5, 2026 at 3:45=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com> w=
+rote:
+>
+> Since v11, this revision has also fixed CONFIG_RUST=3Dy build issues for
+> built-in Rust modules (moving struct initcall_modname outside #ifndef
+> MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
+> non_upper_case_globals) as well as handling __modname_ symbols in
 
-Hi all,
+This is referring to issues introduced in the series themselves,
+right? i.e. the new `initcall_modname` struct. If this is not correct,
+then please use a separate Fixes patch.
 
-Following up on this series posted on 6 November [1], as it has not yet
-received any feedback.
+I am also not sure I understand the "MODULE for bindgen" bit -- unless
+I am missing something, it is simply that one shouldn't add the
+entries to the sections if it is not a module, just like in `init.h`.
+In other words, it is unrelated to `bindgen`.
 
-Petr, Daniel, Luis, Sami: when you have a moment, could you please take a
-look and share any comments on the current revision? Also, Miguel, Boqun,
-Gary, Josh, any feedback on the Rust and objtool respective hunks in patch 2
-would likewise be very much appreciated.
+Thanks!
 
-With regard to the earlier arm64 allyesconfig revert on v11 [2], the linker
-log showed "file truncated" in GNU ld alongside invalid $d references into
-discarded sections from unrelated sections (__patchable_function_entries
-and .init_array) in kernel/kheaders.o immediately after pagemap-headers
-triggered a kheaders.o rebuild, which suggests a truncated or stale object
-file rather than a defect in .initcall.modnames.
-
-Since v11, this revision has also fixed CONFIG_RUST=y build issues for
-built-in Rust modules (moving struct initcall_modname outside #ifndef
-MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
-non_upper_case_globals) as well as handling __modname_ symbols in
-tools/objtool/klp-diff.c. It has been built and runtime-tested on x86_64
-under virtme-ng with both built-in C (kheaders) and built-in Rust
-(rust_minimal) modules, verifying module_denylist=, the legacy
-module_blacklist= alias, and hyphen/underscore equivalence.
-
-Provided there are no objections from the module maintainers, Andrew, would
-you be willing to queue the series into mm-nonmm-unstable for wider
-linux-next build and soak testing, or would the module maintainers prefer
-to carry it via modules-next?
-
-Incidentally, patch 1 ("module: Treat dashes and underscores
-interchangeably in module_blacklist") is a self-contained fix in
-kernel/module/main.c; I would be quite happy to split it out and submit it
-separately if that is preferable while patches 2 and 3 are under
-discussion.
-
-[1]: https://lore.kernel.org/all/20261106164521.116168-1-atomlin@atomlin.com/
-[2]: https://lore.kernel.org/all/d930924e-17ff-4b3d-82a0-7220abfd121e@sirena.org.uk/
-
-
-Kind regards,
--- 
-Aaron Tomlin
+Cheers,
+Miguel
