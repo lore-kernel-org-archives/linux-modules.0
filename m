@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796522141;
-	b=rU5YPs8amHNvgtwmHlYaDG6USIvrmdDp+WSZl0Qg6LE5kzT1V1/WQEmrGD+x1qL5VttE
-	 ek6k+hwuvaTXMiITZucs4NQvx6VQY5f+E1TB/A8brC2JZZfmZrMvKzofhj3ODFJh/4ahe
-	 V9PzzQkK3591VQoLm/9PGImSv1e98iJRAQdrPrwmXXMTI+DwA20ByCEi9VhNl/4w0ywcx
-	 lUQEi1UXJieXZ2JwUAspPuZZhkKYoY+Xn5yfZ4CTlvnwUvXsosGvSs1Th0IjuNMgtHfCx
-	 K6YVvSIxefja429s3yURJwh1QdaUkdH0egOjUqv0ItKFb0G0raFJNyHqpuJvYW2qNbQ==
+	t=1796582824;
+	b=zfO02EgqugHKQP1SqTQVWMJrp7SM6pWPgYuGEPBBoKciOiXck2pm7wOuygZKSUTFNJgC
+	 2S66V1oahy8eEblk/va0Xbl8GOqMg2yi3JgHd+V6xDmq6aQY7s7p9aJI8D5g1LtnM7336
+	 tfDjr/Nz6GpZ6x/P7eV7zAudr/NIXj/urIZSMFIJNJkejIWQnM1I9qJ97rX9EvWwvhxIl
+	 /iPAgElvUF76v957RORAj36qw6KZ1aLW9Ee99md/IodVzLQw/LyY3D6+A+omfi0uTrbly
+	 gIea2YM1/rmvql16TPrFzK7FFDh1kQEuxQiOMfoR+o6nQlRsUd+2uq2G2o3OkzwD9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796522141;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=DCMuERCcbmk7y+mWCWqUd7AjUGv5yDqrBViFcSfYKlU=;
-	b=2u/iopEUSxm3oWtvKxbp3f04JAGP9PMDYC7fFYnjd0U2v9ObGhVUP4Mo+GMG8AwwaAPm
-	 8EMa1Z2nOUZx6C7g/lzbq9Zowc7RvsdkHuxqZCaRLi2hVoISWonOu4z9tLTjv4p4hjHLx
-	 rRQz8moVQ5THBwvfsu/W6t3pEXQ3tmn2vviuSSc3fh06qcTc5fhZEeoJC+vwfg2j/V2/o
-	 ZEAZXODZ6HntfSTVNPgLaEjmErnDxoTbvea2lGiISFTrJkY1lIHUq0cb8PaK8oCc0nb+s
-	 4w4+hUQ6NGkBD3rS4V/J4qdMiFCqrqgH1Y89Dp4EousXtXb5WGLsmlXf7wuca5nPkUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582824;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=;
+	b=DFdGkpJIGKz1WAmC8MVuoEujPve0FAXDFO4NAGxHjtllDfRXNX6F/5jhIt1pawq0nUuS
+	 3EPOPDqYf+eCIHR4QXcoLSyZ1EBWXgQDYvC4KbcxxvCMLNPjlxRufU69FBOhBbGjeb4wX
+	 y4r1Gl9zRybz1ujT3ZXV4EYfuX0RVWSoUYea0PH3MhcTGOxE8d4MSOXIZ+ZO7dLamv2UM
+	 isG43Q2niqGJ1rZyTcQYIjvEOWLtEHgVg1X2H38cInWgczulbQpZKUqd2GnNkmpkSfmjU
+	 qBoZ6zndmy+KlEzArTiB0Bv5kJLFzERCEkRpLjhauSuSesZ+cw4B3+HRcx1FpxJil9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Qb9fi8LS;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E815F606A31F;
-	Sun,  6 Dec 2026 01:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E815F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81130606A322;
+	Sun,  6 Dec 2026 18:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81130606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Qb9fi8LS
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb52a98;
-	Sun, 6 Dec 2026 09:55:34 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com
-Cc: atomlin@atomlin.com,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] test_kmod: Stop worker threads outside thread_mutex
-Date: Sun,  6 Dec 2026 09:55:33 +0800
-Message-Id: <20261206015533.3417145-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id A54B9138011A;
+	Sun,  6 Dec 2026 13:46:59 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:47:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582819; x=
+	1796586419; bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=; b=C
+	0dcLjKbH2ZJlZUD4Jk3BZjBK/mveJ8FVah5yN2GCSe1MRy3UvCdjCiRWTOqvlGZ7
+	ZMj3Qm57ry5fcUA0QwscFe/yfmjYh1wAgUeUMj5+HrmBxO8C43EtI/KoPII/afJn
+	x6YrnoJfzJk1TPDHwgbn4lbIzXDaZTHtssB+tSsI8xwn/3vAUdJEjAijyPHXOMW2
+	wlQlLw9LbZTHpOK+Ebrt0+Vs1dh4/t/dOaAv16bp84tNsJhdWdIeaEa/I8MCtnpA
+	At6jluyvHRw+WqC8MM/XznxWAWy3CJIjzsLKB9WkbZwYgYJ8Ds+R7E4+Jgk9LhVo
+	8aKTHWzmiIC04S8QCKUxg==
+X-ME-Sender: <xms:ma0Va6XEpcOzC2EA24x8HYxsexaYZJpVzpZr5o1K9OkrGJFRucLxoQ>
+    <xme:ma0VaxbM63XDGnVY3k5Dgc7XcY6Tp1WDGsEwiFLl2l20W3y_KUfOTaajSHcysomxY
+    2E41IY-LeamP8_Q2C8KcBnrY0uKoawg8x5JklQPlvq3ToY04pi4lTU>
+X-ME-Proxy-Cause: dmFkZTE3fc9FeaBcZDDTTlaT9azre001/OaCAyFXrP3310EOQcCkt2XdLBdqwK/uob9LTj
+    cM6MDMBOJjs+tVdIQeL2MDrS1fwuyzP0kSj1+arOq/QSUM+r5t01rvabtxysQKuRiIekR6
+    ZclA8mwowMtOBnNjMoswxxVYrr23PBq4ZmGml0KQim9W6whvn8bLqmIWHh2T30ra0ZtHRH
+    ckmkBSZX83H1jigTVMPsVgXFC7E/GGvkJ/XLN3iZdubZSNUHl7JLIKf6cfPK/uzNHTNMYe
+    +2CybKuMfz5hbKpOFw6tnuoim2bKTAltad4ZLnTvKgUBX58Vf0cLWumdc3xTamys0GYhM0
+    WJpvHLfoVbYuIhmFSKGRkpRCQDPa7/qwkZKqXyKw0vB37+YJ6MzKVXvB3/qY6j8CsxbBDc
+    IY1bh20OvIgXl//9yTrQ/OgpuYu0XjxH8GAPK7Ptjs+zQpZGC9XrkY8La/A7QclMqIZNiK
+    zt2v1/RCga8LLr3GhGZKkDhahI6taxTHmx3ND0ozy0zZlzk7ZXn9mdMmRu0h6yT+bYfKWn
+    W3yHibDltP6zBg6q8auSR2wxAEAvNny+1xIhcrqkHzwBsbBw23Po03PqSB3nNtzAYEaWju
+    m9Nw6hKQCCqqmvs1tamGFYc+qhK6sAil4sMN16AtPkMm9D604SpjreQxb//Q
+X-ME-Proxy: <xmx:nq0Va0g0aw5KVzqPpkav-wRduyOF0yIc_ZXkX-g906kidN1MKKl_sg>
+    <xmx:nq0Vaz1YHrvZ9QMBocfYRuWW0tI8kL-NpnkM5cI035W8hKiQTSJDiA>
+    <xmx:nq0Va1D2-woqwNGWOk56ZVRtuZeHNgRow8OcU0ukDKBv0T7nq6Iabg>
+    <xmx:nq0Va4GLVZarrz8gpZili-s8t9L2EJAvPYBmetEkq77OETMDBHmpMg>
+    <xmx:o60VawM0Mbk3UVkei3gl_BmFSehHkXfprBWpqt1h6BTqYTHRAXauMsqD>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 15158F8009E; Sun,  6 Dec 2026 13:46:49 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -57,207 +83,149 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa249104c6f03a2kunm2531b5de992ee
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUlPVkpDGkMfSh5DTx5OGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=Qb9fi8LSgSrE7KaLOBBVe5msg9wAyVT4vwhyYoQjCyb19Kd397KDepqvq0K9cQ3BEdjhWPcFImovSDA3f5eWIIZtqhKK8SOgGqIxedn5OFh+s5w8ZtAv8tC6WmNVC+BE2r3Hykn3d0Yewu4BIh/8nxk2Gz2i7NJA58+qOu0Rd2g=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=DCMuERCcbmk7y+mWCWqUd7AjUGv5yDqrBViFcSfYKlU=;
-	h=date:mime-version:subject:message-id:from;
+X-ThreadId: AeKIDG5f-1vF
+Date: Sun, 06 Dec 2026 19:46:28 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ "Linus Torvalds" <torvalds@linux-foundation.org>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
+ "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Daniel Gomez" <da.gomez@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "Aaron Tomlin" <atomlin@atomlin.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>,
+ "Peter Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>,
+ "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Nicolas Schier" <n.schier@fritz.com>, "Kees Cook" <kees@kernel.org>
+Message-Id: <73b0ca54-4c85-4c16-99aa-36131d8c880e@app.fastmail.com>
+In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
+Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+On Fri, Dec 4, 2026, at 21:27, Lorenzo Stoakes (ARM) wrote:
+> modpost generates a descriptor for every module in the form of a
+> <module>.mod.c file with .modinfo strings, the __this_module descriptor,
+> exported symbol tables and (with CONFIG_MODVERSIONS set), the CRC of
+> imported symbols.
+>
+> These files are compiled like any other kernel C file with all of the
+> -include preamble, as well as including linux/module.h, header dependencies
+> generated by fixdep of a few hundred headers, an objtool run and if LTO is
+> being performed, a link is performed to generate native code.
+>
+> On an x86-64 allmodconfig build 11,189 *.mod.c files are built, each
+> taking ~0.24s of CPU time to compile, and module finalisation as a whole
+> 6,300 CPU seconds, or 64 seconds of wall time when run over 128 threads.
+>
+> It also generates ~1.3 GiB of *.mod.o.cmd files that every subsequent build
+> has to read back.
+>
+> Avoid all this by emitting the descriptors as assembly instead.
+>
+> The layout required (size and alignment of struct module, struct
+> modversion_info, the module's name offsets, init, and exit fields and
+> whether the architecture uses PREL32 ksymtab references) can all be derived
+> from scripts/mod/module-offsets.h.
+>
+> The fields of __this_module are emitted in offset order rather than
+> declaration order, as CONFIG_RANDSTRUCT shuffles struct module so the name,
+> init and exit fields can land anywhere.
+>
+> An assembly file avoids all of the issues previously mentioned so this
+> conversion results in a very significant performance win on kernel build.
+>
+> As a consequence of this change, since module-offsets.c includes
+> linux/module.h, scripts/mod is now built after the generated headers in
+> prepare0, rather than before.
+>
+> Also update .gitignore and make clean to handle .mod.S files, but keep
+> .mod.c files there to ensure that users do not end up with untracked
+> changes/dirty trees after the change takes effect.
+>
+> The sections were confirmed to be byte-for-byte identical to the C version
+> produced - each of .modinfo, .gnu.linkonce.this_module, __ksymtab*,
+> __ksymtab_strings, __kcrctab*, __kflagstab*, __versions,
+> __version_ext_crcs, __version_ext_names and their relocations - for all
+> 8,135 modules of a clang allmodconfig build with CONFIG_COMPILE_TEST off
+> and CONFIG_MODVERSIONS, CONFIG_EXTENDED_MODVERSIONS and
+> CONFIG_MODULE_SRCVERSION_ALL on, and for a sample built with gcc.
+>
+> What differs is what the compiler added around them: the __UNIQUE_ID_*
+> locals, the KASAN constructor for the .mod.c globals, and on x86 a
+> .note.gnu.property that the linker already drops from any module containing
+> an assembly file and the loader never reads.
+>
+> None of these have any impact on the build, however.
+>
+> The assembly carries no debug information, so in order to keep describing
+> __this_module in each module's debug information, define it weakly in
+> module-common.c too, in a section which the module link discards.
+>
+> Nothing initialises struct module::arch from C any more, so
+> MODULE_ARCH_INIT is removed from include/linux/module.h and from m68k, the
+> only architecture that defined it.
+>
+> x86_64 kernels built with gcc and clang, with CONFIG_MODVERSIONS,
+> CONFIG_EXTENDED_MODVERSIONS and CONFIG_MODULE_SRCVERSION_ALL, were booted,
+> every module and an external one loaded and unloaded, and the srcversions
+> checked against modinfo, i386 and arm64 defconfigs (gcc and clang) and a
+> ThinLTO build were also built as part of testing.
+>
+> An x86_64 CONFIG_RANDSTRUCT_FULL build with clang, which places the name
+> field after init and exit, was checked the same way and produces the same
+> .gnu.linkonce.this_module sections and relocations as the C version.
+>
+> On the x86_64 allmodconfig with clang 22, "make modules" with every
+> *.mod.o and *.ko deleted goes from 64.5s (6,306 CPU-s) to 28.5s (518
+> CPU-s).
+>
+> A consequence of this change is that the make jobs are now so small that
+> make cannot dispatch them quick enough, however the next commit in the
+> series addresses this issue.
+>
+> This impacts clean and no-op builds with a large number of modules most
+> noticeably.
+>
+> Whole build, 128-thread Threadripper 9980X, best of N runs:
+>
+>                                          before   after     delta
+>                                          -------------------------------
+>   x86 allmodconfig, no-op make, gcc        12.7s     2.3s    -10.4s (-82%)
+>   x86 allmodconfig, no-op make, clang      13.9s     2.8s    -11.2s (-80%)
+>   x86 allmodconfig, clean, gcc            342.6s   306.6s    -36.0s (-11%)
+>   x86 allmodconfig, clean, clang          340.1s   290.2s    -49.8s (-15%)
+>
+> Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+> Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-test_dev_kmod_stop_tests() holds thread_mutex while kthread_stop()
-waits for a worker to exit. The worker needs that same mutex to
-clear its task slot and record completion, so cleanup can deadlock.
+>  arch/m68k/include/asm/module.h |   6 -
 
-Take a reference to the task under thread_mutex, release the mutex
-while stopping the task, then clear the slot under the mutex. This
-also clears the slot when the worker is stopped before its thread
-function runs.
+Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
 
-Release the filesystem module reference in the worker that acquires
-it and retain only the lookup result in the slot. Reusing a slot
-then leaves the stop path with no filesystem reference to release.
+Gr{oetje,eeting}s,
 
-Fixes: d9c6a72d6fa2 ("kmod: add test driver to stress test the module loader")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- lib/test_kmod.c | 81 +++++++++++++++----------------------------------
- 1 file changed, 25 insertions(+), 56 deletions(-)
+                                                Geert
 
-diff --git a/lib/test_kmod.c b/lib/test_kmod.c
-index f0dd09286..7c39a10c5 100644
---- a/lib/test_kmod.c
-+++ b/lib/test_kmod.c
-@@ -20,6 +20,7 @@
- #include <linux/printk.h>
- #include <linux/kthread.h>
- #include <linux/sched.h>
-+#include <linux/sched/task.h>
- #include <linux/fs.h>
- #include <linux/miscdevice.h>
- #include <linux/vmalloc.h>
-@@ -59,9 +60,6 @@ static int num_test_devs;
-  * enum kmod_test_case - linker table test case
-  * @TEST_KMOD_DRIVER: stress tests request_module()
-  * @TEST_KMOD_FS_TYPE: stress tests get_fs_type()
-- *
-- * If you add a  test case, please be sure to review if you need to set
-- * @need_mod_put for your tests case.
-  */
- enum kmod_test_case {
- 	/* private: */
-@@ -90,23 +88,17 @@ struct kmod_test_device;
-  *
-  * @ret_sync: return value if request_module() is used, sync request for
-  * 	@TEST_KMOD_DRIVER
-- * @fs_sync: return value of get_fs_type() for @TEST_KMOD_FS_TYPE
-+ * @fs_found: whether get_fs_type() succeeded for @TEST_KMOD_FS_TYPE
-  * @task_sync: kthread's task_struct or %NULL if not running
-  * @thread_idx: thread ID
-  * @test_dev: test device test is being performed under
-- * @need_mod_put: Some tests (get_fs_type() is one) requires putting the module
-- *	(module_put(fs_sync->owner)) when done, otherwise you will not be able
-- *	to unload the respective modules and re-test. We use this to keep
-- *	accounting of when we need this and to help out in case we need to
-- *	error out and deal with module_put() on error.
-  */
- struct kmod_test_device_info {
- 	int ret_sync;
--	struct file_system_type *fs_sync;
-+	bool fs_found;
- 	struct task_struct *task_sync;
- 	unsigned int thread_idx;
- 	struct kmod_test_device *test_dev;
--	bool need_mod_put;
- };
- 
- /**
-@@ -191,41 +183,22 @@ static void kmod_test_done_check(struct kmod_test_device *test_dev,
- 	}
- }
- 
--static void test_kmod_put_module(struct kmod_test_device_info *info)
--{
--	struct kmod_test_device *test_dev = info->test_dev;
--	struct test_config *config = &test_dev->config;
--
--	if (!info->need_mod_put)
--		return;
--
--	switch (config->test_case) {
--	case TEST_KMOD_DRIVER:
--		break;
--	case TEST_KMOD_FS_TYPE:
--		if (info->fs_sync && info->fs_sync->owner)
--			module_put(info->fs_sync->owner);
--		break;
--	default:
--		BUG();
--	}
--
--	info->need_mod_put = true;
--}
--
- static int run_request(void *data)
- {
- 	struct kmod_test_device_info *info = data;
- 	struct kmod_test_device *test_dev = info->test_dev;
- 	struct test_config *config = &test_dev->config;
-+	struct file_system_type *fs;
- 
- 	switch (config->test_case) {
- 	case TEST_KMOD_DRIVER:
- 		info->ret_sync = request_module("%s", config->test_driver);
- 		break;
- 	case TEST_KMOD_FS_TYPE:
--		info->fs_sync = get_fs_type(config->test_fs);
--		info->need_mod_put = true;
-+		fs = get_fs_type(config->test_fs);
-+		info->fs_found = !!fs;
-+		if (fs)
-+			module_put(fs->owner);
- 		break;
- 	default:
- 		/* __trigger_config_run() already checked for test sanity */
-@@ -235,8 +208,6 @@ static int run_request(void *data)
- 
- 	dev_dbg(test_dev->dev, "Ran thread %u\n", info->thread_idx);
- 
--	test_kmod_put_module(info);
--
- 	mutex_lock(&test_dev->thread_mutex);
- 	info->task_sync = NULL;
- 	kmod_test_done_check(test_dev, info->thread_idx);
-@@ -265,10 +236,10 @@ static int tally_work_test(struct kmod_test_device_info *info)
- 		break;
- 	case TEST_KMOD_FS_TYPE:
- 		/* For now we make this simple */
--		if (!info->fs_sync)
-+		if (!info->fs_found)
- 			err_ret = -EINVAL;
- 		dev_info(test_dev->dev, "Sync thread %u fs: %s\n",
--			 info->thread_idx, info->fs_sync ? config->test_fs :
-+			 info->thread_idx, info->fs_found ? config->test_fs :
- 			 "NULL");
- 		break;
- 	default:
-@@ -346,33 +317,31 @@ static int try_one_request(struct kmod_test_device *test_dev, unsigned int idx)
- 	return fail_ret;
- }
- 
-+/* Both callers hold trigger_mutex and config_mutex. */
- static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
- {
- 	struct test_config *config = &test_dev->config;
--	struct kmod_test_device_info *info;
- 	unsigned int i;
- 
- 	dev_info(test_dev->dev, "Ending request_module() tests\n");
- 
- 	mutex_lock(&test_dev->thread_mutex);
- 
--	for (i=0; i < config->num_threads; i++) {
--		info = &test_dev->info[i];
--		if (info->task_sync && !IS_ERR(info->task_sync)) {
--			dev_info(test_dev->dev,
--				 "Stopping still-running thread %i\n", i);
--			kthread_stop(info->task_sync);
--		}
-+	for (i = 0; i < config->num_threads; i++) {
-+		struct task_struct *task = test_dev->info[i].task_sync;
- 
--		/*
--		 * info->task_sync is well protected, it can only be
--		 * NULL or a pointer to a struct. If its NULL we either
--		 * never ran, or we did and we completed the work. Completed
--		 * tasks *always* put the module for us. This is a sanity
--		 * check -- just in case.
--		 */
--		if (info->task_sync && info->need_mod_put)
--			test_kmod_put_module(info);
-+		if (!task)
-+			continue;
-+
-+		get_task_struct(task);
-+		mutex_unlock(&test_dev->thread_mutex);
-+
-+		dev_info(test_dev->dev, "Stopping still-running thread %u\n", i);
-+		kthread_stop_put(task);
-+
-+		mutex_lock(&test_dev->thread_mutex);
-+		/* The thread may have stopped before run_request(). */
-+		test_dev->info[i].task_sync = NULL;
- 	}
- 
- 	mutex_unlock(&test_dev->thread_mutex);
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.53.0
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
