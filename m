@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682363;
-	b=MgjRYTDhRteCJkJquE1njOEs56VWXD24+4fAEJdwvxtoGdqt/rcAHTTuFLiVKi72FU6w
-	 ziY9ZwzhGmwmBvPUBadUlikq7rKsN0y0xpSz8YWL+rDuvIvy69aWoGq31hM2Mtiv+ZjjD
-	 vUGF0TJ2BZErcbVGPxVGefW9Bzg+6upjRlvNQdaBhhamAFfyXxTz9vFOJnClkeekRfJzS
-	 en5FhQmQsIVrrRo4Yy2ZfD4NTb53cyxHMe0DTxBTTNQo9Gvo5MMTWg7ycaf2LterxoXo7
-	 Sci/xnwNkMtc3TMq2tS9T/7+ex8utDo8NOumbH4Z+a01gviPjS+YZzPwIPHNBtUVYtw==
+	t=1796686285;
+	b=fPs9Y/9xQ7vIyLVpRL56yElZjRTwYH/4NkiOSDV2rhzzOt2Hk4j5L0vHSUzpp+JwHMws
+	 kTMEdhLbMWf3M/uU0zPeqR24h9NwAnj+2Cz6U9VKYhGsR/2R9vxF1/yrJYuayNwzUJjV0
+	 Kbc5N1e0ExztcenQBHv7SNsgN/XCVciJFazph4P6xFKCPOChz6oS36DOMxkcZ1SbMIJ9v
+	 eEJ9/7hLjq/1XwO8IKQIhiP594vrOGzXXEq8lrxbgegxeATRRDFGQE6RbBvZgOFGj6wZU
+	 Iq2r+woigHaSm+c9qhWVeCEegk6JDDVsoIOWKngtqBm2pGnsQfzK/cwdiSdFBNjVUVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682363;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
-	b=wBNSxfQlTxcQUJ2JsgP0UTShmXYLQmYBl2G6v5JGLV3AMf0LIwXXJRilRYB90R2/heVm
-	 pah9jHVk1YV0bhLbOD/stzfSTqm59ZQhTn+vLLwZ+GVjjHMH+E/CeUJSyJa26z9RY1Ouh
-	 SUzu5K0fAN5IQzyQxhVK8b3agXVb0DmCp8YEforACgcrb4w/zgm0jtJ1+3r7uNpoJKDEz
-	 wJ3etpdpecRy0hXp0vywX/Ec3FWMMKeifVK19QhKMRomiN+mUIgG1zJ0X5SvdPyncWLDo
-	 OS3Rx143nJjpM+bRHvVpYRt2vmmY5tESH67v4h/wmp3Roo39Y1wokm9aWhEC1hlIPOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
+	b=riZAKAENYhjlbrROmJYTWTLx1EwyjekV0PQVMEl5VfX1hLKSIEPdcmiHrB0QygQRZQqN
+	 l1bI8a8QgICGrKYN4wHlaCP5KlJwTg2X7SySFhcyK3OHqDuS0WP4ABA9PZQw/HqxAjJJj
+	 HiXJYbYbdo8OKNv09ofzWh+7+KgJ/I2hwRDs6VXE9TeEf+45oRpeWq/vKOZ4wmIb/yfHv
+	 IDfqM9T4GJ2xYAv8BAJbWKvi2Qa+jYhB/o9JI7wKO1Fu6YsD+1BhA9S8SJu5OmBLcVahf
+	 QzdaKA8XurHm5+jO46DkVE1KLQIeGhsvD7N6w+FUK8h2Pr3nB/84+x2888u8Zba6XoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DDR53L1/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERpHG1y8;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915E5606A68A;
-	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CE5606A32F
+	for <linux-modules@vger.kernel.org>; Mon,  7 Dec 2026 23:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CE5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDR53L1/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8EA1F00936;
-	Mon,  7 Dec 2026 22:26:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682363;
-	bh=K2/6ShlEPU6jky+v9CZtC+v52VvXHdUvSuCHZaXbMlQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DDR53L1/rCpaIN4jMw+w3n/F2inXrRXSvykRiPJ9PFDlaPbb/p8xZEaX9Qsc//Rr3
-	 tnF9/pID3PjZUf9RAwno3XeSVq7DWx0FOd+NPQKTLMVYzfSW3Txmj1CDEBKYj19IeK
-	 MwGfa459J4/DEylVHjJNvGJ6qQIYnyLmaRYNRBXkZcqLY1lbLrrmQTs8y6GkSerX/2
-	 60s6z1rGxDN/h+cTWV6oKCf8IxNiFt4cXOT8LfPLP6K1qFgy9dgjgTXnBIxc5GFvTJ
-	 jwdVEkhE/hjWoPPbJUG66DOvhAliTOl+leIs0JhBQ/yjhBUqueaei6aSZ96me58A90
-	 cP8xQY/fSB86w==
-Message-ID: <sashiko-outbox-255287@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] module: Move strong_try_module_get() to module.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: bpf@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207201254.15208-3-mason@kernel.org>
-References: <20261207201254.15208-1-mason@kernel.org>
- <20261207201254.15208-3-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:26:02 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERpHG1y8
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso22468055e9.0
+        for <linux-modules@vger.kernel.org>; Mon, 07 Dec 2026 15:31:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796686283; x=1797291083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
+        b=ERpHG1y8NzCpkT8WcWAJ4KDrfOUArLLpJXFZgYBeLAGd7sz3PLWV1rsF4rzOShlM8U
+         f8proLHOc87qxwm5/vqbfM4Cn9QB58iZLvD0WZ+6BhmSEs4wr0wRteshlNh4aMxx139W
+         flJOOE8poqGBInQnKv6hLwmxbYBiA+iB1QrpPbT20P+0KUpJewooWoac/RYRtjW5rm1k
+         yzOb10GZLnHffTdYmB+zQqJfksBSZDAc4IIQMNC57CAU2wVoOBkNmBUAYZ/2LMLmvjYo
+         J8TVSITcfndt/TC2sQ1zvldPF2MqVaKlV9Nn0aWaotoibE+ny/bQQuKMXqk4rfDyWzuq
+         m3HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796686283; x=1797291083;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
+        b=k9Z8lS2MATW1ABt/5qIe8C43a156GWYzYEzmo2YuZN57Jq4FMnSJamo2JAVESbwmbX
+         ljLSrZFjLJGkiIaEljgArsXIIjRErGGXZK+LxCXLeFyar5me5lXgmLqhv5RZ82X9HieG
+         W1wB8LwXM7ybTuDK4z0rBl/f7lVA0+MaFvW+tcVbQD1j1R7Donfz8Vcsx8KULXOPS+XP
+         MYR3cqOOzApdYygQXCpv0b2q5Lhqy7rAWgvLgNMajpOFPGsuL/1MM/ZlkRCwtSTO9ncw
+         yMkglH3ikfaDiEKSuFVzi1gQDux2L5ZVO0cMq+n/4tcCtHRYTiSbLrhF4DkpugyHu7vQ
+         Edkw==
+X-Forwarded-Encrypted: i=1; AL+hErEUiqSJrezEPfVJg8GUoXzHeWjKobxSkbpb4WDsaOY33CZTETO2pc1Z9k6vNYNDZHGMHhBvdIY+6W7GkBm1@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VfwXPtV/kLGAyOhAEW3Rrdd1bOp+D3WySJA2q5ZRrZqlr+Tuj
+	uZIWWgzNBtUULD6S2aLvOgzYB/64rKJjTaGc0YqQEH1m0wkZrLSch5+x
+X-Gm-Gg: AZFdTZdjTHAequg1EAiC626YKpJXNSSuLltSmrpJDWlGd23czAxgcwoOO++Jko78Ofr
+	NjwkxLyzMKpsBVaunii6BEQaVAsa9xclN9DSTp63sP7IigpPUQ9GyoXK+Wv2Hpw0xhvzTd0jEWi
+	D4AaHeADpCkdrncFWenArndiuBjCOhCQ8BwnRZeHvmBZ5wSFv2EpVUUZ77JdIM7w9COQ9jxNm4n
+	s3Tr+M2NWtYAQYp1kdOYoRT4lpOfqHkVkaZ81VfVvowUmDm55x7kokEU/itEhiW2tEwpPbPSBHO
+	1TuFzU3dPtXbJa0gdUehb2leLcDE9id/6hUKeoRJ/RbFJINpDKjL4uBRB0r5s5W+Smf1OL2FQ0Y
+	Hsj71HjOSosqO0eSxhMGYrm3WFNeuJjs2P/QvgEWWqeQJ3l2h8fYVBdpa4jjg2hghJJ5qKKwANZ
+	7HGvXt9KiTL5VhkVC8wP3uZxGj5iCzukAfsoQ6jox1Ax/SuVqFifbQk6h+OfMAR5x6oNGs96Azg
+	9352kVONmnxzTRVncXGEOZnXC9b6/QRoYOyYxIvyIzknNh797ZeE73EbDb9Eac+M6ac6o9E6mXk
+	LBefLaMal+xx0FRGdsW+kz3MBm7Rz/T7Fiz00Iih9F3UPIkUVZ2/zsOk3qMSS2WQ
+X-Received: by 2002:a05:600c:474e:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bbeb8bef0bmr244579905e9.25.1796686282808;
+        Mon, 07 Dec 2026 15:31:22 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm25805548f8f.48.2026.12.07.15.31.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 15:31:22 -0800 (PST)
+Date: Mon, 7 Dec 2026 23:31:21 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261207233121.3be2a7f0@pumpkin>
+In-Reply-To: <axcevklltJ7smt4e@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -59,71 +113,74 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] module: strong_try_module_get() lacks !CONFIG_MODULES no-op stub
---
+On Mon, 7 Dec 2026 22:01:50 +0100
+Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 
-commit f38c2ccaa3382de995248e647382d3f97723fbc6
-Author: Chris Mason <mason@kernel.org>
+> On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
+> > On Mon, 7 Dec 2026 20:45:16 +0100
+> > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> >   
+> > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > functions to module code at build time. That would remove the need for this
+> > > > patch set.    
+> > > 
+> > > One possible reason is the build-time overhead. It has to be done for
+> > > any build module (or some program has to be run to filter modules
+> > > without weak symbols).  
+> > 
+> > That wasn't the reason I had. It needs to do the work at runtime too
+> > (sorting the tables). The overhead of this is really small for build time.
+> >   
+> > > 
+> > > What I'm proposing is essentially like:
+> > > 
+> > > #define __weak		__attribute__((__weak__)) notrace  
+> > 
+> > Yeah, but this then does make it impossible to not trace weak functions
+> > that are not overridden. It may not be a big deal for you, but it removes
+> > the tracing scope.  
+> 
+> Yes, that would make them impossible to trace. But we are talking about
+> only ~30 functions. All but four of them either return a default value
+> or have an empty body. It might also be possible to make those four
+> functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> that.
 
-module: Move strong_try_module_get() to module.h
+Aren't those the functions that are overridden my a real function (with the
+same name).
+The ones that aren't overridden still get called and you might want to
+trace them..
 
-This commit moves strong_try_module_get() from kernel/module/main.c into
-include/linux/module.h as a __always_inline helper so tracing code can
-call it.
+I'm not sure whether you can use a weak symbol inside a loadable module
+as a stub for one that may be in the kernel.
+I'm pretty sure that works for userspace shared libraries.
 
-> diff --git a/include/linux/module.h b/include/linux/module.h
-> index 76f4f35964773..1b386d48a7440 100644
-> --- a/include/linux/module.h
-> +++ b/include/linux/module.h
-> @@ -892,6 +892,32 @@ static inline void add_taint_module(struct module *m=
-od, unsigned flag,
->  }
->  #endif /* CONFIG_MODULES */
-> =20
-> +/**
-> + * strong_try_module_get() - take a reference to a module that has loaded
-> + * @mod: the module, or NULL for built-in code
-> + *
-> + * Unlike try_module_get(), this fails while @mod is still loading, beca=
-use a
-> + * failed load frees the module despite references.
-> + *
-> + * The caller must keep @mod from being freed during the call.
-> + *
-> + * Return: 0 on success, -EBUSY if @mod is in MODULE_STATE_COMING, -ENOE=
-NT
-> + *         otherwise.
-> + */
-> +static __always_inline int strong_try_module_get(struct module *mod)
-> +{
-> +	if (mod && mod->state =3D=3D MODULE_STATE_COMING)
-> +		return -EBUSY;
-> +	/* try_module_get() accepts MODULE_STATE_UNFORMED */
-> +	if (mod && mod->state !=3D MODULE_STATE_LIVE)
-> +		return -ENOENT;
-> +	/* With __always_inline, the module_get trace event shows our caller */
-> +	if (try_module_get(mod))
-> +		return 0;
-> +	else
-> +		return -ENOENT;
-> +}
+David 
 
-[Severity: Low]
-Should strong_try_module_get() live inside #ifdef CONFIG_MODULES with a
-return 0 stub in the #else block, alongside try_module_get()?
 
-As written, CONFIG_MODULES=3Dn callers passing a struct module pointer load=
-ed
-from memory cannot constant-fold the call to 0.
+> 
+> > There's already work to remove notrace from inline, we  
+> 
+> FWICT there are tens of thousands of inline functions, so that is
+> indeed a big deal. But weak functions in modules, IMHO, are not.
+> 
+> > don't need to add it to something else if there's a better method.  
+> 
+> I hope that method will be simple and fast (no code is the simplest
+> and fastest code ;-)
+> 
+> Regards
+> Stanislaw
+> 
+> > > [But have to deal with possibility that __weak can be used on data,
+> > > so introduce __weak_func define and use it for module weaks functions]
+> > > 
+> > > This should eliminate the need for handling of weak functions in 
+> > > modules, both at build time and at module load time.  
+> > 
+> > -- Steve  
 
-In commit "tracing: Reject event references on coming modules", switching
-trace_event_try_get_ref() from try_module_get() to strong_try_module_get()
-retains dead pointer checks, mod->state comparisons, and unreachable error
-branches in CONFIG_MODULES=3Dn builds.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207201254.1520=
-8-1-mason@kernel.org?part=3D2
