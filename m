@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655264;
-	b=fvBoCPtXnmyU5vpfwxjW0vk9TxybYyTzaX86jBv3WFpx+OdFD/yKyFCqqMRQqQaFpywZ
-	 EdOLNRhlTGgn3z4eF1bw4PXf5W6Gm9LGYlw8JHKWZPesygFWjpmYfKp2hm906YN+zmCmS
-	 rEzO13yCo6Swbp/GoriS8lp9EH+jp1GmwjsKPXkyNBeTM3BYN1XCtp0UgZte5NvP/XFzk
-	 7WM7TrfLXj8unS7VtPDyIWpOhYo/oZQ8MhwSfWWaBhLTqM9wq4L9jB1+DiaOAK89NWcVF
-	 QUM2fKreqUCTPKnZziol8AOXzw0iKatGt+7dz2ZIufITT8Clnk+r5GFjINM1WqOD31w==
+	t=1796655321;
+	b=hNJtkI+VKmkFad9gpRZCqcL1TMPCv4CaWi/El3FaT5qjYO+XSVKVLpzRmzl42VYcX1Ce
+	 X+QawPozH4ZwOnhjsqJ+T+/PaK0GQz72buRBYi8CKEYlA13nrmhIkanJe5rzfQ1Jmhbg5
+	 CpMwaLuxkYgAee0kX8ErJXj5pBQXr6VqxjJjc4AN6doAAYTXBMWatmj2JUQwDLbQotOrf
+	 lD/aMJL+YZc3mfD9niNDHu7mnhsOhgvtalwZCgvczVmThTnL/N9cIWHZdh/ORtnmcZGt3
+	 Pvi93ozn4zyOCoRtBqfQjV7voUlNp+qwCXEo8x/M5BL+7bqqp0NPjzIlQ1sBT+N4oYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655264;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6dlWCUWlbVldAW6mzKMGcx9HZbpdUJQfGLdfHlERtv4=;
-	b=zPNyyiDmtQ8ZzZa4yoUuoU7E9PU0dSZliiWRdnANWbNX1adjSnet0sOSd9wm+3Huk1PO
-	 9gDHnsZ7d1yLJwoilcJqPxVtIdPjtnihTuibnrBDW2Ub7FwUN3FHo1ws3jpnymy2PwcwO
-	 GX1F2r16U/hlKG6/g9wNYUoPQfmKXQaOVeZrtNr9aBIaTc1pTRy9RvKQDchiT7MwjJye8
-	 08bMkpMJJ3qdNVW9vEfLZrxi++lK2SwDS/eNp5R+3bwmrHEEJ9TgoxlNscpm7pE4t//JF
-	 ekYqmiBbn0AqQmhBEuby1pxlIQDgtvpZIwTEp69KrhZ60dsMcN12RM/4Vfx5o5vaBoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5rCx9FrAs278H/jDnCfcGJ1xfdbDRmERZ9nM7M7Ap6I=;
+	b=MLHUb2ACmea4mQu88MkF8y+ZKDC2V26kmiHaInGKffX9hC31n+O2eqw0EmTTz1ANuewO
+	 XMxan3QActiOAjhG/6LLqGvxIOteFgC7UXoyKItpHRStgsgE2TM46YmhqB9bkAKfHWh/O
+	 nn4HxhLMrDlaqKNVX6NKFjjiPc/tGpRD0GinNZKzVftL6ea6G+yKhmjFuAnrKfMdaAgVN
+	 QhwofEvliFWJKbWRk8xscVEAaqX1rccsHT6NHHZX6qo4+wRjGI4AuMGNSnDCBR+HO3bG1
+	 QfxEkDA1rXiRaSEwJBQ/rzVNa10BrLSVv2GyAM4+Rf+u1fKiWi3ZX/j0BRaTTiEKTLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.23
-Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="Oi0Q/Zat";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C2C606A33D;
-	Mon,  7 Dec 2026 14:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C2C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlTX1Hbkz1HCK7;
-	Mon,  7 Dec 2026 22:53:20 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 838AE40491;
-	Mon,  7 Dec 2026 22:54:21 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DmhWVuyBZr5wMDAA--.2385S3;
-	Mon, 07 Dec 2026 15:54:20 +0100 (CET)
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	akpm@linux-foundation.org,
-	wufan@kernel.org,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	zohar@linux.ibm.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com,
-	zbyszek@in.waw.pl,
-	hch@lst.de,
-	mjg59@srcf.ucam.org,
-	pmatilai@redhat.com,
-	jannh@google.com,
-	dhowells@redhat.com,
-	jikos@kernel.org,
-	mkoutny@suse.com,
-	petr.vorel@gmail.com,
-	lennart@poettering.net,
-	kgold@linux.ibm.com,
-	linux@weissschuh.net,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: [PATCH v7 04/20] digest_cache: Add nesting mechanism
-Date: Mon,  7 Dec 2026 15:53:06 +0100
-Message-ID: <20261207145329.405000-2-roberto.sassu@huaweicloud.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F089606A696
+	for <linux-modules@vger.kernel.org>; Mon,  7 Dec 2026 14:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F089606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Oi0Q/Zat
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso33062865e9.3
+        for <linux-modules@vger.kernel.org>; Mon, 07 Dec 2026 06:55:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796655319; x=1797260119; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5rCx9FrAs278H/jDnCfcGJ1xfdbDRmERZ9nM7M7Ap6I=;
+        b=Oi0Q/ZatNG3Z8/CEDdq5bGqyOTjrHbKEDtqBeLH8KQiQ8EV1t2NaI+Jj/Mig7GM01X
+         2ykJlqo0dlA5/T8fDTZd56ftowHr+Ocf3mguO9Y8hmpQ3XvILCMSnIhd30oS36H9nlXr
+         mxvSIPtc8HGOb4OtGHEnOcBc/J245cAwjIpFNsX4fp6y36uCNKuS5nQIh3o5sIaMktcc
+         raF8HCeyIzsQfqTdPyugwVthE0o/KZZ0H7jVwpSRdxBur88/nehQtXw9e2GXSjBA9oLt
+         Y9LAZ7QRgqdTLIA+Gat+3jbHrBpXD4mUKD5AZWBnzXPQ0k5gOJkTmhPTajWrzklnJhu/
+         z0YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655319; x=1797260119;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5rCx9FrAs278H/jDnCfcGJ1xfdbDRmERZ9nM7M7Ap6I=;
+        b=QzLdwbTU4EzRTX9FiLp95lV28l8etprCKWS2kSPQgow44VGMti2DIaqfDwxayn9rBe
+         zsLJo3Ltp3trz2As/Uw5XeWJpcR5Tb1FHcMT+gdso7Fh4vVx+T/I0c0ByWHLmpw7+OQ1
+         k7dvAEXhTY9cCYpt6O4s86cQ6yGIar4oMS6V+3cc4tphTLWWL2Qxdn27HI6Uca2VGtAi
+         J5Jm64dXX83JMI8DxPdi9PmFRExK1lxtBX6ShTLszNjM3LNCXRSJYFDZawTDbI1MwG8X
+         Fs5cOSc2mlMNcHgzqfH6vUPkflflJLyrSDlmLxNHRDjhx5SliNVYmFM2kXgMaK6GwrpX
+         aljQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoNbsHf3o1OkYFbsZBlBq+Ab/QvxNupyxEWiO08socAOIVaWhNUGPEgubbgkofMHlk65gQ3cGM7wj9KWe9@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iBUFQQfBZdMrbTwM8wBROUnYodDvmPMVLjalACTZd8n2qVUdm
+	1KlUhowx+Zfn2XeudLr4q1n1wS7+NJBAYZ/hX32JYuQHgC+WI5tB4QLQ5dNbU74+EQ4=
+X-Gm-Gg: AZFdTZdp7aZWSJ386orVP1RCx/zsqLcYYcy5ROqZlVFyCubGOx0beWNNkMhTcq5slGa
+	QvKmnY/t+qX+Na8vaoq1cdsWH6vNUn4tLN/Le7J790SSJmneSHLSPwJeLLuXfbqe4AiVhpEAwwn
+	QJGpSosJFqOQg3voGrfWkZoO50sxOPqz5Ekd9cwwmdvMBfh9EEEGSlUF1T2squLFsNiZ1PIB85I
+	dk6x0faMmp4w/ZV/IFWqbCDmijCCLotCNX/7f851o60Kl25bbOJd2PBCT0gYGIGcZkzHz2SID/Q
+	isYhtPqRnzJv+xYzc2muDf2CLmSk6CA33eDZBaUyERDuUsFldzjoRS2d/w7XGr6eZC8cXRB3g3e
+	cKw90X376Ed0gffEv27sL5lXe8yMI74OkIhLZxR+NIdO0Ywsiza9VhehE12dxCCYk67KVwbBo+P
+	LjBrzmA51rQTsw09zi3ZuKn8DftM69kdvEvR28gvfDzwjT+/eLAzo7F/TgvzgKyH9cmprWlEeEI
+	x6+YdQkU7OsPw4sNZVBrATLfxoF06jl6X8ldY3qKfYwQpcLFE4tMVIraODZwttSMVzdZyRQGFqs
+	J62ztpl47s+4W4GXrNyUPO2bxDPF+gnFltnO8DNo8kV/lQj1bmAmyIKHEt4H2i8GbbzUP8jGNYm
+	BX2Hg1ZIVUw==
+X-Received: by 2002:a05:600c:8581:b0:4bc:5e8:80e6 with SMTP id 5b1f17b1804b1-4bc05e883c6mr3931205e9.29.1796655318843;
+        Mon, 07 Dec 2026 06:55:18 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm286255515e9.3.2026.12.07.06.55.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 06:55:18 -0800 (PST)
+Message-ID: <f4f574c3-672b-42aa-8a7e-3af46a5bbbb3@suse.com>
+Date: Mon, 7 Dec 2026 15:55:17 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -104,217 +93,39 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:2hC2B0DmhWVuyBZr5wMDAA--.2385S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gr1fXrWfGr1UAFWDuFyUKFg_yoWxCF47p3
-	9rCr1UKrs5Zr13Kw1fA3WIvr1Fy3s7tF47Jw45Wr13Aw429ryjvw18Aw15ZFyUGr48Wa12
-	yr45Ka4Uur1UXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPSb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
-	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
-	Av7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
-	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
-	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
-	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
-	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
-	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43ZEXa7I
-	UnUKsUUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAGDWsWKftccgAAsL
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] module: Clarify purpose and description of
+ elf_validity_cache_copy()
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261119-module-elf-validation-v1-1-69a74a84552c@suse.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261119-module-elf-validation-v1-1-69a74a84552c@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Roberto Sassu <roberto.sassu@huawei.com>
+On 11/19/26 5:25 PM, Petr Pavlu wrote:
+> With the advent of LLM agents, a number of recent patches and bug reports
+> for the module loader focus on its validation of module ELF metadata.
+> However, many of them are misguided.
+> 
+> Loading a module is a privileged operation. The ELF metadata can normally
+> be trusted, just as the module code itself is expected to be correct. The
+> checks in elf_validity_cache_copy() are intended to catch accidental
+> corruption and basic violations of the ELF format, rather than to provide
+> exhaustive validation. The only requirement is that enough of the ELF data
+> is validated for the module loader to safely reach the blacklist check
+> without crashing on a corrupted module file. This allows a broken module to
+> be blacklisted and prevented from loading.
+> 
+> Clarify the purpose of elf_validity_cache_copy() and otherwise clean up its
+> description. Hopefully, LLM agents will take this into account and the
+> number of validation-related reports will decrease.
+> 
+> Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+I've queued the patch on modules-next.
 
-The Integrity Digest Cache is meant to be used by other kernel components
-for evaluating operations on regular files.
-
-A kernel component could invoke as Integrity User the Integrity Digest
-Cache to verify a given inode but, before the call terminates, that
-component can be recursively invoked as Integrity Provider to evaluate the
-digest list opened by the Integrity Digest Cache itself with another digest
-cache.
-
-Particular care must be taken if the kernel component invokes the Integrity
-Digest Cache in a critical section guarded by a mutex. If the Integrity
-Digest Cache recursively invokes that component on the same inode, a
-deadlock would occur because the mutex is still held for the initial call,
-and could not be released because the kernel component attempts to take the
-same lock again.
-
-Introduce the global credentials digest_cache_cred (with all capabilities
-dropped), to be used internally by the Integrity Digest Cache in the
-subsequent patches to open all file descriptors. Choose this instead of the
-current process credentials, since they might not be enough to open the
-digest lists, and anyway they don't prevent the process from using already
-created digest cache (if created by a process with enough privileges).
-Process credentials are still used for path lookup in the init filesystem
-root, since likely the directory search permission would be allowed by
-security policies.
-
-Since digest_cache_cred is attached to the f_cred member of the file
-descriptor at the open, the newly introduced function
-digest_cache_managed_file() in the Client API can reliably determine if the
-file descriptor is managed by the Integrity Digest Cache or not.
-
-As a contract with its users, the Integrity Digest Cache will provide three
-guarantees: it will never try to open the same inode for which a digest
-cache was requested; if the digest list inode differs from the inode of the
-request, it will never recurse into itself anyway, to eliminate the
-possibility of deadlock due to chaining inode locks (no AA on external
-locks); and it will never concurrently allow the request inode to be
-verified with the digest list inode and vice versa (no ABBA on external
-locks).
-
-As a consequence, the kernel components can use digest_cache_managed_file()
-for their lockdep annotation of the nested inode mutex lock, to tell
-lockdep that nesting is safe.
-
-Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
----
- fs/digest_cache/internal.h   |  1 +
- fs/digest_cache/main.c       | 54 ++++++++++++++++++++++++++++++++++++
- include/linux/digest_cache.h |  8 ++++++
- 3 files changed, 63 insertions(+)
-
-diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-index af61548d7a35..ec9b4ff7a910 100644
---- a/fs/digest_cache/internal.h
-+++ b/fs/digest_cache/internal.h
-@@ -47,6 +47,7 @@ struct digest_cache_mark {
- };
- 
- extern struct fsnotify_group *digest_cache_group;
-+extern struct cred *digest_cache_cred;
- 
- /**
-  * digest_cache_mark_inode - Get digest cache mark from inode
-diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-index 78d062b0e324..14e44e429ced 100644
---- a/fs/digest_cache/main.c
-+++ b/fs/digest_cache/main.c
-@@ -9,12 +9,16 @@
- 
- #define pr_fmt(fmt) "digest_cache: "fmt
- 
-+#include <linux/init_task.h>
- #include <linux/module.h>
-+#include <linux/cred.h>
- #include "internal.h"
- 
- struct fsnotify_group *digest_cache_group __ro_after_init;
- static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
- 
-+struct cred *digest_cache_cred __ro_after_init;
-+
- /**
-  * digest_cache_get_mark - Get/set digest cache mark
-  * @inode: Inode the digest cache mark is obtained from/set to
-@@ -71,6 +75,21 @@ struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
- 	return digest_cache_mark_inode(inode_mark);
- }
- 
-+/**
-+ * digest_cache_managed_file - Check if the passed file desc is managed by us
-+ * @file: File descriptor to check
-+ *
-+ * Determine if the passed file descriptor is managed by the Integrity Digest
-+ * Cache.
-+ *
-+ * Return: True if yes, false otherwise.
-+ */
-+bool digest_cache_managed_file(struct file *file)
-+{
-+	return (file->f_cred == digest_cache_cred);
-+}
-+EXPORT_SYMBOL_GPL(digest_cache_managed_file);
-+
- /**
-  * digest_cache_free - Free all memory occupied by the digest cache
-  * @digest_cache: Digest cache
-@@ -143,6 +162,31 @@ static const struct fsnotify_ops digest_cache_fsnotify_ops = {
- 	.free_mark = digest_cache_free_mark,
- };
- 
-+/**
-+ * digest_cache_init_cred - Initialize the Integrity Digest Cache credentials
-+ *
-+ * This function initializes the Integrity Digest Cache credentials, used for
-+ * internal file open. It clears all the capabilities, since they are not
-+ * necessary for the operations.
-+ *
-+ * Return: The created credentials on success, NULL on error.
-+ */
-+static struct cred *digest_cache_init_cred(void)
-+{
-+	struct cred *cred;
-+
-+	cred = prepare_kernel_cred(&init_task);
-+	if (!cred)
-+		return NULL;
-+
-+	cap_clear(cred->cap_inheritable);
-+	cap_clear(cred->cap_permitted);
-+	cap_clear(cred->cap_effective);
-+	cap_clear(cred->cap_bset);
-+	cap_clear(cred->cap_ambient);
-+	return cred;
-+}
-+
- /**
-  * digest_cache_do_init - Initialize the Integrity Digest Cache
-  *
-@@ -151,6 +195,7 @@ static const struct fsnotify_ops digest_cache_fsnotify_ops = {
- static int __init digest_cache_do_init(void)
- {
- 	struct fsnotify_group *new_group;
-+	int ret;
- 
- 	digest_cache_mark_cachep = KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
- 
-@@ -158,8 +203,17 @@ static int __init digest_cache_do_init(void)
- 	if (IS_ERR(new_group))
- 		return PTR_ERR(new_group);
- 
-+	digest_cache_cred = digest_cache_init_cred();
-+	if (!digest_cache_cred) {
-+		ret = -ENOMEM;
-+		goto out_group;
-+	}
-+
- 	digest_cache_group = new_group;
- 	return 0;
-+out_group:
-+	fsnotify_put_group(new_group);
-+	return ret;
- }
- 
- module_init(digest_cache_do_init);
-diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
-index 5bf562d10c6a..25988e615e47 100644
---- a/include/linux/digest_cache.h
-+++ b/include/linux/digest_cache.h
-@@ -19,11 +19,19 @@ struct digest_cache;
- /* Debug API */
- void digest_cache_put(struct digest_cache *digest_cache);
- 
-+/* Client API */
-+bool digest_cache_managed_file(struct file *file);
-+
- #else
- 
- static inline void digest_cache_put(struct digest_cache *digest_cache)
- {
- }
- 
-+static inline bool digest_cache_managed_file(struct file *file)
-+{
-+	return false;
-+}
-+
- #endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
- #endif /* _LINUX_DIGEST_CACHE_H */
--- 
-2.43.0
-
+-- Petr
