@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619062;
-	b=T7/P9S1rOLezVmlyTNs/UgY9FMs0KZJN0Ri/uB5ulx31g2PLsxI4cRm6c6GoP5meXx7w
-	 rsQX+7U6UIuaCtcEWWs5lCf+K7YjJzvSDaXvAmv/uJ3qsokXTfITzQhOKvvXjWX8UEOho
-	 TRll6dzf7zBOyPCA5xlZzMdMiZfaNNIkkW/1P11W1XLER5fOtMo1IxoAKcFQy+sBacFbL
-	 3RAF0tMYb8tfTAv+8sUg2HRltpylCxlQDRSMQ78J6lgl0hFuFP0Zk/7EJ+ZnnLmGXCrdZ
-	 FC4bbJyCjbwf6Qf6w3rQ8GFzh8KY3Qo/QM3GDeTOE5+AKjUFbHtqx7laYhhucFiRUig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619062;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pFpr4LcbGbusP4v6LRAI++cjc4idSLE3lCTUwBcjEJs=;
-	b=nlgi3kOk1qylwbkZYAUUZ4p8z2t3U3FaTVnIjeSqZWELn7tcKoyoU7baywHrlLVK40wJ
-	 dm2Jmwi9U2jvTrgZ/iCvJ5p6kZhNHW5RsU7+fyghGwbCbIUsb5ZD33kR4t079np+dDQAA
-	 vNPDrAG3E+QlEoCHcIhUPQM8nPGXoAfMQfOaDENNSjRqzskC63am27ztjRWo319euARCX
-	 e8MBLigLlSDpD1YeLcBUFMQpr2rrng98p2eE/hZoNocB6tisue5dnv+A/0j5GFl8kKWOE
-	 ZvjosPMrfYJvyQH3QCIiDuVYp3OAETSu6XgUgJDCmyFqT2diJ45fsExe7EdCj/mRAGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE3t3Y9l;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796629897;
+	b=PfdbyqiVf73nOhjuFi4qFIUZyS+um8Qsq8dQdcTtFxzt7KNfZ+kBi3BtxHg4xbMcy1GW
+	 SQ/e1Zv4wsHSxxgBruR+Byv3OyiMONWQ4sHPwiA726FH3N0G7FaRs/rftS5CPiwPhKrso
+	 /UIYfW0aBBOzDBAhAOzhJxeUFlMadOXfZvddpihuUt0KbJvvtbbZEr+P/tdHGw17PP/oM
+	 V+mJMFt7r9+/ragTJ7/McztVYuhMSmvbh/YYw08f/2BvNyhMYn/VQu8+kLI3rALtjWJiE
+	 6ZOHNGabWSzFqPTaZsvk1sGmYKmmDW4VVvYpQ2iGRqNdeyC/q6Zv5akD/Pa7HQZn2xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629897;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=RV3a9+fwZ9v3yRj7Iwi22WDb5n6UTyF2RGiWba5v+T5Gif53Nl3+QgA70H0Wl0/jphWz
+	 wKa1ig6QM1S9fLSyHPK2CwZW7bI53AjfLqA5yuofGixcJhgvgpkdvasoXHzkZ6dy001KH
+	 uzs/AqEKQa8aoa5RtKzASD/M28xhybYEA7x292BKPFiR1UnXNcog0JJ3TXo34LoktM/3J
+	 T7kxm0iKOgZTWjQa/ZKgdYyL3mNQHmboMe0d1MT23JrQABZXcICWbnO1Xglp8aCQy7s2w
+	 nrK7dUscjI8CelHqYiMdLIaRy4cWop9EyqK4vK+Iuj53ee48EstS3JAv03v1UP6jjlw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7527F606A31D;
-	Mon,  7 Dec 2026 04:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30A606A32F;
+	Mon,  7 Dec 2026 07:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE3t3Y9l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234F21F0093B;
-	Mon,  7 Dec 2026 04:51:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629897;
+	b=aFj85Y4PjoGMzkyTw94ggaIkRBTAqCwTLrIZjl3u0WzE6ds+52uuWUNmePykPXWSyTFx
+	 TqbHgTze5MdeWan/uVpy8H4V5tlw3W//RU2bUriW/jf6z/93g5q1Gw9lTJkKdWDBoHLRn
+	 mEEc/qyP/Qen3ZAPVhG7Yqxttia0wKxYqJn1eMg/mex3eLfzKPUmv0xZPZGHzVoF1qPyj
+	 Mi/ihIYi0HA1uTM8VEjP4B9NihlqNqs3aTy28+bpWL4YgMh/JI6kQXwts97RvKiQNV+Tj
+	 QJ9qGTlRrTPAmjQDIMX/5VPVNBABn6U8q65LjzPSFFaXiUn71MC0zYMP04bE2X3vjow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629897;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=QrW5H5Gt8lVTWVekcdtDisZzs63KWKBPyYaw00MaQ9jhnsES9gsVgVsJqgcc+V+8ULLO
+	 8zpBVrLS2gxdrmhWvocqAIH/XWlI2rlVNY1CwQixdw2csGRADRAPrJa0FscFaKZncB4+R
+	 E/ie2Aa3FwbB9nSqrsTCiTpChul+e3LifdmOJp04bWeIoIWN3DpBzekOV6ez2SUOXSxfS
+	 zuUDvXlbo5Lv8RHnV336h/qLOgaGmN9d+jCKtrBg39GOtfMYv0PMZLdiA/TNjbNpYGpha
+	 PXrNDmJ36i8dwOYNoCjJJlC0BPAy0JZPVHwCnJ+mzrUorJ1HVZubX9KGN24NjwQfLEw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B82841F0093B;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619062;
-	bh=pFpr4LcbGbusP4v6LRAI++cjc4idSLE3lCTUwBcjEJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iE3t3Y9lzoqReMhAApvNmZw5HkAkG5X5SgfOjzPbbMdiJfMwyyshm0HSes0yJWCeZ
-	 ajl5nFdB4jBmHl1bowhtzcqGG5leLKbq3RxJWi9PlC8w547w270hgjwEDYO0a+2rn6
-	 SFoGhgGVAOBj8+DO/8ieuwwsyXE2/ftDgssB2Lkij1a7QHNwgaqUkM/Ax8EB7UTKGX
-	 cstL1+DyEmXUZhx75iZvBcL1q596EbwyBvoWOKUrjP/dROV1chbWmc7Vk+EMDCF+ZW
-	 KhWSZy42RLJcYs3l5jB/V4j6YI7CXGZkOPXB96wf71jUXm1aOnwI9DdoeSoLEsOmDz
-	 m6QH2brxBKAsQ==
-Message-ID: <sashiko-outbox-253299@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lawrence Lin" <deduce@gmail.com>
-Cc: linux-modules@vger.kernel.org, linux-trace-kernel@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:51:01 +0000
+	s=k20260515; t=1796629897;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UpgfSYhTUKvtkkiAheDBrfF1U5AZTuRWxDIZEkdKQbJ/T1oOohfWeusSmDw1ZsDh/
+	 cce+WQpFz6BvpjAUWnC89rUD679ZhS/Ft5l0i1dvoa/5dUbYNHOoTF+780bmXwnyZw
+	 WY7t2E0C4ii+cuSScbZKiZ5E0DpOtFYdXl0s4gEDCOYiTmfWrvXMSViFKxM+c8shpS
+	 iXuDR4KxRlD5Spg4XSk7+IGHndE6meBsOdgcLD17w8veoI32j4OMX91LSjWIfi6eOY
+	 LELtNLis9By7z5VSvERz736V6YaqnwL1yfRPGV9JenjowcqITyDUy6u/tlotDHH9mq
+	 WBgtHwmSjhQ0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4AAAF50B8F;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/2] kprobes, module/kallsyms: speed up large-module
+ symbol lookups
+Date: Mon, 07 Dec 2026 01:51:34 -0600
+Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,152 +83,99 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YUmgqFeBT/Aa/GQbje69pGQV
+ VFK/92oxxmYWUA5CyvsqwUyP0UlzgXMpgK6+vnCKH1hsLXdGVs7HFKOHStOscfBj6O+J8UUCbf
+ OeTIhNJ4aKHnKHOT1W7dwOh7g/Jf66G5M9+8U1vUDyue+8IEAAAA=
+X-Change-ID: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
+To: Naveen N Rao <naveen@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-modules@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=3338;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=k3cURplXSNgeoU9vCyCISELBq8RGXrAK44O8FEkuisU=;
+ b=SDAAiGNfXY2QYesilitsd0Be37dJFKpJmrzpepi0MIEpKM8aukhy8M3rg+N3uzv6g6Pb3FWpv
+ RbagLBqAxR1CrGFvKMMaDlbmxtcNmRDOWysWucf07jLkFWiIXK3xOwe
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ftrace: ftrace_mark_valid_locs() passes 0 to
-  ftrace_call_adjust()
-- [Medium] ftrace: ftrace_zero_weak_locs() skips init NOPs in stripped
-  modules
-- [Low] ftrace: commit message benchmarks compare against pre-parent
-  v7.2.5
-- [Low] ftrace: ftrace_process_locs() allocates pages using pre-zeroing
-  count
---
+Registering kprobes against large modules such as amdgpu (69,780
+symbols on a Ryzen 3 3200U system running Linux 7.3.6) spends most of
+its time linearly scanning mod->kallsyms->symtab. On that machine,
+writing 500 probes to kprobe_events took 3.92 s (7.85 ms/probe) with
+the module prefix and 200 probes took 2.64 s (13.22 ms/probe) without
+it. Each registration can hit module kallsyms through
+trace_kprobe_address(), __within_notrace_func(), _kprobe_addr(),
+within_kprobe_blacklist(), and is_cfi_preamble_symbol().
 
-commit c73db95137c540a630919a1583b4360518f85152
-Author: Lawrence Lin <deduce@gmail.com>
+Patch 1 returns early from within_kprobe_blacklist() when the target
+address falls in a module that has no blacklist entries. Patch 2 adds a
+lazy RCU index (address and name arrays of u32 symtab indices) to
+core_kallsyms, populated on a workqueue on the first lookup of a live
+module with more than 64 symbols, so module load adds no sorting or
+allocation overhead when symbols are never queried.
 
-ftrace: Drop weak function locations of modules when loading them
+On v7.4-rc6 in virtme-ng (4 CPUs, non-LOCKDEP config) with a 32,768
+function module (65,550 kallsyms entries):
 
-This commit zeroes module mcount locations that have no nearby symbol in
-ftrace_process_locs() instead of filtering them in ftrace_module_enable(),
-removing the ftrace_mod_syms lookup table and enable-time check.
+  kallsyms microbenchmark (2,000 lookups, warm):
+    kallsyms_lookup_name("bigmod:<sym>"): 318,899 -> 14,292 ns/op (22.3x)
+    kallsyms_lookup_name("<sym>"):        317,457 ->  4,359 ns/op (72.8x)
+    lookup_symbol_name(addr):              64,093 ->    159 ns/op (403.1x)
+    (2,000/2,000 address/name round-trip checks matched)
 
-> On a Ryzen 3 3200U (x86_64, v7.2.5, amdgpu loaded from the initramfs,
-> three boots each), amdgpu finishes initializing 6.19 s into boot on the
-> unpatched kernel and 2.00 s with this change, and the kernel part of boot
-> reported by systemd-analyze drops from 6.65 s to 2.46 s. Loading radeon
-> and nouveau, which have no hardware on that machine, goes from 137 ms to
-> 64 ms and from 457 ms to 118 ms.
+  kprobe_events registration:
+    cold mod  n=100 :  334.93 ms (3.35 ms/probe) ->  197.22 ms (1.97 ms/probe)
+    warm mod  n=500 : 1488.82 ms (2.98 ms/probe) ->  832.81 ms (1.67 ms/probe)
+    warm mod  n=2000: 6169.39 ms (3.08 ms/probe) -> 3395.00 ms (1.70 ms/probe)
+    warm bare n=500 : 1654.80 ms (3.31 ms/probe) ->  887.35 ms (1.77 ms/probe)
+    rmmod bigmod    : 17.05 to 24.24 ms -> 15.71 to 23.33 ms
 
-[Severity: Low]
-Do these numbers compare against v7.2.5 before commit 976c208caaf2 ("ftrace:
-Speed up module enable by binary searching module symbols") rather than the
-parent commit?
+Tested with LOCKDEP and PROVE_RCU enabled: ftracetest test.d/kprobe/
+passed 27/27, and 8 insmod/kprobe/rmmod cycles (including immediate rmmod
+after triggering lazy indexing) finished with zero kernel warnings. W=1
+builds cleanly on modified files with MODULES=n and with KALLSYMS=n.
 
-Commit 976c208caaf2 already replaced the quadratic scan in
-ftrace_module_enable() with binary search, so calling v7.2.5 "the unpatched
-kernel" overstates the incremental speedup of this change.  It would help to
-clarify the baseline or report numbers against commit 976c208caaf2.
+Feedback I would appreciate on this RFC:
+1. Embedding kallsyms_idx_work and kallsyms_idx_state in struct module
+   adds ~40 bytes per loaded module. Would allocating a temporary work
+   wrapper on demand be preferred even though it adds a small GFP_ATOMIC
+   path or falls back when OOM?
+2. Keeping index construction on a work item lets any RCU reader trigger
+   it without sleeping, while a batch sees a brief window of linear
+   lookups until the worker finishes. Is that tradeoff reasonable, or
+   would a synchronous helper for process-context callers make sense?
 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 958dd7c9bc8c0..bd0a4d5827345 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
+Signed-off-by: Lawrence Lin <deduce@gmail.com>
+---
+Lawrence Lin (2):
+      kprobes: skip suffix blacklist lookup when module has no blacklist
+      module/kallsyms: lazily index core_kallsyms by address and name
 
-[ ... ]
+ include/linux/module.h   |   6 ++
+ kernel/kprobes.c         |  14 +++
+ kernel/module/internal.h |   2 +
+ kernel/module/kallsyms.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++-
+ kernel/module/main.c     |   2 +
+ 5 files changed, 270 insertions(+), 1 deletion(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
 
-> @@ -7618,6 +7612,73 @@ static void test_is_sorted(unsigned long *start, u=
-nsigned long count)
->  }
->  #endif
-> =20
-> +#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> +struct ftrace_mod_locs {
-> +	unsigned long *start;
-> +	unsigned long count;
-> +	unsigned long *valid;
-> +};
-> +
-> +/* Mark the locations that lie at most FTRACE_MCOUNT_MAX_OFFSET after @a=
-ddr. */
-> +static void ftrace_mark_valid_locs(void *data, unsigned long addr)
-> +{
-> +	struct ftrace_mod_locs *locs =3D data;
-> +	unsigned long lo =3D 0, hi =3D locs->count, mid, ip;
-> +
-> +	/*
-> +	 * ftrace_call_adjust() moves a location forward by at most
-> +	 * FTRACE_MCOUNT_MAX_OFFSET, so start looking that far before @addr.
-> +	 */
-> +	while (lo < hi) {
-> +		mid =3D lo + (hi - lo) / 2;
-> +		if (locs->start[mid] + FTRACE_MCOUNT_MAX_OFFSET < addr)
-> +			lo =3D mid + 1;
-> +		else
-> +			hi =3D mid;
-> +	}
-> +
-> +	for (; lo < locs->count; lo++) {
-> +		if (locs->start[lo] > addr + FTRACE_MCOUNT_MAX_OFFSET)
-> +			break;
-> +		ip =3D ftrace_call_adjust(locs->start[lo]);
-> +		if (ip >=3D addr && ip - addr <=3D FTRACE_MCOUNT_MAX_OFFSET)
-> +			__set_bit(lo, locs->valid);
-> +	}
-> +}
+Best regards,
+--  
+Lawrence Lin <deduce@gmail.com>
 
-[Severity: High]
-Can this pass 0 to ftrace_call_adjust() and cause a NULL pointer dereferenc=
-e?
 
-ftrace_process_locs() allows zero alignment padding entries in start..end,
-which sort() moves to the front of locs->start.  When
-module_kallsyms_on_each_addr() passes addr =3D=3D 0 for an STT_FILE symbol
-(SHN_ABS with st_value =3D=3D 0), this loop reaches locs->start[0] =3D=3D 0=
- and calls
-ftrace_call_adjust(0) without skipping zero entries.
-
-On PowerPC64 Clang out-of-line ftrace builds, ftrace_call_adjust(0) calls
-ppc_inst_read((u32 *)0), directly dereferencing NULL during module loading.
-Skipping zero entries here or advancing past leading zeros in
-ftrace_zero_weak_locs() avoids calling ftrace_call_adjust(0).
-
-[ ... ]
-
-> @@ -7651,6 +7712,9 @@ static int ftrace_process_locs(struct module *mod,
->  		test_is_sorted(start, count);
->  	}
-> =20
-> +	if (mod && ftrace_zero_weak_locs(mod, start, count))
-> +		return -ENOMEM;
-
-[Severity: Medium]
-Does zeroing symbol-less locations here prevent live static functions in
-stripped modules from being patched to NOPs?
-
-Modules installed with INSTALL_MOD_STRIP=3D--strip-unneeded lose their local
-(static) function symbols from .symtab while keeping their __mcount_loc
-entries.  Previously, ftrace_update_code() still ran ftrace_nop_initialize()
-on those records before ftrace_module_enable() disabled them.
-
-With ftrace_zero_weak_locs() zeroing those entries before
-ftrace_update_code(), no record is created and ftrace_nop_initialize() is
-skipped.  On configurations where ftrace_need_init_nop() is true (such as
-PowerPC or x86 without -mnop-mcount), every call to a stripped static
-function will permanently execute the __fentry__ or _mcount call instead of
-a NOP.
-
-> +
->  	start_pg =3D ftrace_allocate_pages(count, &pages);
->  	if (!start_pg)
->  		return -ENOMEM;
-
-[Severity: Low]
-Can passing the pre-zeroing count to ftrace_allocate_pages() trigger an
-unnecessary synchronize_rcu() stall during module loading?
-
-ftrace_zero_weak_locs() zeroes weak entries in place without updating count.
-When zeroed entries leave one or more trailing ftrace_page groups unused (or
-zero all locations in the module), ftrace_process_locs() allocates surplus
-pages, links them under ftrace_lock, and then blocks module loading on
-synchronize_rcu() to free them.
-
-Compacting the valid entries in ftrace_zero_weak_locs() and updating count
-and end (returning 0 early if count becomes 0) avoids both the surplus
-allocation and the RCU grace period.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-ftrace-mod=
--bsearch-v3-0-2c94043621d6@gmail.com?part=3D2
