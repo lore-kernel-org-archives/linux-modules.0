@@ -1,58 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679355;
-	b=V+g+k5lQ8b/xO5A+z2kyFl8q2TF6hxrxTOBWGDSIV4ZDNQK7J9Dqq8iEInJ5j5gc8LJy
-	 eBT9LTlQw49OS3uIWR6A5IsWrNjWjl48sNpROVrAMf1XSjY3qJ9EuQ2PyTYGXKxnoggGh
-	 QDFb8+qKsKeuk3G9eXaTBhGiJlqGjqYTs/8RQL2xjr1v394UHxWhUVClj39c1EoimGXzN
-	 1E2WdUCIZelyFXTdhi6enNo7pbiEOnfVnBmxUkHVxAfso7tcoMS/r1jx5bTi2NAYK7+nY
-	 +U1n8rZ9h0ZO1XraAORcRR7/fNLBPkiv+AkGMi7fkuOfNjYnhW+ix7T//6ZrpehaneA==
+	t=1796679758;
+	b=Zlmn/k75+9qbQBwV6sfMGrFtcgT9p9VxMTFDsOWS96GRhAghF0Dz/XKrJjpRxvsFjL3l
+	 Uiz+FSTMo1YQlrcJrKxr0CpPErW/DoT2HSg5SmgNMdC8W1X+iJpAAObaUkkxQD/XlPGcA
+	 WYR8O6sKm7NZ3h+aEuo9UvFAloeZMBfRuE50vu6qApD3jBxAhAHn18GWdjzLUXvwA6vLU
+	 cgNqjqAR5LUNWLjz5W//E46dDOtQqbhUFSyT/tf4pF0WhakgX8O5KXA1Vqi1Prg/lWUmk
+	 SRyLAFPyDRcrpiMm0o7Cfza4iLTwnouZwVV7VH+XIRV5TDxisCqg7SYfhvb0Csyxilg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
-	b=lUVaataN4Ck1FqRJqhXbrXoRbAvfYcsbOCMH/LV/Q48WF4Z/jNxLAZQulbkYAUMLX2h0
-	 gZnMOBZGbUXWhXrcMykjsnJpP1bZPaGQG8yp1DwRQ/TGMpP2Y/E6h0oBjtsfvlp3lI8Aq
-	 XZ4fJ9FT6QnKQL6jUkie6BHBF6zeh20BCLvpeLGvWB4KqXX5qEvC4MgMkWvoAzBvRiB4f
-	 bnkQoeoGDNnLdkX/i1dBhelPNXe5RFBJwYKOsWCe8mkl6zWV7lRu3Q5zKStafki/kGJ9t
-	 2VBMBjqje3j4+oGv7F0Jwhqs223u0paLIVzTgOqYC9PpOEWTdFMo0Jg+WrSCOd/Ne5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679758;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Zs8r2vgawj1+iEZGqqkBXJTIx1qvnFA2u9mCqLj116I=;
+	b=ow4NvW+imuHgcG20Le4eYb24Ih2zaPHlZvvRXXKwJ/9kSRWRjtaL9BAwUeN/6ZUq9Jg7
+	 0sMhjFiDnvWJwK85gEP/568D8eymjYOLJ6y/lCsehuc0085Wo/PlnVG95sLA+YFSDS3QL
+	 VqGupMMCz7rOTfzfHWDYWHQJi/SZ+/RdHpqfHH60+g1ggt/SFoq/jPBkaMkOdeA0PW+WW
+	 2t0JcN/om/ithwW3O1mSQ9sYXgot0tBGaxJkOBHi9TFlFVfcVPQEDUWw9fJ8YXjqMZK9K
+	 doDyMhj58dbu4etFGi7eLTqq+x0MKYEGJfU/W/EkAtgSg05QdJgD+E7oaN29jhjU+yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IJUGeTm/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E4E606A685;
-	Mon,  7 Dec 2026 21:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A660B606A31C;
+	Mon,  7 Dec 2026 21:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnRGf9Kh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD83A1F0093B;
-	Mon,  7 Dec 2026 21:35:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJUGeTm/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D471A1F00A10;
+	Mon,  7 Dec 2026 21:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679355;
-	bh=TrYeU1pZNwm4uLCWaZqUdP04qo8Rld/hNFf4y+vdAb8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lnRGf9Khv14B/IWOpJKSu7Zbph5+UfcxdP+arLjx8WsRBr1Hv7ngw99Hs8aZs5haw
-	 pQTDt+tjuKlGL3ep2232lHIYfiqnESmQwu/AaXe+ZK11ueKFozzLEJ9YFOdag9Fbrb
-	 BsKhEdfDWsdxvkra6U52oii+RddfVWI1e6x7ZqgjUNsxWQQvoBEmYIN44iZ3hu7BdR
-	 zp39w/331oDPeVRNdkgomnVUgZUpGiaIYV5m2FuWi5YEo6uBDr6beeb/ZnNvq8cNlr
-	 eKuWxMszSA+PyxdlUeUbLuGUnItDN/vS9IxtzBa4dUNBBOweWxOmyaR75DV0/Q06WH
-	 cy4pvzMg+zBuQ==
-Message-ID: <sashiko-outbox-255180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 17/20] digest_cache: Track digest lookup results
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-15-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:35:54 +0000
+	s=k20260515; t=1796679758;
+	bh=Zs8r2vgawj1+iEZGqqkBXJTIx1qvnFA2u9mCqLj116I=;
+	h=Date:From:To:Cc:Subject;
+	b=IJUGeTm/J+Dl2tVEzU28Lc5cIMLzSnD5rkB1gxMxZvhZMruLCrWh2eUx9udcrge15
+	 47DNYa/9mxOv7IE9dBaGUZ/LdAoL4LvMsbE1vfeLt2FXBrK/g5ZIrfBz1opbv+G5g6
+	 gA0vNIVQwxN7E3fkLiwSZoK75Kfu7SNOutqOiRc76K6lxMfm4m1Siqs9SEJSMa4tEh
+	 sMtBf1KVSTPdFssSVgsM+QnjVpaFEnY2Nn0CBo8ioHmnfg4WR9oqBpUh51NqmthKMN
+	 xAlZXrPVt0V2ZJZm8cCppKn+86ha96vU0uXgQCTJO+BVEACDiouRy4DloW+DrFFlWw
+	 3CIcWcHA7Ebxw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 3D9A3780043;
+	Mon,  7 Dec 2026 16:42:37 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:42:37 -0500
+X-ME-Sender: <xms:TSgXa3QnP1akHSP2c2zxQxu5WrHmiwVorYWJoQSl_9VG1gHRQNpTfQ>
+    <xme:TSgXaznY1EgWgzBwzRJ1uqDYPCurY80F17mYF0ttPSEFdLbUXZqtChfknHH2NR1Vk
+    6HapxJchdPhMgnO3iOpMnbjv6up58ESF6RyvE2gJyh0m8boEl2ttvA>
+X-ME-Proxy-Cause: dmFkZTEaQS2vyjtS9yHqYICBXsGsA/4Vz/9Q8t1XGy4fvuGA+j6QrqBDiqn46EPFuYbhhr
+    MYK+rDkdFNGO5PuTlSGBRHFGnLK3smUH3XSY3PqlHSquVBLbskKYfaNqbXRku2GJPtXJz1
+    vCyfMNs66jBrmMiF9HF9dnoc3POwKOsouv8Z/DSONaKJFV80f+XqXdkX2VV9evxfa8y2ve
+    wQ7p6yR/Fl11QwzYzn7B3wNPfLKmnKPiTq21ZKGOr0YQrRbsPg+WApLvc9yB6NiFlivPSW
+    hQ1qLO+LmffpLaoiA1squnbcnXBrNKmi33gNys/LWMneSaNSejQ5x66pwcRIif77zECBDX
+    jC9BKQRz3h/770oOaw81KNEO4yaUQgdkO8TpG2nC4Mb9rJtJR89EZFkhYP8iL2qQ7nfXzY
+    wCIsDbY2BAL63GaPiu00trWcTdv1hfEuvjZnrDeCrIeFYKPb5ojaXo7Ivg+FrFdhN1jVX1
+    sPrZDTMaSe0MRpFOEKlqPHXmflWi/Y+Fu1dtc2rHkkRp89/77gz/dR0CByGZpHZxroCUzM
+    SGnVR0BAc0oemYdjfcC4k5XPBiR9PuGQuBq+PiTlHyHOP/vmTkaRkqV45yyea8A6wX1zsL
+    W6fFzypnfwkA0TBSHFjStXcE/wVglz0BKSoyKIjm17FQ7AaW1WOnNIiyvZMA
+X-ME-Proxy: <xmx:TSgXa4Z2WvmvS-b3WHKsqPJwkejRHMaoZv89w3Z1XUKRgHqjXqrS3g>
+    <xmx:TSgXa-3s0ejthHkasqBtGjvXScd3EiPjE0DXtPAHpr27NclM8VP2tw>
+    <xmx:TSgXaxr1q_wbTRMKetH2sflWhjNmyQhUu2nVYT5BzWO21euCdMnudg>
+    <xmx:TSgXa_zmBuwPFM6CIDWASjI8uN7o1uXc5EWYZNYncPjXB27wy4vrRg>
+    <xmx:TSgXa6ANEVO-D7-b_JnHZNfkam4HVJVYNML15djWqb47WG1Of_sILEof>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id DE52AF6008B; Mon,  7 Dec 2026 16:42:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,214 +76,69 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: AaFrYcZdFvaR
+Date: Mon, 07 Dec 2026 16:42:16 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261207201254.15208-1-mason@kernel.org>
+Subject: [PATCH v2 0/4] tracing: Reject event references on coming modules
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] digest_cache: fast path skips path check and dir move fails to
-  reset children
-- [Medium] digest_cache: unconditional fsnotify mark attached on every
-  lookup
-- [Medium] digest_cache: check_path uses current_cred() and globally
-  sets RESET on error
-- [Low] digest_cache: unnecessary kern_path() on serial mismatch during
-  revalidation
-- [Low] digest_cache: inverted bool return in
-  digest_cache_lookup_revalidate()
-- [Low] digest_cache: duplicated result list teardown in
-  digest_cache_result_changed()
---
+Hi everyone,
 
-commit 06414880a865fd098460496bd2fbc3ff12900e2f
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+This is v2 of the AI generated fix for perf events on modules that fail to load.
 
-digest_cache: Track digest lookup results
+v1 checked the module state in tracing, and as Steven said, that's not up to the
+callers.  Petr suggested strong_try_module_get() for the same checks in BPF, so
+tracing and BPF both use it now.
 
-This commit tracks per-inode digest lookup results in the fsnotify mark to
-add a fast path to digest_cache_lookup_digest() and introduces
-digest_cache_lookup_revalidate() so callers can check if a previous lookup
-is still valid.
+- Patch 1: a fix for strong_try_module_get() itself.  symbol_get() can hit its
+  BUG_ON() while a module is unloading.
+- Patch 2: prep patch.
+- Patch 3: the fix for tracing.
+- Patch 4: BPF uses the function too.
 
-> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
-> index c55d2f111403a..25b57dfa62e9d 100644
-> --- a/fs/digest_cache/htable.c
-> +++ b/fs/digest_cache/htable.c
+A few other places can use freed memory if a load fails, and this series doesn't
+change them: validate_probe_symbol(), trace_fprobe_create_internal(),
+register_kprobe(), register_fprobe(), and perf events on synthetic events that a
+module has created.
 
-[ ... ]
+AI generated tests reproduce the use-after-free and the BUG_ON(), and both are
+gone with these patches.  The ftrace and BPF selftests give the same results as
+before.
 
-> +u64 digest_cache_lookup_digest(struct file *file_user, const u8 *digest,
-> +			       enum hash_algo algo,
-> +			       enum digest_cache_types type)
-> +{
-> +	struct digest_cache *digest_cache, *found;
-> +	struct digest_cache_mark *dig_mark;
-> +	u64 found_serial =3D 0;
-> +	u64 xattr_gen;
-> +
-> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
-> +	    digest_cache_managed_file(file_user))
-> +		return 0;
-> +
-> +	lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
-> +
-> +	/* Attach the mark first, to receive the events during the lookup. */
-> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), true);
-> +	if (!dig_mark)
-> +		return 0;
+Changes since v1:
 
-[Severity: Medium]
-Should this attach an fsnotify mark unconditionally before checking whether
-the default path or any digest list exists?
+- Patch 3: use strong_try_module_get() (Steven, Petr).
+- Patches 1, 2 and 4: new.
 
-digest_cache_get_mark() takes the global digest_cache_group->mark_mutex and
-attaches DIGEST_CACHE_FILE_MASK (FS_OPEN | FS_MODIFY | FS_ATTRIB |
-FS_MOVE_SELF) until inode eviction.  Even when no digest lists are
-configured, every queried file then defeats the fsnotify() fast path.
+v1: https://lore.kernel.org/all/20261204130200.15208-1-mason@kernel.org/
 
-Each subsequent open, write, attrib, and rename takes srcu_read_lock(), and
-FS_ATTRIB takes dig_mark->dig_mutex even when results is empty.  Could
-request inodes attach only after a digest list is found, or watch only
-FS_ATTRIB?
+This is on top of v7.4-rc6, and patch 4 needs the bpf fixes in there.  In
+linux-next, patch 2 conflicts with "module: Add stubs.c for CONFIG_MODULES=n
+module_put_and_kthread_exit()", and both sides stay.
 
-> +
-> +	/* Fast path: search in the digest cache of a valid lookup result. */
-> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
-e,
-> +					       false);
+Chris Mason (4):
+  module: Remove BUG_ON() from strong_try_module_get()
+  module: Move strong_try_module_get() to module.h
+  tracing: Reject event references on coming modules
+  bpf: Use strong_try_module_get()
 
-[Severity: High]
-Can hardcoding check_path to false here cause a regression where revoked
-digest lists keep matching indefinitely?
+ include/linux/module.h       | 26 ++++++++++++++++++++++++++
+ include/linux/trace_events.h |  2 +-
+ kernel/module/main.c         | 16 ----------------
+ kernel/trace/bpf_trace.c     | 10 ++--------
+ kernel/trace/trace_events.c  |  2 +-
+ 5 files changed, 30 insertions(+), 26 deletions(-)
 
-Before this commit, digest_cache_lookup_digest() walked the default path on
-every lookup, so replacing or overmounting the digest list directory took
-effect immediately.  Now the fast path validates only the cached child file
-digest cache serial with check_path disabled.
 
-When the digest list directory is renamed, fsnotify_move() notifies only
-the directory inode, so digest_cache_handle_inode_event() sets RESET only
-on the directory cache and leaves child file caches valid (and overmounting
-delivers no event at all).
-
-Callers that rely on digest_cache_lookup_digest() without calling
-digest_cache_lookup_revalidate(..., true) (such as IPE) will then keep
-accepting digests from the replaced directory indefinitely.
-
-[ ... ]
-
-> diff --git a/fs/digest_cache/result.c b/fs/digest_cache/result.c
-> new file mode 100644
-> index 0000000000000..7b6c212024766
-> --- /dev/null
-> +++ b/fs/digest_cache/result.c
-
-[ ... ]
-
-> +bool digest_cache_lookup_revalidate(struct file *file_user,
-> +				    enum hash_algo algo,
-> +				    enum digest_cache_types type,
-> +				    u64 digest_cache_serial, bool check_path)
-> +{
-> +	struct digest_cache_mark *dig_mark;
-> +	struct digest_cache *digest_cache;
-> +	bool valid =3D false;
-> +
-> +	if (!digest_cache_serial)
-> +		return true;
-> +
-> +	if (!S_ISREG(file_inode(file_user)->i_mode) ||
-> +	    digest_cache_managed_file(file_user))
-> +		return true;
-> +
-> +	/* The path walk might take directory locks. */
-> +	if (check_path)
-> +		lockdep_assert_not_held(&file_inode(file_user)->i_rwsem);
-> +
-> +	dig_mark =3D digest_cache_get_mark(file_inode(file_user), false);
-> +	if (!dig_mark)
-> +		return true;
-> +
-> +	digest_cache =3D digest_cache_result_get(file_user, dig_mark, algo, typ=
-e,
-> +					       check_path);
-
-[Severity: Medium]
-Can an unprivileged caller with check_path set to true poison the globally
-shared digest cache?
-
-This is the first path that passes check_path=3Dtrue to
-digest_cache_check_reset() -> digest_cache_check_path():
-
-fs/digest_cache/reset.c:digest_cache_check_path() {
-	...
-	scoped_with_init_fs()
-		ret =3D kern_path(digest_cache->path_str, 0, &digest_list_path);
-	if (ret < 0) {
-		pr_debug("Cannot find path %s\n", digest_cache->path_str);
-		return false;
-	}
-	...
-}
-
-scoped_with_init_fs() swaps current->fs but not current->cred, so
-kern_path() checks permissions against current_cred().  When the digest
-list directory is restricted, an unprivileged caller hits -EACCES and sets
-RESET on the shared digest_cache, forcing full reloads for all users.
-
-Overriding credentials with digest_cache_cred around kern_path() and not
-treating transient errors like -ENOMEM as a reset would prevent this.
-
-> +	if (digest_cache) {
-> +		valid =3D (digest_cache->serial =3D=3D digest_cache_serial);
-> +		digest_cache_put(digest_cache);
-> +	}
-
-[Severity: Low]
-Does calling digest_cache_result_get() before comparing the serial do
-unnecessary work when a caller revalidates a superseded serial?
-
-If dig_mark->results already holds a newer serial, digest_cache_result_get()
-still runs the xarray lookup and kern_path() (when check_path is true) only
-to discard the result.  Comparing result->serial against digest_cache_serial
-before calling digest_cache_result_check() would avoid this.
-
-> +
-> +	digest_cache_put_mark(dig_mark);
-> +	return !valid;
-> +}
-
-[Severity: Low]
-Returning true when the cached lookup is invalid is the opposite polarity
-of standard VFS revalidate helpers like d_revalidate(), which can easily
-trip up future callers of this exported API.  Should this return true when
-valid, or be named something like digest_cache_lookup_need_revalidate()?
-
-[ ... ]
-
-> +void digest_cache_result_changed(const char *filename,
-> +				 unsigned int filename_len,
-> +				 struct digest_cache_mark *dig_mark)
-> +{
-> +	struct digest_cache_result *result;
-> +	struct hlist_node *tmp;
-> +
-> +	lockdep_assert_held(&dig_mark->dig_mutex);
-> +
-> +	dig_mark->xattr_gen++;
-> +
-> +	pr_debug("File %.*s, bumped xattr gen to %llu\n", (int)filename_len,
-> +		 filename, dig_mark->xattr_gen);
-> +
-> +	hlist_for_each_entry_safe(result, tmp, &dig_mark->results, list) {
-> +		hlist_del(&result->list);
-> +		kfree(result);
-> +	}
-> +}
-
-[Severity: Low]
-This loop duplicates digest_cache_result_free() directly below it.  Since
-digest_cache_result_free() takes no locks and dig_mark->dig_mutex is already
-held here, could this just call digest_cache_result_free(dig_mark)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D17
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
