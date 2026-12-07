@@ -1,69 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674403;
-	b=QeVfkY9KlT3QUZGj7FmmBipjK5eg8mhhj3y0hF46Gt6HWlAhKhgXJhzvR42PhJt4eedJ
-	 ZiIACUMGK6GpOH03rLdRXvtxGevlITp4XDJfaVJHOqZFBka5LxTwOAdtojj4Fr/ArM9zH
-	 YM474L8tLXrisBIB8v0nOS1GK1WLyG3J3XZpk9avNL53IvshMIHk1xfat6i73vm0U4RMC
-	 OlxsaC/NiSZBX7yQDXG5pHinuS/2TcsSG/CYj9cZMlPiev9tExtBJpwv+pb+stIGDutpM
-	 yRiLsjZs9+zoeEiaPcNPyn0bQyEELGFepSOF1KB8NALO67n4x2ys5NKC97eti1BFQiw==
+	t=1796674906;
+	b=xH0pLctY9Gapt28SspfbKyRnj/OpVgEp4iNx7nUaZGvth8Fkq+NsZz9FEFkoHYmfrRHR
+	 QuFn94zXX2JH0oHHCXJ8zdE+LuChXvXWQL4V2Zpuljk3VoXjtaXFzRsCB9o7dYp/yaLd3
+	 KrDcyZeFk+qaSi65qEamJBb1tbuYJ/5w4ZoNJVVsU3dEs/L03o3HTiXUN+GCL7zw6qc2l
+	 0TsXc8T/L6RT28yKW/AxA9rfU+4dNbVt7CgcNNkZoie4TvVRSWDw9YH2jGGp1dMsRQR5f
+	 Asb7+Q29hDhfwn0MuV8+KnezPfITlwOKfqQl5iF//uaUJ7HFGzQsrzXwpjcWbnSTzcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674403;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=X50jQQatiynzlmFk/r33I4rYzQ0VYlZ7EJ2yyuquEvA=;
-	b=doaVd30ZNeT+kf/2Ck2CChvSItPY4y2RgByhyOG9Wr2Xgev5CNPTWkfbcWBR1puTFZcQ
-	 Mj4vUVcTw7GhSXmISpcncB8X9bEns/hXKAXFLozBgdPFuX2WepVQUjUkk3G1tyKKDNZ3E
-	 4fOUM6sjfoa478CM0aROJYYs4vKGQzpx1CIc0RU8vrsAXBlPu/S/YxnUeJMD7vimHMJ1I
-	 BbzvpJ/nUcBT+2db/vPBqp8r6y3e/c7YIN2gV7FYM77wM6PNr4d0BYcyUueRK1JbwAh3P
-	 cFeZPg1xvezWbXEW3HmoRecmRBnyJVpt4iDt4Xnc+F9BTpC6kZ/t5MaETSqCOXQpt+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674906;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
+	b=z1Y7UY3fMIT/ApWdvsFqiiJ7dQj+vGhGy/AGSrigPPhXf4fvwAeJEvC4W3ZF8a7ZloNY
+	 kliHofYVkFJe6TBPe4EK9sC9OnqiQLAZkpQ0acxfhj/pj5oV11wsofEBOWTw1bhC7vsUd
+	 5nV4f/1XWxDcbUd4pJ+d0AhXsVbRiLSTrwDpI7OuCIDAVw/UyCZSMRIPDrs49hJsFptWc
+	 /Y5q9R6eetxlFyYjM2Fl9ESoIOp+JYdQptjJjVtyiktHEZ3b/Lx9ltdB9orSnCOxCRgvz
+	 FYydZtdVF1YYJOnw27QGplkKPshnVYZqtt1W371kiDRt4EU57fm5R6paCHsNy7aBJjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=P32OZ8eA;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E15606A31C;
-	Mon,  7 Dec 2026 20:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E15606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2615606A31C;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=P32OZ8eA
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B56B2A0A45;
-	Mon,  7 Dec 2026 20:13:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id 3073A2002B;
-	Mon,  7 Dec 2026 20:13:11 +0000 (UTC)
-Date: Mon, 7 Dec 2026 15:13:09 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com, Masami
- Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261207151259.6856a23e@gandalf.local.home>
-In-Reply-To: <axcMzCDtSkvU_6Oo@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D821F00936;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674906;
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J+P98faaJ5RlpbxiUvfJ+d9BZj45WUmHVNzPOzrInuSylE/3L/MLto8sixlpxZ0wQ
+	 HgFXGsdQ+OAUtCJcRfeNqfK8x/nu/0HaBqSduTDAQk9lCOByU8T0x5Y2jsTaMBIMSA
+	 h+lh3kseA0EbO9WE07TnTrm/9faml7I31m66p+WEk+15agAte67h0utCDnCbliw2FD
+	 tzwl9dP2JPX4R6UEY9YdcXzERrwOqXL7WVxRhdsSTWUPgZsbcs4yQtil2tZ9G3gJ4l
+	 tBqL2xIxogrQZeJYX5+y/iz7YpGzIcx916D2nufiF/R1LBmIiflyECqWkIfm2eFedQ
+	 7r+K3dy6/SzuQ==
+Message-ID: <sashiko-outbox-255005@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 14/20] digest_cache: Optimize digest lookup for
+ directory digest caches
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:21:45 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -72,47 +62,202 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: 3073A2002B
-X-Stat-Signature: wzcpbf5ohqesh94gsnxy5h67gk56wnxg
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18AP/PlBzqxJmStkzB/NqAj68XIR+IA4Pk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=X50jQQatiynzlmFk/r33I4rYzQ0VYlZ7EJ2yyuquEvA=; b=P32OZ8eAilrFz1OGfYbaO422Rwt5LDF2ev8aEg9318LGhVcJvWFovj/My6sa4WbaswjZTm7zJ9ULqhB4UfVeUODqW4AANI9kI71EjKa1XetvpcbgcaRBjcBho9tdM+WG1JSE7GWKf3JkVo7wInv85bfYLftAEWCHwRfsq3oP2GE=
-X-HE-Tag: 1796674391-840638
-X-HE-Meta: U2FsdGVkX185zG9jh+p6ws9FWE2U3LBeX3Pg4BrT7/kTr5AFjjgECKp9vI519M7NRPqS2CsmYT4yP9cqE4hxBRQjuRSSK92m6GI0bayrtpeqQrLopFEn7hAvwU4QZYypYphTG1RXH0RSisbWdyf7MpqlZIXqdguUyx+tOUATWeWNt5XRv7XjQ18fLHFbzq5jouqo1UiYMNa7XO/DMyf+SXDAQ2o/BkAei1LcNmOqww8jbBkyhGzkIB4/jTI+qMt1Ezrpr0xXWd3OoRWLtzaDk0zRPV2HKsZX/2quTKKYxE69H6bELAs6BzVUUWGPAHQK
 
-On Mon, 7 Dec 2026 20:45:16 +0100
-Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] digest_cache: eager dir_slots allocation retained on error or
+  empty directory
+- [Medium] digest_cache: failed dir entry permanently defeats
+  dir_entries_added fast path
+- [Medium] digest_cache: duplicate file_cache entries in
+  digest_cache_dir_htable_add()
+- [Medium] digest_cache: dir htable reverses and breaks seq_num lookup
+  precedence
+- [Low] digest_cache: Kconfig DIGEST_CACHE_DIR_SLOTS lacks
+  INTEGRITY_DIGEST_CACHE dep
+- [Low] digest_cache: Kconfig DIGEST_CACHE_HTABLE_DEPTH lacks
+  INTEGRITY_DIGEST_CACHE
+--
 
-> > Now, I forgot what's the issues to doing sorttable and removing weak
-> > functions to module code at build time. That would remove the need for this
-> > patch set.  
-> 
-> One possible reason is the build-time overhead. It has to be done for
-> any build module (or some program has to be run to filter modules
-> without weak symbols).
+commit 9b786641dee07b81a32311de1459023f43d2d36a
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-That wasn't the reason I had. It needs to do the work at runtime too
-(sorting the tables). The overhead of this is really small for build time.
+digest_cache: Optimize digest lookup for directory digest caches
 
-> 
-> What I'm proposing is essentially like:
-> 
-> #define __weak		__attribute__((__weak__)) notrace
+This commit adds a hash table to directory digest caches to index file
+digest caches by their digests, avoiding a linear scan over all directory
+entries during lookup.
 
-Yeah, but this then does make it impossible to not trace weak functions
-that are not overridden. It may not be a big deal for you, but it removes
-the tracing scope. There's already work to remove notrace from inline, we
-don't need to add it to something else if there's a better method.
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 9fb9781a55eaf..c044582e64796 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+> @@ -50,3 +50,20 @@ config DIGEST_CACHE_TLV_PARSER
+> =20
+>  	  The format is flexible enough to introduce more fields without
+>  	  changing the TLV parser itself.
+> +
+> +config DIGEST_CACHE_DIR_SLOTS
+> +	int "Number of hash table slots in a directory digest cache"
+> +	range 1 65536
+> +	default 16384
 
-> 
-> [But have to deal with possibility that __weak can be used on data,
-> so introduce __weak_func define and use it for module weaks functions]
-> 
-> This should eliminate the need for handling of weak functions in 
-> modules, both at build time and at module load time.
+[Severity: Low]
+Should DIGEST_CACHE_DIR_SLOTS have "depends on INTEGRITY_DIGEST_CACHE"?
+Because fs/Kconfig sources fs/digest_cache/Kconfig unconditionally, Kconfig
+currently prompts for this option and writes it to .config even when
+INTEGRITY_DIGEST_CACHE is disabled.
 
--- Steve
+[Severity: Low]
+Similarly, DIGEST_CACHE_HTABLE_DEPTH earlier in fs/digest_cache/Kconfig
+(added in commit "digest_cache: Add hash tables and operations") is also
+missing "depends on INTEGRITY_DIGEST_CACHE" and is exposed when
+INTEGRITY_DIGEST_CACHE is disabled.
+
+> diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
+> index 05c9ccf809022..a6ccc6b1a03a0 100644
+> --- a/fs/digest_cache/dir.c
+> +++ b/fs/digest_cache/dir.c
+
+[ ... ]
+
+> @@ -114,6 +121,10 @@ int digest_cache_dir_add_entries(struct path *digest=
+_list_path,
+>  	};
+>  	int ret;
+> =20
+> +	ret =3D digest_cache_dir_htable_init(digest_cache);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  	dir_file =3D kernel_file_open(digest_list_path, O_RDONLY,
+>  				    digest_cache_cred);
+>  	if (IS_ERR(dir_file)) {
+
+[Severity: Medium]
+Does allocating dir_slots here pin 128 KiB to 512 KiB of unused memory for
+empty or failed directories?
+
+If kernel_file_open() or iterate_dir() fails with a permanent error,
+digest_cache_init() sets INVALID_KEEP and leaves the failed digest_cache
+(and its dir_slots) pinned on dig_mark->dig_owner until inode eviction.
+The same happens for an empty directory, where
+digest_cache_dir_lookup_digest() returns early on list_empty() without
+touching dir_slots.
+
+Deferring digest_cache_dir_htable_init() until after iterate_dir() succeeds
+with at least one regular file would avoid this, since
+digest_cache_dir_htable_free() already handles a NULL dir_slots pointer.
+
+[ ... ]
+
+> @@ -157,6 +178,8 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  			      struct digest_cache_dir_entry *dir_entry)
+>  {
+>  	struct digest_cache *cache, *entry_cache;
+> +	unsigned int cur_added =3D INT_MAX;
+> +	int ret;
+> =20
+>  	cache =3D digest_cache_create(file_user, dir_path, dir_cache->path_str,
+>  				    dir_entry->name, dir_cache->seq_num);
+> @@ -177,6 +200,17 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  		return entry_cache;
+>  	}
+> =20
+> +	ret =3D digest_cache_dir_htable_add(dir_cache, cache);
+> +
+> +	spin_lock(&dir_cache->lock);
+> +	if (!ret)
+> +		/* Pairs with atomic_read_acquire() in dir lookup digest. */
+> +		cur_added =3D
+> +		  atomic_inc_return_release(&dir_cache->dir_entries_added);
+> +
+> +	dir_entry->cur_entries_added =3D cur_added;
+> +	spin_unlock(&dir_cache->lock);
+> +
+>  	return cache;
+>  }
+
+[Severity: Medium]
+Can a single non-digest-list or invalid regular file in the directory
+permanently defeat the dir_entries_added fast path?
+
+digest_cache_dir_iter() counts every DT_REG file in dir_num_entries, but if
+digest_cache_create() returns NULL (or digest_cache_dir_htable_add() returns
+-ENOMEM), dir_entries_added is never incremented.  Then cur_added =3D=3D
+digest_cache->dir_num_entries in digest_cache_dir_lookup_digest() can never
+become true, so every cache miss falls back to scanning dir_entries,
+acquiring dir_cache->lock per entry, and retrying digest_cache_create() on
+the failed entry.
+
+> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
+> index 7c011cf6fe112..60ac5f21e97f5 100644
+> --- a/fs/digest_cache/htable.c
+> +++ b/fs/digest_cache/htable.c
+
+[ ... ]
+
+> +int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
+> +				struct digest_cache *file_cache)
+> +{
+> +	struct digest_cache_entry_dir *entry_dir;
+> +	struct digest_cache_entry *entry;
+> +	struct digest_cache_htable *h;
+> +	unsigned int key;
+> +	u32 i;
+> +
+> +	list_for_each_entry(h, &file_cache->htables, next) {
+> +		for (i =3D 0; i < h->num_slots; i++) {
+> +			hlist_for_each_entry(entry, &h->slots[i], hnext) {
+> +				entry_dir =3D kmalloc_obj(*entry_dir, GFP_KERNEL);
+> +				if (!entry_dir)
+> +					return -ENOMEM;
+> +
+> +				entry_dir->cache =3D file_cache;
+> +
+> +				key =3D digest_cache_hash_key(entry->digest,
+> +						CONFIG_DIGEST_CACHE_DIR_SLOTS);
+> +				spin_lock(&dir_cache->lock);
+> +				hlist_add_head_rcu(&entry_dir->hnext,
+> +						   &dir_cache->dir_slots[key]);
+> +				spin_unlock(&dir_cache->lock);
+> +			}
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can digest_cache_dir_htable_add() insert duplicate digest_cache_entry_dir
+nodes for the same file_cache into the same dir_slots[key] bucket?
+
+struct digest_cache_entry_dir only stores the file_cache pointer, so when
+multiple digests in one file hash to the same slot (for example, a 65536
+digest file with the default 16384 slots, or smaller
+CONFIG_DIGEST_CACHE_DIR_SLOTS down to 1), each collision adds another
+identical entry_dir.  This wastes slab memory and causes
+digest_cache_dir_htable_lookup() to repeatedly search the same file_cache
+under rcu_read_lock() on a miss.
+
+Deduplicating (file_cache, key) before allocating and inserting would bound
+each file_cache to at most one entry per slot.
+
+[Severity: Medium]
+Does using hlist_add_head_rcu() here break the ascending seq_num lookup
+precedence established by digest_cache_dir_iter()?
+
+Prepending places later-loaded, higher-seq_num file digest caches ahead of
+earlier, lower-seq_num ones in dir_slots[key].  When two digest lists share
+a digest, digest_cache_dir_htable_lookup() returns the first match from head
+to tail, switching the returned cache (and its verification metadata) to the
+higher-seq_num list once it is indexed.
+
+In addition, digest_cache_dir_lookup_digest() returns immediately on a
+dir_slots hit before scanning unindexed entries in dir_entries, so a
+higher-seq_num cache can shadow a lower-seq_num entry that failed
+digest_cache_dir_htable_add() or is still being indexed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D14
