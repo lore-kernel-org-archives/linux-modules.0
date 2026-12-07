@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669551;
-	b=NJfFapx0Gy7rwPkhygaJEh8vNBNOtPV13ITTQgAfvRXC+krkVmxcIdvKXsfscO5azx2d
-	 Cn5zQ82hBLZKyiLa686EN246oCjlJvyQbywiTv712aAziPA9hLiRxI6N8ARSndCCyoCan
-	 3UmhD51B7NJmXG+JKHzwBCIvOnj7O0SrOYssFixHdq6vYW1wIAJWWMRb1hSiQ3XobljNb
-	 WtDEQ1cuuX/WtRWitiO6emYrfdLzwaFtPXeJ4p/L4M2VxYWO/YmUN+xrYaN9Wf1tJt6EF
-	 QB82EsOt2x1pTrcZw2B96qBBJ31hblSS/TFVvKKXgw8q29oIJekyPPASQPyWCQUsS4A==
+	t=1796671136;
+	b=avuWGfv8zF9enTJzJHa7gZjdGrrBiFje5E2ACJPSN2vbpO4w832FCcmBip7VV5wgP4Go
+	 axAuIGzPWSnDiAn6yOyAoypHeqmPHSLiIAIiW7MrZS4HiTtVqlK5YrpualT5fb3RCwRo9
+	 Qcg6LEFVUXiQ4xKO9RE0qsn+fQWHyv4l6zyZs0au3+4OvZOl5pj0q6SCw76Az/4FoIwQy
+	 CetKkxMyqfmpDqD9UH1yN0bwwxotEy76XUjVuxmkLFJt1oe8mIV4BkBFGQiPf1vF+DcTI
+	 lHewoux7/b/O2f1h5vVBl/r+cFHPg2kOzgrP/WzwMuSt9Cy6p2vX22vxc/kyg2HnM9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671136;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
-	b=E/lcPw+Wvy+HpOm/aHeA/K5d96BxBLn8LBkRUmydpQn97kVvG0RivvqduFjmkSocQ4m+
-	 thCBAdNRkh0+dzJhgxN3zfse8QZZuaXGuyYCSc9VvyOy7RKcT8xb9hVTYBsbSEbHIb+45
-	 4ml/iONNGySKdB7VhC12nG+EVDuhTjMMpTpzJ+cA+uTzq37ZA6ZpvasKQr9pAdegLRK8f
-	 GKramtvNp1Zt1NDNshgNrEA+n9C7PnZ9uOoJXK666x6JB6gc2nSG046o9LcQk7ZO2o0tZ
-	 VTjQnH9xA/35YIbLH7VQi90zh3S3/ZoagDNKORK7LbEq+1ahBXWm5SAPAF6rvKgE6fg==
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
+	b=Vvj2yQxd35glDkiZ1DZ3WU4r2MG0VUD3ZBf5/M3wiq3gGXeDuDepSfh+RozKN0JMLjoR
+	 qe5DXGXVj4kEND8ahy6PutnbFLTfJ7iugOPg374Z4dLlB7xQT21WAANqWBmcbQGswG4eX
+	 4zstNDtnshTWfzAK1ejjmkqK/YpY2qJVUZCTmzgSW/X+ZI/hlRNCJwFfQx/TaEjE6oXgC
+	 hOSn4z8vj876uWjCf8xL9ujyfyOyGFavOuiV0jHYBYsNeML7wDzJOdi4MpWip8V5sq3/Q
+	 x3SlTVIsdzQFWnkCq3PoQa2tWmixu/5uMiX5rnlr2Y3flEx46ScfIUr7O8uh+9t0eTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD1B606A32D;
-	Mon,  7 Dec 2026 18:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BC3606A31D;
+	Mon,  7 Dec 2026 19:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipcWWJYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84661F00936;
-	Mon,  7 Dec 2026 18:52:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNwkeyEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D9E1F00A07;
+	Mon,  7 Dec 2026 19:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669550;
-	bh=aZW3aX7zayM767fbO/DeFEg/rQR5YHNtKBMueJKlbug=;
+	s=k20260515; t=1796671136;
+	bh=KCVm+G71RzvMZy4TCxkSKJZolkWdILnI8u6T0nw0kR8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ipcWWJYPL3/MBahmZ99+oPc1CZHDiPEnlNPgBig8T69vWpOeyg5CHGkbNY9EgJ6Ix
-	 leTZ834EG5VeJh2Yy4wzfBSKMJ3rkbRCHAeq7aqpdzOjcKRxERpZ9REAky4u6EV2fY
-	 oqCXiEUZ7yz0qivGc5sC+cP52/Rsdg+lfTMFE+pJpBjAHVtY47/lGzHd0/0wnyDDvL
-	 KEOO+SOPxeo8Q3EWZBouHBB+nJzjGbdzxMxKB8/p78hG8neC09Uym3QiJ98lmsOKHH
-	 XSmNEYriW4PJHFm4KXu83SdpgLcdmfV308+D2iV8ENmHUt9tSQSQygDkmDpxw4yHBo
-	 tuj9M8I8svpvA==
-Message-ID: <sashiko-outbox-254791@kernel.org>
+	b=bNwkeyELdjGWYkXZWZ/gncdXeX/BzLt7UXv8zmUAxnljAJzlsVKPV1/KUrVW40wvb
+	 BW/xD/Wnn6J0m6QXpTrOkEu6Oz15dZiCMT200VWBV4+dW7iUm7wDjzHhxIG1NlORH9
+	 w4UYJ0FWq4un3cihMtOYxz2E/ZOs9u6PE/aXxFosMKK7SwSA36229WDKHmgzZhXZBC
+	 3HIzCNQiABxNjxf0XTaehPBPIKupgQfi6y7pmTz7Jt9IIW+X8cDNOi+Ik0Q6L/yF1O
+	 VHVBtAlFxdy9/SZPEOMcnl9SO0eH63H/HZJriD6TR1FiZkQGwdSKjqWrsyu2AtALqE
+	 m/oVHC407kWCQ==
+Message-ID: <sashiko-outbox-254863@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/20] digest_cache: Parse tlv digest lists
+Subject: Re: [PATCH v7 11/20] digest_cache: Populate the digest cache from a
+ digest list
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
 Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
  Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
  <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-8-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:52:30 +0000
+Date: Mon, 07 Dec 2026 19:18:55 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -62,188 +63,218 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] digest_cache: missing select CRYPTO_HASH_INFO for TLV parser
-- [Medium] digest_cache: missing duplicate check for
-  TLV_DIGEST_LIST_ENTRY_DIGEST
-- [Low] digest_cache: incomplete UAPI wire-format docs and unused
-  include
-- [Low] digest_cache: parse_digest_list_num_entries() lacks data_len
-  upper bound
+- [High] digest_cache: kernel_file_open() in caller context poisons
+  INVALID_KEEP
+- [Medium] digest_cache: partial htables retained on
+  digest_cache_populate() error
+- [Medium] ipe: READING_DIGEST_LIST as IPE_OP_INVALID triggers WARN and
+  denies loading
+- [Medium] selinux: BUILD_BUG_ON_MSG bumped without handling
+  READING_DIGEST_LIST
+- [Medium] digest_cache: digest_cache_populate() reads file before
+  checking parser
+- [Low] digest_cache: GPL-2.0 modsig.c linked into Dual MIT/GPL module
 --
 
-commit def7ce6b880b4db0c4967811935fa17975419bfc
+commit b862ea8f267946ac5068e3f48f2c2c52d99bf5d6
 Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-digest_cache: Parse tlv digest lists
+digest_cache: Populate the digest cache from a digest list
 
-This commit adds a TLV digest list parser module for the Integrity Digest
-Cache, along with its Kconfig option and UAPI header defining the TLV
-field and digest type enums.
+This commit adds digest_cache_populate() to open a digest list, read it via=
+ a
+workqueue item with the new READING_DIGEST_LIST file type, strip any append=
+ed
+module-style signature, and parse the digests into the digest cache.  It al=
+so
+updates SELinux and IPE hooks for the new kernel_read_file_id value.
 
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> index 61571afd99392..9fb9781a55eaf 100644
-> --- a/fs/digest_cache/Kconfig
-> +++ b/fs/digest_cache/Kconfig
-> @@ -39,3 +39,14 @@ config DIGEST_CACHE_HTABLE_DEPTH
->  	  A smaller number will increase the amount of hash table slots, and
->  	  make the search faster. A bigger number will decrease the number of
->  	  hash table slots, but make the search slower.
-> +
-> +config DIGEST_CACHE_TLV_PARSER
-> +	tristate "TLV digest list parser"
-> +	depends on INTEGRITY_DIGEST_CACHE
-> +	select TLV_PARSER
-> +	help
-> +	  Add support for parsing TLV-formatted (Type Length Value)
-> +	  digest list.
+[ ... ]
 
-[Severity: Medium]
-Does DIGEST_CACHE_TLV_PARSER (or INTEGRITY_DIGEST_CACHE) need to select
-CRYPTO_HASH_INFO?
-
-parse_digest_list_entry_digest() uses hash_digest_size and
-parse_digest_list_algo() uses hash_algo_name, both built only when
-CONFIG_CRYPTO_HASH_INFO is enabled.  Without another subsystem selecting
-it, the build fails with undefined references at link or modpost time.
-
-> diff --git a/fs/digest_cache/parsers/tlv.c b/fs/digest_cache/parsers/tlv.c
+> diff --git a/fs/digest_cache/modsig.c b/fs/digest_cache/modsig.c
 > new file mode 100644
-> index 0000000000000..a871b2e9bff1f
+> index 0000000000000..d7cc2e284dbc0
 > --- /dev/null
-> +++ b/fs/digest_cache/parsers/tlv.c
-
-[ ... ]
-
-> +static int parse_digest_list_num_entries(struct tlv_callback_data *tlv_d=
-ata,
-> +					 enum tlv_digest_list_fields field,
-> +					 const u8 *field_data,
-> +					 u32 field_data_len)
-> +{
-> +	u32 num_entries;
-> +	int ret =3D 0;
-
-[ ... ]
-
-> +	num_entries =3D get_unaligned_be32(field_data);
-> +	if (!num_entries) {
-> +		pr_debug("Number of entries cannot be zero\n");
-> +		ret =3D -EBADMSG;
-> +		goto out;
-> +	}
-> +
-> +	tlv_data->exp_num_entries =3D num_entries;
-> +	tlv_data->exp_num_entries_parsed =3D true;
-> +out:
-> +	kleave(" =3D %d", ret);
-> +	return ret;
-> +}
+> +++ b/fs/digest_cache/modsig.c
+> @@ -0,0 +1,67 @@
+> +// SPDX-License-Identifier: GPL-2.0
 
 [Severity: Low]
-Should parse_digest_list_num_entries() bound num_entries against the
-remaining or total data_len?
-
-A tiny malformed list declaring UINT_MAX entries passes this check and
-causes parse_digest_list_entry() to allocate up to 65,536 hlist_head
-slots (512 KiB on 64-bit) in digest_cache_htable_init() before
-digest_list_parse_tlv() rejects it with -EBADMSG.
-
-Storing data_len in tlv_callback_data and rejecting num_entries larger
-than data_len / sizeof(struct tlv_entry) would avoid the wasted
-allocation.
+modsig.c is licensed GPL-2.0 only and linked into digest_cache.o, while
+fs/digest_cache/main.c declares MODULE_LICENSE("Dual MIT/GPL") and the
+other files in fs/digest_cache/ are Dual MIT/GPL.  Should the
+MODULE_LICENSE() declaration in main.c be updated to match?
 
 [ ... ]
 
-> +static int parse_digest_list_entry(struct tlv_callback_data *tlv_data,
-> +				   enum tlv_digest_list_fields field,
-> +				   const u8 *field_data, u32 field_data_len)
+> diff --git a/fs/digest_cache/populate.c b/fs/digest_cache/populate.c
+> new file mode 100644
+> index 0000000000000..5046b9728a7a3
+> --- /dev/null
+> +++ b/fs/digest_cache/populate.c
+> @@ -0,0 +1,131 @@
+
+[ ... ]
+
+> +int digest_cache_populate(struct path *digest_list_path,
+> +			  struct digest_cache *digest_cache)
 > +{
+> +	struct digest_cache_read_work w;
+> +	struct file *file;
+> +	void *data;
+> +	size_t data_len;
 > +	int ret;
 > +
-> +	kenter(",%u,%u", field, field_data_len);
+> +	file =3D kernel_file_open(digest_list_path, O_RDONLY, digest_cache_cred=
+);
+> +	if (IS_ERR(file)) {
+> +		pr_debug("Unable to open digest list %s, ret: %ld\n",
+> +			 digest_cache->path_str, PTR_ERR(file));
+> +		return PTR_ERR(file);
+> +	}
+
+[Severity: High]
+Can calling kernel_file_open() in the triggering task's context
+permanently poison the digest cache for all users?
+
+Unlike kernel_read_file(), kernel_file_open() still runs in current's
+context.  Under TOMOYO, tomoyo_file_open() checks tomoyo_domain()
+instead of f->f_cred and returns -EPERM if a confined task triggers the
+first lookup; fanotify FAN_OPEN_PERM watches or break_lease() can also
+return -ERESTARTSYS if current has a pending signal.
+
+digest_cache_init() treats neither -EPERM nor -ERESTARTSYS as transient,
+so it sets INVALID_KEEP and pins the failed cache in dig_mark->dig_owner,
+breaking lookups for all users until inode eviction.
+
+Moving kernel_file_open() and the xarray store/erase into
+digest_cache_read_digest_list() and treating -ERESTARTSYS as transient
+would avoid this.
+
+[ ... ]
+
+> +	queue_work(system_dfl_wq, &w.work);
+> +	flush_work(&w.work);
+> +	destroy_work_on_stack(&w.work);
 > +
-> +	if (tlv_data->algo =3D=3D HASH_ALGO__LAST ||
-> +	    tlv_data->digest_type =3D=3D DIGEST_CACHE_TYPE__LAST) {
-> +		pr_debug("Digest algo/type not set\n");
-> +		ret =3D -EBADMSG;
-> +		goto out;
+> +	xa_erase(&digest_cache_files, (unsigned long)file);
+> +	fput(file);
+> +
+> +	ret =3D w.ret;
+> +	data =3D w.data;
+> +
+> +	if (ret < 0) {
+> +		pr_debug("Unable to read digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +		return ret;
 > +	}
 > +
-> +	if (tlv_data->cur_num_entries =3D=3D 1) {
-> +		ret =3D digest_cache_htable_init(tlv_data->digest_cache,
-> +					       tlv_data->exp_num_entries,
-> +					       tlv_data->algo,
-> +					       tlv_data->digest_type);
-> +		if (ret < 0)
-> +			goto out;
-> +	}
+> +	data_len =3D digest_cache_strip_modsig(data, ret);
 > +
-> +	ret =3D tlv_parse(digest_list_entry_callback, tlv_data, field_data,
-> +			field_data_len);
-> +out:
-> +	kleave(" =3D %d", ret);
+> +	/* Digest list parsers initialize the hash table and add the digests. */
+> +	ret =3D digest_cache_parse_digest_list(digest_cache, data, data_len);
+
+[Severity: Medium]
+Does digest_cache_populate() need to open, read, and verify the entire
+digest list before checking whether a parser is available?
+
+digest_cache_parse_digest_list() resolves the format from
+digest_cache->path_str and returns -EAGAIN without inspecting data when
+no parser is registered and the caller lacks CAP_SYS_MODULE.
+
+Because digest_cache_init() maps -EAGAIN to INVALID_CLEAR, every
+unprivileged lookup while a modular parser is unloaded repeats the open,
+kworker flush, vmalloc/vfree, full-file read, and LSM verification.
+
+Checking parser availability before reading the file would avoid this.
+
+> +	if (ret < 0)
+> +		pr_debug("Error parsing digest list %s, ret: %d\n",
+> +			 digest_cache->path_str, ret);
+> +
+> +	vfree(data);
 > +	return ret;
 > +}
 
 [Severity: Medium]
-Can a single TLV_DIGEST_LIST_ENTRY contain multiple
-TLV_DIGEST_LIST_ENTRY_DIGEST fields (or none at all)?
+On a parse error, does this leave partially populated hash tables
+attached to digest_cache->htables?
 
-digest_cache_htable_init() sizes the hash table from exp_num_entries, but
-parse_digest_list_entry_digest() inserts every nested digest with no
-duplicate check.  A list declaring one entry with N digests packed inside
-gets a single-slot table, degrading lookups to O(N) linear scans.
+Parsers like digest_list_parse_tlv() allocate hash tables and entries
+before finishing validation and can fail later with -EBADMSG.  When
+digest_cache_init() sets INVALID_KEEP, dig_mark->dig_owner retains its
+reference so the partial tables stay pinned until inode eviction.
 
-Tracking a per-entry digest-seen flag in tlv_callback_data would reject
-both duplicate and missing digests within an entry.
-
-> diff --git a/include/uapi/linux/tlv_digest_list.h b/include/uapi/linux/tl=
-v_digest_list.h
-> new file mode 100644
-> index 0000000000000..96ecf34f04053
-> --- /dev/null
-> +++ b/include/uapi/linux/tlv_digest_list.h
+Calling digest_cache_htable_free(digest_cache) on failure would release
+them immediately.
 
 [ ... ]
 
-> +#include <linux/types.h>
-> +
-> +/**
-> + * enum tlv_digest_list_fields - TLV digest list fields
-> + * @TLV_DIGEST_LIST_ALGO: Digest algorithm
-> + * @TLV_DIGEST_LIST_NUM_ENTRIES: Number of TLV_DIGEST_LIST_ENTRY records
-> + * @TLV_DIGEST_LIST_ENTRY: Digest list entry record
-> + * @TLV_DIGEST_LIST_DIGEST_TYPE: Type of digest
-> + * @TLV_DIGEST_LIST_FIELD__LAST: Last element
-> + *
-> + * Enumerates the digest list fields.
-> + */
+> diff --git a/security/ipe/hooks.c b/security/ipe/hooks.c
+> index d878b52ceec84..274d48476d074 100644
+> --- a/security/ipe/hooks.c
+> +++ b/security/ipe/hooks.c
+> @@ -161,6 +161,10 @@ int ipe_kernel_read_file(struct file *file, enum ker=
+nel_read_file_id id,
+>  	case READING_X509_CERTIFICATE:
+>  		op =3D IPE_OP_X509;
+>  		break;
+> +	case READING_DIGEST_LIST:
+> +		/* No dedicated operation yet, use the global default action. */
+> +		op =3D IPE_OP_INVALID;
+> +		break;
 
-[ ... ]
+[Severity: Medium]
+Can mapping READING_DIGEST_LIST to IPE_OP_INVALID trigger WARN(1) or
+permanently block digest list loading under IPE?
 
-> +/**
-> + * enum tlv_digest_types - Digest types
-> + * @TLV_DIGEST_TYPE_CONTENT: Digest of the file content
-> + * @TLV_DIGEST_TYPE_FSVERITY: fsverity file digest
-> + * @TLV_DIGEST_TYPE__LAST: Last element
-> + *
-> + * Enumerates the type of digests (written as big endian in
-> + * TLV_DIGEST_LIST_DIGEST_TYPE).
-> + */
+validate_policy() allows IPE policies with no global default action when
+all per-operation defaults are set.  Under such a policy,
+ipe_evaluate_event() hits WARN(1, "no default rule set for unknown op,
+ALLOW it") on every digest list read and fails open.
 
-[Severity: Low]
-Should this UAPI header document the exact wire widths and algorithm enum
-required by the parser?
+Under an enforcing policy with a global default deny rule,
+ipe_evaluate_event() skips rule evaluation and returns -EACCES with no
+way to allow digest lists, causing digest_cache_init() to mark the cache
+INVALID_KEEP permanently.
 
-tlv.c enforces __be16 for TLV_DIGEST_LIST_ALGO (using enum hash_algo from
-linux/hash_info.h) and TLV_DIGEST_LIST_DIGEST_TYPE, and a non-zero __be32
-for TLV_DIGEST_LIST_NUM_ENTRIES.  Userspace tools reading only this
-header cannot tell the required widths and may emit rejected lists.
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 6c4c64d6e9042..cdd35ae2bd50e 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -4544,7 +4544,7 @@ static int selinux_kernel_read_file(struct file *fi=
+le,
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
+>  			 "New kernel_read_file_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
+> @@ -4581,7 +4581,7 @@ static int selinux_kernel_load_data(enum kernel_loa=
+d_data_id id, bool contents)
+>  {
+>  	int rc =3D 0;
+> =20
+> -	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
+> +	BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
+>  			 "New kernel_load_data_id introduced; update SELinux!");
+> =20
+>  	switch (id) {
 
-Also, #include <linux/types.h> is unused here and can be dropped.
+[Severity: Medium]
+Should selinux_kernel_read_file() and selinux_kernel_load_data() add a
+case for READING_DIGEST_LIST / LOADING_DIGEST_LIST instead of only
+bumping the BUILD_BUG_ON_MSG thresholds?
+
+As written, selinux_kernel_read_file() falls through default: break and
+returns 0 without checking any SELinux permission on the digest list
+file label, contradicting the commit message claim that SELinux handles
+READING_DIGEST_LIST.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D10
+39-1-roberto.sassu@huaweicloud.com?part=3D11
