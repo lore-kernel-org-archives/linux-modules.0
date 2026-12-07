@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680646;
-	b=5hED4jHCbdWHdOT2rBk7rNceo8HrcW7HtjN3cWPBZr9LXIHC75sjmH8bt+EACJJGcKuG
-	 l9C1sb8iKXMU8bfP93m8mwvBWftBVc7e0g05HwYZXvoeSCj+md1HxB7LZF1KhT9Bjj7Ns
-	 G3g9JrJeDwpyCquQdLn0K5jSqLoBA55K4UHP51gPbUrt4e7e2DaYayBxUGcaf8qBaqfse
-	 DsDYDx66LecsFZAy6WNS41qOI4l6Dn6PEKyik3Ppa6CBMy03+0AeQgCNvgayvWfNmp1zT
-	 UaZWQHvobzPkfRoxyA6VlAKzaPhut0P7q1OznGc3250PDggDxQFyg48fPPFhJI5uMJQ==
+	t=1796681471;
+	b=f7NIufGnESrcWJpytjYiF9fpL6/DUgvCStJF9NKFCDrizWvq9zi9eCgIHXF7CJwi+swW
+	 UXzxlJjxu4jX6qEhNvhHgoRqws31z6Fr4sVFskbT7FbtbRN7hEglnrJJ8yvMK0EfMpq/N
+	 xX+BXYxhOPUlDOntJGiFLokk6uy4eJjc3d4iPnGJbP7b0OAlGvst2QWDNYLJaPaItFIvm
+	 TGqdoeogq7QrKyymD2CDLkJlbzxe1qhLNMvmaNCBL2lGPFAU6/hPFQyoFuOg4cuHTeIja
+	 OY04sQdMERfqWyTIyybYoN9ZCcHqkqzIunmQTRcLXpKiiLqZ1eQvgM50N9xIM1nNcgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681471;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=46n55mzubNFyBF3RqxUPHnTlqMLIx1LFvX2H200u0KY=;
-	b=COorEy5Q8qJKGDC9MvdWjfY29ZHtTIsjdYJjT5PATWQ5YoK5w1fvibf/rsTCk2l+dRjD
-	 er1UYUzAhenXNUrc2H6jUdgTEpCNR+ItmROdN7EpumsMs16K+ICXzvGeFiFLcecmUy5X5
-	 WPk7gOs2AcNuwfR3WupDZIHTXtUi0zNlwqVYpLIczvjmWtBGrkBs1Ddic5tI4faMexLaC
-	 1fifHIgi7dES2D1qNMfD8XnRv8UCoBlmG95al/sQGKJq3+libTp5j4Sa0dDB93yFyOH8S
-	 mBn8T6rwqZ3ImcccfpPVdsrmpjNqzvb2QZraFFYmr5TAvQSKR3kJ+hB16vsA73s3tvQ==
+	bh=vpZn5KRbz1hmXUqydB8YeV24d6x4F1GqDj0GKPrCMts=;
+	b=48Y1Fdb0UtX5Q7eZb19nbJW/aQe/WnAecVquZq9894qzGCqlkkdePRHuzq2lJGJwT903
+	 67Li/MO8qz1HbJgRlp5wDXEV8q9aIM+tome8nTsRKPGgnWZjaUrkJDsZl2dCKfu6k+fRl
+	 VeDk/ZagjenDdylH3L2Q1fG6T3sza8tKxha7LAX0nfO9c7MfHXrVpv1dJi7pIM+eq/aTY
+	 iqnEScv80h3liaJ4r9D/pp9ognJUlcbiRdCG0mylQeSI/vH+zg7ybnDkY1whv3mNI88+Z
+	 hvxv+uUxcJYKEBYSuFodWtKMaC977i1tnp1rcj9Kz0teGXa7O2vX+2tMYorXevUtEkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+alafSh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+qWbeCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F601606A31C;
-	Mon,  7 Dec 2026 21:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20803606A681;
+	Mon,  7 Dec 2026 22:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+alafSh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB0F1F00A10;
-	Mon,  7 Dec 2026 21:57:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+qWbeCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69AE41F00936;
+	Mon,  7 Dec 2026 22:11:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680645;
-	bh=46n55mzubNFyBF3RqxUPHnTlqMLIx1LFvX2H200u0KY=;
+	s=k20260515; t=1796681470;
+	bh=vpZn5KRbz1hmXUqydB8YeV24d6x4F1GqDj0GKPrCMts=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U+alafShfzXAFpDdjnilDbiHUdSI+2+DtAutzMf6HezK47cDnYpGjioFwTKV4fCJo
-	 cObgMpukUNjDW4WEFPRzzHW9lG5V8YFz7FekNsatLkC7XTC5+Rd7zKE+vagHZr9nzy
-	 i65R/7QLoJkoCPZta+4i2ZLtvkK54WA6WYkwXwrfMPn7/hubzgHVoT2Bq3SlRXW7Gr
-	 /smNjk3QqC5+tslP+hT7tr8LJUcqUm3faPfSBxIQgmWdaFPQYnyb9yymvH+PNiFS9H
-	 6pM/MKsup3jkVTDa4sK5nXVP8IJCGIsYmymM3FF5ewJqeQKvCX6nn3YCtu2L5EoL/p
-	 38TGFcFAInKjQ==
-Message-ID: <sashiko-outbox-255222@kernel.org>
+	b=D+qWbeCd1OibPtc9znaBJyyqABcdPD4NCOkkYHHeS6rvDOSydvXXFcwNo7wCViwW2
+	 IlbxrScJJmeTCL3wBISWMk04eSdusbJgpqqyQUlzm4I9a8onFZbtG3cofZtk7vreeJ
+	 nkxZx/GgfHEN9NJ5Da9G4UMYAAOnDI7OSWoe9wZOuYn6KA7gUhfkkkH+bZ+SvTANTt
+	 q1Md+8XUAwiIu3cIbgitmF4F1c6xAO4+Qlin8NNpZGTtxDmoJ7oPXNX31isAwj92C+
+	 +YNOVZAowLCkXbytZ/1C3NPoR6zI5Z1i2fkrW4C7omrh4JmajcC8od9IfpAH7P5PAl
+	 /fOKpqk3xEkcA==
+Message-ID: <sashiko-outbox-255250@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 18/20] selftests/digest_cache: Add kernel module for
- selftests
+Subject: Re: [PATCH v7 19/20] selftests/digest_cache: Add selftests for the
+ Integrity Digest Cache
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
 Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
  Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-16-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-17-roberto.sassu@huaweicloud.com>
 References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
  <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-16-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-17-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:57:25 +0000
+Date: Mon, 07 Dec 2026 22:11:10 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -65,392 +65,297 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
+- [Medium] selftests/digest_cache: fail instead of skip on missing
+  prerequisites
+- [Medium] selftests/digest_cache: test_init() leaks resources and sysfs
+  state on error
+- [Medium] selftests/digest_cache: non-POSIX fts.h dependency breaks
+  musl libc builds
+- [Medium] selftests/digest_cache: check_verif_data() disables prefetch
+  after first file
+- [Medium] selftests/digest_cache: sleeping ops in kprobe
+  kernel_post_read_file_hook()
 - [Medium] selftests/digest_cache: wrong Kconfig guard for
   regs_get_kernel_argument()
-- [Medium] selftests/digest_cache: missing CONFIG_SECURITY=3Dy and fatal
-  kprobe init fail
-- [Medium] selftests/digest_cache: unconditional module build breaks
-  kselftest workflows
-- [Medium] selftests/digest_cache: wrong 32-bit arg slot in
+- [Medium] selftests/digest_cache: bad 32-bit arg index in
   kernel_post_read_file_hook()
-- [Medium] selftests/digest_cache: non-raw locks and SLUB in kprobe
-  pre_handler
-- [Low] selftests/digest_cache: kernel-doc mismatches in common.h and
-  kern.c
-- [Low] selftests/digest_cache: lookup globals mutated before validation
-  errors
-- [Low] selftests/digest_cache: verifier loop aborts early on update()
-  error
-- [Low] selftests/digest_cache: prefetch_buf cleared before disabling
-  VERIF_PREFETCH
-- [Low] selftests/digest_cache: testmod Kbuild object ../common.o
-  escapes M=3D directory
+- [Low] selftests/digest_cache: fd leaks and stale file in
+  test_file_changes()
+- [Low] selftests/digest_cache: errno clobbered before logging and
+  return
+- [Low] selftests/digest_cache: custom test wrapper and missing header
+  guards
 --
 
-commit 02e67298339a591e318ac3b419a73731fea0814d
+commit 1fc5daffdfa4a6f066c6e7c1603b1033db3bdbe9
 Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-selftests/digest_cache: Add kernel module for selftests
+selftests/digest_cache: Add selftests for the Integrity Digest Cache
 
-This commit adds the digest_cache_kern.ko test module and its build
-infrastructure, exposing a /sys/kernel/digest_cache_debug sysfs interface
-and a kprobe on security_kernel_post_read_file() for Integrity Digest Cache
-selftests.
+This commit adds userspace selftests, digest helpers, and a TLV digest list
+generator for the Integrity Digest Cache under
+tools/testing/selftests/digest_cache/.
 
-> diff --git a/tools/testing/selftests/digest_cache/Makefile b/tools/testin=
-g/selftests/digest_cache/Makefile
-> new file mode 100644
-> index 0000000000000..a2581a7409127
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/Makefile
-> @@ -0,0 +1,18 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +TEST_GEN_PROGS_EXTENDED =3D digest_cache_kern.ko
-> +
-> +$(OUTPUT)/%.ko: $(wildcard common.[ch]) testmod/Makefile testmod/kern.c
-> +	$(call msg,MOD,,$@)
-> +	$(Q)$(MAKE) -C testmod
-> +	$(Q)cp testmod/digest_cache_kern.ko $@
+> The tests which require verification data are skipped if the kernel does
+> not have CONFIG_HAVE_REGS_AND_STACK_ACCESS_API enabled.
 
 [Severity: Medium]
-Does unconditionally building digest_cache_kern.ko in the default kselftest
-TARGETS break standard kselftest build workflows?
-
-tools/testing/selftests/Makefile adds digest_cache to TARGETS, and
-testmod/Makefile invokes Kbuild against KDIR ?=3D ../../../../.. with M=3D$=
-$PWD
-without checking for a prepared kernel build directory.  Running make heade=
-rs
-&& make -C tools/testing/selftests on a clean tree, or passing O=3D pointin=
-g to
-a selftests-only output directory, fails because .config and Module.symvers
-are missing.  Even with a prebuilt kernel, M=3D$$PWD writes build artifacts=
- into
-the source tree and fails on read-only trees.
-
-Gating the module build on $(wildcard $(KDIR)/Module.symvers) (as in
-tools/testing/selftests/mm/Makefile) and checking O=3D/KBUILD_OUTPUT before
-falling back would avoid breaking those builds.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/digest_cache/common.h b/tools/testin=
-g/selftests/digest_cache/common.h
-> new file mode 100644
-> index 0000000000000..ab2c5b15f77d8
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/common.h
-> @@ -0,0 +1,72 @@
-
-[ ... ]
-
-> +enum commands {
-> +	FOR_EACH_COMMAND(GENERATE_DIGEST_CACHE_ENUM)
-> +	DIGEST_CACHE__LAST
-> +};
-
-[ ... ]
-
-> +enum VERIFS {
-> +	FOR_EACH_VERIF(GENERATE_DIGEST_CACHE_ENUM)
-> +	VERIF__LAST
-> +};
-
-[Severity: Low]
-The kernel-doc blocks for enum commands and enum VERIFS omit
-@DIGEST_CACHE__LAST and @VERIF__LAST, which triggers kernel-doc warnings.
-
-Similarly, the kernel-doc comment for digest_cache_debug_store() in
-testmod/kern.c documents "Return: Zero on success", whereas it returns
-(ssize_t)buf_len on success.
-
-> diff --git a/tools/testing/selftests/digest_cache/config b/tools/testing/=
-selftests/digest_cache/config
-> new file mode 100644
-> index 0000000000000..b65bc2fdfb5d7
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/config
-> @@ -0,0 +1,5 @@
-> +CONFIG_INTEGRITY_DIGEST_CACHE=3Dy
-> +CONFIG_DIGEST_CACHE_TLV_PARSER=3Dy
-> +CONFIG_KPROBES=3Dy
-> +CONFIG_MODULES=3Dy
-> +CONFIG_MODULE_UNLOAD=3Dy
-
-[Severity: Medium]
-Should CONFIG_SECURITY=3Dy be enabled here, and should digest_cache_debug_i=
-nit()
-fall back to kp_registered =3D false when register_kprobe() fails?
-
-CONFIG_INTEGRITY_DIGEST_CACHE does not select CONFIG_SECURITY, and
-CONFIG_SECURITY defaults to n.  When CONFIG_SECURITY=3Dn,
-security_kernel_post_read_file() is a static inline stub in
-include/linux/security.h with no kernel symbol, so register_kprobe() returns
--ENOENT (or -EOPNOTSUPP when CONFIG_KPROBES=3Dn).
-
-Because digest_cache_debug_init() aborts module load on that error instead =
-of
-leaving kp_registered =3D false, the entire selftest suite fails to run eve=
-n for
-non-verifier tests.
-
-> diff --git a/tools/testing/selftests/digest_cache/testmod/Makefile b/tool=
-s/testing/selftests/digest_cache/testmod/Makefile
-> new file mode 100644
-> index 0000000000000..1ba1c7f08658f
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/testmod/Makefile
-> @@ -0,0 +1,16 @@
-> +KDIR ?=3D ../../../../..
-> +
-> +MODULES =3D digest_cache_kern.ko
-> +
-> +obj-m +=3D digest_cache_kern.o
-> +
-> +digest_cache_kern-y :=3D kern.o ../common.o
-> +
-> +all:
-> +	+$(Q)$(MAKE) -C $(KDIR) M=3D$$PWD modules
-> +
-> +clean:
-> +	+$(Q)$(MAKE) -C $(KDIR) M=3D$$PWD clean
-
-[Severity: Low]
-Does referencing ../common.o in digest_cache_kern-y escape the M=3D external
-module directory?
-
-Kbuild emits ../common.o and its metadata into the parent directory of M=3D=
- (or
-MO=3D), which Kbuild's external-module clean target does not traverse.  Dir=
-ect
-make -C testmod clean leaves common.o and .common.o.cmd behind, the parent
-Makefile's rm -Rf workaround misses optional Kbuild artifacts like *.dwo or
-*.o.thinlto.bc, and building with MO=3D<dir> writes outside <dir> into <dir=
->/..
-
-Keeping all module objects inside testmod/ avoids escaping M=3D and removes=
- the
-need for the parent cleanup workaround.
-
-> diff --git a/tools/testing/selftests/digest_cache/testmod/kern.c b/tools/=
-testing/selftests/digest_cache/testmod/kern.c
-> new file mode 100644
-> index 0000000000000..7cd771f96dadd
-> --- /dev/null
-> +++ b/tools/testing/selftests/digest_cache/testmod/kern.c
-> @@ -0,0 +1,737 @@
-
-[ ... ]
-
-> +	ret =3D digest_cache_verif_set(file, verifs_str[VERIF_FILENAME],
-> +				     filename.name.name, flen + 1, GFP_ATOMIC);
-
-[ ... ]
-
-> +	spin_lock(&prefetch_lock);
-> +	prefetch_buf_off +=3D scnprintf(prefetch_buf + prefetch_buf_off,
-> +				      sizeof(prefetch_buf) - prefetch_buf_off,
-> +				      "%s%s", prefetch_buf_off ? "," : "",
-> +				      filename.name.name);
-> +	spin_unlock(&prefetch_lock);
-
-[Severity: Medium]
-Is it safe to take non-raw spinlocks and perform regular SLUB allocations
-inside the kernel_post_read_file_hook() kprobe pre_handler?
-
-Kprobe pre_handlers run with preemption disabled, and on x86 int3 breakpoint
-kprobes (when CONFIG_KPROBES_ON_FTRACE is disabled or before optprobe
-optimization) exc_int3() executes them in NMI/hardirq context via
-irqentry_nmi_enter().
-
-prefetch_lock is a regular spinlock_t acquired in prefetch_update() and with
-IRQs enabled in prefetch_read() and digest_cache_debug_store().  On
-CONFIG_PREEMPT_RT this sleeps in atomic context; with lockdep on int3 kprob=
-es
-it triggers invalid wait-context and HARDIRQ-ON-W vs IN-HARDIRQ-W violation=
-s.
-
-Similarly, filename_update() and number_update() call
-digest_cache_verif_set(..., GFP_ATOMIC) -> digest_cache_verif_add(), which
-performs regular SLUB allocations/frees (not NMI-safe and sleeping on
-PREEMPT_RT) and acquires non-raw spin_lock(&digest_cache->lock), while
-digest_cache_verif_read() acquires that lock with IRQs enabled.
-
-These callbacks and digest_cache_verif_add() also call pr_debug() from insi=
-de
-the kprobe pre_handler.
-
-[ ... ]
-
-> +	lookup_algo =3D algo;
-> +
-> +	digest_type =3D match_string(digest_cache_types, DIGEST_CACHE_TYPE__LAS=
-T,
-> +				   digest_type_str);
-> +	if (digest_type < 0) {
-> +		pr_debug("Unknown digest type %s\n", digest_type_str);
-> +		return digest_type;
-> +	}
-> +
-> +	lookup_digest_type =3D digest_type;
-> +
-> +	ret =3D hex2bin(digest, digest_str, hash_digest_size[algo]);
-> +	if (ret < 0) {
-> +		pr_debug("Invalid digest %s:%s\n", algo_str, digest_str);
-> +		return ret;
-> +	}
-> +
-> +	filp =3D filp_open(path_str, O_RDONLY, 0);
-> +	if (IS_ERR(filp)) {
-> +		pr_debug("Cannot open file %s\n", path_str);
-> +		return (int)PTR_ERR(filp);
-> +	}
-
-[ ... ]
-
-> +	lookup_filp =3D filp;
-
-[Severity: Low]
-Can an error in handle_digest_cache_lookup_digest_cmd() leave lookup_algo a=
-nd
-lookup_digest_type out of sync with lookup_filp and found_serial?
-
-lookup_algo and lookup_digest_type are updated before digest_type validatio=
-n,
-hex2bin(), and filp_open() succeed, while lookup_filp and found_serial still
-refer to the previous lookup.  A subsequent DIGEST_CACHE_LOOKUP_REVALIDATE
-would then revalidate the old file and serial with mismatched metadata.
-Assigning both alongside lookup_filp avoids this.
-
-[ ... ]
-
-> +	case DIGEST_CACHE_ENABLE_VERIF:
-> +	case DIGEST_CACHE_DISABLE_VERIF:
-> +		if (!kp_registered) {
-> +			ret =3D -EOPNOTSUPP;
-> +			break;
-> +		}
-> +
-> +		spin_lock(&prefetch_lock);
-> +		memset(prefetch_buf, 0, sizeof(prefetch_buf));
-> +		prefetch_buf_off =3D 0;
-> +		spin_unlock(&prefetch_lock);
-> +		fallthrough;
-> +	case DIGEST_CACHE_SET_VERIF:
-> +		ret =3D handle_digest_cache_verif_cmd(data_ptr, cmd, cmd_str);
-> +		break;
-
-[Severity: Low]
-Can clearing prefetch_buf before disabling VERIF_PREFETCH race with a
-concurrent prefetch_update() and leave stale data in prefetch_buf?
-
-CPU0                                  CPU1
-digest_cache_debug_store()            kernel_post_read_file_hook()
-  spin_lock(&prefetch_lock)             READ_ONCE(verifs_methods[i].enabled)
-  memset(prefetch_buf, 0, ...)          prefetch_update()
-  prefetch_buf_off =3D 0
-  spin_unlock(&prefetch_lock)
-                                          spin_lock(&prefetch_lock)
-                                          scnprintf(prefetch_buf, ...)
-                                          spin_unlock(&prefetch_lock)
-  handle_digest_cache_verif_cmd()
-    WRITE_ONCE(..., false)            <-- stale entry left in prefetch_buf
-
-Because DIGEST_CACHE_GET_PUT runs without request_mutex (and other kernel
-paths can read digest lists concurrently), CPU1 can pass the lockless enabl=
-ed
-check and append to prefetch_buf after CPU0 clears it and before
-VERIF_PREFETCH is disabled.
-
-Clearing prefetch_buf before validating verif_index also wipes prefetch_buf
-when toggling VERIF_FILENAME or VERIF_NUMBER, or when an unknown verifier
-name is passed.  Updating VERIF_PREFETCH and clearing prefetch_buf under
-prefetch_lock inside handle_digest_cache_verif_cmd() (and re-checking enabl=
-ed
-under prefetch_lock in prefetch_update()) prevents both issues.
-
-[ ... ]
-
-> +static int __kprobes
-> +kernel_post_read_file_hook(struct kprobe *p __always_unused,
-> +			   struct pt_regs *regs)
-> +{
-> +	struct file *file =3D (struct file *)regs_get_kernel_argument(regs, 0);
-> +	enum kernel_read_file_id id =3D regs_get_kernel_argument(regs, 3);
-
-[Severity: Medium]
-Does regs_get_kernel_argument(regs, 3) read the wrong slot on 32-bit
-architectures?
-
-security_kernel_post_read_file(struct file *file, char *buf, loff_t size,
-enum kernel_read_file_id id) takes a 64-bit loff_t as parameter 2.  On 32-b=
-it
-architectures selecting HAVE_FUNCTION_ARG_ACCESS_API (i386, powerpc32,
-riscv32, loongarch32), regs_get_kernel_argument() indexes 32-bit unsigned l=
-ong
-slots, so size occupies two slots and slot 3 reads half of size instead of =
-id.
-
-This silently breaks verifier selftests on those 32-bit targets and can cau=
-se
-unrelated 8-byte kernel_read_file() calls to match READING_DIGEST_LIST.
-
-> +
-> +	if (id !=3D READING_DIGEST_LIST)
-> +		return 0;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(verifs_methods); i++) {
-> +		if (!READ_ONCE(verifs_methods[i].enabled))
-> +			continue;
-> +
-> +		ret =3D verifs_methods[i].update(file);
-> +		if (ret < 0)
-> +			return 0;
-> +	}
-
-[Severity: Low]
-Should this loop continue instead of returning early when one verifier's
-update() callback fails?
-
-Returning 0 propagates no error to the kprobe and skips all subsequent enab=
-led
-verifiers.  For example, when VERIF_NUMBER returns -EINVAL on a valid digest
-list filename lacking a numeric suffix, VERIF_PREFETCH is silently skipped.
-
-[ ... ]
-
-> +#ifdef CONFIG_HAVE_REGS_AND_STACK_ACCESS_API
-> +	kp.pre_handler =3D kernel_post_read_file_hook;
-> +
-> +	ret =3D register_kprobe(&kp);
-> +	if (ret < 0) {
-> +		pr_err("register_kprobe failed, returned %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	kp_registered =3D true;
-> +#else
-> +	pr_warn("No CONFIG_HAVE_REGS_AND_STACK_ACCESS_API, verifiers unavailabl=
-e\n");
-> +#endif
-
-[Severity: Medium]
-Should this guard (and the one around kernel_post_read_file_hook()) check
-CONFIG_HAVE_FUNCTION_ARG_ACCESS_API instead of
+Should this check CONFIG_HAVE_FUNCTION_ARG_ACCESS_API instead of
 CONFIG_HAVE_REGS_AND_STACK_ACCESS_API?
 
-regs_get_kernel_argument() is provided only when
-CONFIG_HAVE_FUNCTION_ARG_ACCESS_API is selected (as guarded in
-kernel/trace/trace_kprobe.c).  Eight architectures (including arm, mips, and
-sparc) select HAVE_REGS_AND_STACK_ACCESS_API without
-HAVE_FUNCTION_ARG_ACCESS_API, so building digest_cache_kern.ko fails on tho=
-se
-targets with an undeclared function error.
+In tools/testing/selftests/digest_cache/testmod/kern.c (added in commit
+"selftests/digest_cache: Add kernel module for selftests"),
+kernel_post_read_file_hook() calls regs_get_kernel_argument(), which is
+guarded by CONFIG_HAVE_FUNCTION_ARG_ACCESS_API in arch/Kconfig.
+Architectures such as arm and mips select HAVE_REGS_AND_STACK_ACCESS_API
+without defining regs_get_kernel_argument(), so building
+digest_cache_kern.ko fails with an undeclared function error there.
 
-The warning message here and the commit message should be updated to match =
-as
-well.
+> diff --git a/tools/testing/selftests/digest_cache/all_test.c b/tools/test=
+ing/selftests/digest_cache/all_test.c
+> new file mode 100644
+> index 0000000000000..5188d4fd5bd20
+> --- /dev/null
+> +++ b/tools/testing/selftests/digest_cache/all_test.c
+> @@ -0,0 +1,2327 @@
+
+[ ... ]
+
+> +#include <fts.h>
+
+[Severity: Medium]
+Will including <fts.h> break builds against musl libc?
+
+fts_open(), fts_read(), and fts_close() in test_cleanup() are non-POSIX
+and unavailable on musl.  Using POSIX nftw() from <ftw.h> or a small
+opendir/unlinkat/rmdir helper would keep the test portable.
+
+[ ... ]
+
+> +#define TEST_F_CUSTOM(fixture, func) \
+> +	TEST_F(fixture, func) { \
+> +		ASSERT_EQ(0, func(self, _metadata)); \
+> +	}
+
+[Severity: Low]
+Wrapping every test in TEST_F_CUSTOM() and returning -EINVAL after manual
+if-and-log checks causes kselftest_harness to report only ASSERT_EQ(0,
+func(self, _metadata)) instead of the failing assertion and values, and
+leads to duplicate wrappers like default_path_file() / default_path_dir()
+where FIXTURE_VARIANT would fit better.
+
+Also, common_user.h and generators.h are missing include guards even
+though generators.h defines struct digest and enum digest_cache_types.
+
+[ ... ]
+
+> +	base_dir =3D mkdtemp(self->base_dir);
+> +	if (!base_dir) {
+> +		write_log("Failed to create %s temp directory (%s)\n",
+> +			  self->base_dir, strerror(errno));
+> +		return -errno;
+> +	}
+
+[ ... ]
+
+> +	self->module_loaded =3D true;
+> +
+> +	/* Open Integrity Digest Cache debug interface. */
+> +	self->debugfd =3D open(DIGEST_CACHE_DEBUG_INTERFACE, O_RDWR, 0);
+> +	if (self->debugfd =3D=3D -1) {
+> +		write_log("Failed to open %s (%s)\n",
+> +			  DIGEST_CACHE_DEBUG_INTERFACE, strerror(errno));
+> +		return -errno;
+> +	}
+
+[ ... ]
+
+> +	/* Write the path of the digest lists directory. */
+> +	ret =3D set_default_path(self, _metadata, self->digest_lists_dir,
+> +			       strlen(self->digest_lists_dir));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* Ensure that no verifier is enabled at the beginning of a test. */
+> +	for (i =3D 0; i < VERIF__LAST; i++) {
+> +		ret =3D send_cmd(self, _metadata, "%s|%s",
+> +			       commands_str[DIGEST_CACHE_DISABLE_VERIF],
+> +			       verifs_str[i]);
+> +		if (ret =3D=3D -EOPNOTSUPP)
+> +			self->no_kprobe =3D 1;
+> +		else if (ret < 0)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Does test_init() leak temporary directories, the loaded kernel module, and
+modified sysfs state when an intermediate step fails?
+
+kselftest_harness skips FIXTURE_TEARDOWN when FIXTURE_SETUP fails, so
+test_cleanup() never runs.  If opening DIGEST_CACHE_PATH_INTERFACE fails
+(for example with CONFIG_INTEGRITY_DIGEST_CACHE=3Dn) or the
+DIGEST_CACHE_DISABLE_VERIF loop fails, /tmp/digest_cache_test_dirXXXXXX
+and digest_cache_kern.ko are left behind, and
+/sys/kernel/digest_cache/default_path remains overwritten with the
+temporary directory path.  Unwinding acquired resources on error (with
+guards in test_cleanup() for partially initialized state) would avoid
+this.
+
+[ ... ]
+
+> +FIXTURE_SETUP(shared_data)
+> +{
+> +	ASSERT_EQ(0, test_init(self, _metadata));
+> +}
+
+[Severity: Medium]
+Should missing kernel or environment prerequisites skip the tests instead
+of failing them?
+
+Because digest_cache is in tools/testing/selftests/Makefile TARGETS,
+running make run_tests on a kernel without CONFIG_INTEGRITY_DIGEST_CACHE,
+CONFIG_MODULES, or CAP_SYS_MODULE turns every negative return from
+test_init() into a hard assertion failure across all 14 test cases instead
+of calling SKIP() with a reason string.
+
+[ ... ]
+
+> +	ret =3D renameat(self->digest_lists_dirfd, digest_list_filename, fd,
+> +		       digest_list_filename);
+> +
+> +	close(fd);
+> +
+> +	if (ret < 0) {
+> +		write_log("Failed to rename %s (%s)\n", digest_list_filename,
+> +			  strerror(errno));
+> +		return -errno;
+> +	}
+
+[Severity: Low]
+Can close(fd) and write_log() clobber errno from renameat() before it is
+logged and returned?
+
+The same pattern of calling write_log() before returning -errno appears in
+set_default_path() and several other helpers, and set_default_path() also
+logs strerror(errno) on a short positive write.  Saving errno immediately
+after the failing syscall avoids misleading error reports.
+
+[ ... ]
+
+> +		ret =3D write(fd, test_str, strlen(test_str));
+> +		if (ret !=3D (int)strlen(test_str)) {
+> +			write_log("Failed to write to %s/%s (%s)\n",
+> +				  self->digest_lists_dir, digest_list_filename,
+> +				  strerror(errno));
+> +			return (ret >=3D 0) ? -EIO : -errno;
+> +		}
+> +
+> +		close(fd);
+
+[ ... ]
+
+> +	case FILE_RENAME:
+> +		ret =3D renameat(self->digest_lists_dirfd, digest_list_filename,
+> +			       self->digest_lists_dirfd,
+> +			       digest_list_filename_new);
+
+[Severity: Low]
+Do the error-return paths in FILE_WRITE, FILE_FTRUNCATE, FILE_SETXATTR,
+and FILE_REMOVEXATTR leak fd?
+
+In addition, FILE_WRITE logs a stale strerror(errno) on a short positive
+write, and FILE_RENAME leaves tlv-digest_list6 (containing digest 0) in
+self->digest_lists_dir across later iterations of file_reset(), including
+FILE_REMOVEXATTR.
+
+[ ... ]
+
+> +	for (i =3D NUM_DIGEST_LISTS_PREFETCH; i >=3D 0; i--) {
+> +		ret =3D snprintf(digest_list_filename,
+> +			       sizeof(digest_list_filename),
+> +			       "%d-tlv-digest_list%d", i, i);
+
+[ ... ]
+
+> +		ret =3D gen_tlv_list_seq(self->digest_lists_dirfd,
+> +				       digest_list_filename,
+> +				       HASH_ALGO_SHA256,
+> +				       DIGEST_CACHE_TYPE_CONTENT, i, 1,
+> +				       TLV_NO_FAILURE);
+
+[ ... ]
+
+> +		/* Perform the test with the digest list set in the xattr. */
+> +		ret =3D _check_verif_data(self, _metadata, digest_list_filename,
+> +					i, HASH_ALGO_SHA256);
+
+[Severity: Medium]
+Does generating and immediately querying each digest list in the same loop
+defeat prefetching in verif_data_prefetch()?
+
+On the first iteration (i =3D 102), self->digest_lists_dir has only one
+file, so digest_cache_dir_lookup_filename() sees dir_entries_added =3D=3D
+dir_num_entries (1 =3D=3D 1) and calls digest_cache_prefetch_disable().  Th=
+at
+clears DIG_PREFETCH_ENABLED while leaving DIG_PREFETCH_CHECKED set, and
+subsequent file creations trigger FS_CREATE rather than directory
+FS_ATTRIB, so prefetching stays disabled for the remaining 102 files.
+
+Generating all digest lists in a separate loop before querying, as
+prepare_prefetch() does, would ensure verif_data_prefetch() actually
+exercises multi-file prefetching.
+
+[ ... ]
+
+> +static int verif_data_no_prefetch(struct _test_data_shared_data *self,
+> +				  struct __test_metadata *_metadata)
+> +{
+> +	if (self->no_kprobe)
+> +		SKIP(return 0, "kprobe-based verifiers not available");
+> +
+> +	return check_verif_data(self, _metadata);
+> +}
+
+[Severity: Medium]
+Will the kprobe-based verifier and prefetch tests fail on 32-bit kernels
+such as i386, powerpc32, and riscv32?
+
+In tools/testing/selftests/digest_cache/testmod/kern.c (added in commit
+"selftests/digest_cache: Add kernel module for selftests"),
+kernel_post_read_file_hook() extracts enum kernel_read_file_id id from
+security_kernel_post_read_file() using regs_get_kernel_argument(regs, 3).
+Because parameter 2 is a 64-bit loff_t size, it occupies two 32-bit
+argument slots on 32-bit architectures, so slot 3 reads part of size
+instead of id and misses READING_DIGEST_LIST.
+
+[ ... ]
+
+> +	/* Do batch of get/put to test with concurrent requests. */
+> +	for (i =3D 0; i < NUM_DIGEST_LISTS_PREFETCH; i++) {
+> +		t_arg[i].suffix =3D i;
+> +		t_arg[i].delay =3D rand() % 100000;
+> +		t_arg[i].base_dir =3D self->base_dir;
+> +
+> +		ret =3D pthread_create(&t[i], 0, digest_cache_async_req,
+> +				     &t_arg[i]);
+> +		if (ret !=3D 0)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can running the verifier and prefetch tests trigger sleeping-in-atomic
+splats on CONFIG_PREEMPT_RT kernels?
+
+The kprobe pre_handler kernel_post_read_file_hook() in testmod/kern.c
+runs with preemption (or IRQs) disabled and invokes prefetch_update(),
+which acquires a regular spinlock_t (prefetch_lock), as well as
+filename_update() and number_update(), which call
+digest_cache_verif_set(..., GFP_ATOMIC) -> digest_cache_verif_add() to
+perform slab allocations and acquire digest_cache->lock.  On
+CONFIG_PREEMPT_RT, regular spinlock_t and slab local_lock_t map to
+sleeping rt_mutex locks, so concurrent hits from prefetch_async can sleep
+in atomic context.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D18
+39-1-roberto.sassu@huaweicloud.com?part=3D19
