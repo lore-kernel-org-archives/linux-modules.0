@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659507;
-	b=QgOQxmFwXXSv66/guJagU6xVL8kP+zZobqJFASudrKQ417j8SbXBxaJunquppJW4xEVt
-	 7FNkmn+BHTbziZ4brIUvIPz/jXt1r+nAYCT9zvG7RlOz0ttuut5CmVrX8Jr8cpDnvniAR
-	 swihCALeTsVA26rPELcKgxvtqYwhfE3oSa1ZpFda36z2lAT/bTGJoxZA6rSUx9ae/rEWw
-	 nWTrxfS2nl8ziErLO0RnFkGG9IIB9pBqClrH5FW2b1qvhvf/0YE93WUm3qQuYlm/UwM8L
-	 JGFk4MY2WG7LW0OM2Nw/tMrC/aKhj6V+GSYvdHlpcAfFTnulMSC86v30gBU7q4uhyVg==
+	t=1796660168;
+	b=WMAcp8bUYsEVD0Jmm5Dw9x156ccrqE0M0jOxk67uRrn4o6dZIdodvrWvF+Lhi8kJIewU
+	 r2br5BZYWNZzAKC5gx2OJjmdutmvMZ4BBUnk7r7pC4LqhOul9cYAGv/V1gIToysUU/e+T
+	 DDYHYwC7tepphFrHyYfGxjzqEeVMV6f+GgShqWCn6TqooUfDVAMHf8I1S7HzrZPskL14m
+	 QPEMlIz8NnBuaTOta/nLb67HNVJ+SGG7mwOzkcrA0PLhXemTDO/hVWUskJosaAx86FccS
+	 LX3xZJHv11DE5W+ZtnUDPZKT20ERNr1nRBOXQZ7Uc1Djs/pR+yhwQ+ixgPQ0Q5rwmvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659507;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
-	b=CeE0CgsShiGOU8qXO/lISQHVzRGICMs2AB5JbDBcsXUh1cqgXHyKyJhZOhhfpasLU46U
-	 zhyoUM5Oob9f+1FrwT46Y6SNuwXQ88bJwAwL8+2HYwbQlGyr9zAzOfDjnQ6DdKhD08LsO
-	 ekWGc8bcsyqTCbsykI5xXs/R/I/fRyXocp4FiByWH8AnYfnuNucYOka5CMetXKtZO1mR1
-	 gP/L456BpJX1ZG8rDf8V4Qsmyj7xz1xjn0qAx4Y8hYBmSgW/bIDgCmaZAbwnheWhj/d9N
-	 M7Zzfo1N0ymjAFi8AuVsm/UnfMO7h6eUMjsUw6R/NR99CrbwJzHTQjJ6eqRarVGIUTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660168;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
+	b=IW9QthisAOtSQVNpaqpWGK2CjqCax/NFYl1p+aEgEYVjXpDn1cLnatK4VabSKFEk1EuA
+	 SS9g62YIVg8vQ2UHhz25NDbscnpp3zSvZRCzFfvI0o9YgzaJ7//oN1qzRDcoZ5HS2Yxh+
+	 MEXlkPDO6HWe5jncsWcc2748mbeXNrqDA/xj3XMYo6lVp1XEewGaLZrNscdLz+843DNyS
+	 KDEwnwR33812RC0lP64Lbu8HWfADhwUrCFSRHvz2rxn74KEgq8vIE062v2175T+0QGLeO
+	 giCrsuXTl7FWJGZJWQsdKGgeJSpzavKycdXzdASIM3yD0EUqhjLgm8ITYtt/HI8QrNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj;
-	arc=none smtp.remote-ip=212.77.101.9
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BD4606A31D
-	for <linux-modules@vger.kernel.org>; Mon,  7 Dec 2026 16:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BD4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C6A606A32F;
+	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=p7YtKjrj
-Received: (wp-smtpd smtp.wp.pl 48803 invoked from network); 7 Dec 2026 17:05:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796659502; bh=5xU9kN9dDTuo/VHavAYe1XP7aD/T+fa90wPEcfh357Y=;
-          h=From:To:Cc:Subject;
-          b=p7YtKjrjVZjX4wSVNEFqu4GJRCTZiiWzimx4UPMKfsb0tn0L4G6+FR/dWI/n/ugsk
-           QVsKpskGtIV+ayCNVpSku41ARL6HQtsz02F/YOqJHgZWSq72RlkTxlhd51dXPDqdb7
-           mCe12E/lSiUrSiIxvwy/klViH9JUzxZ+10yBDPlcO6ShNYnnNppfkm6uExA6KsgvP7
-           D7gOeISqlfLXnHrgoFZV87JNVd+7eWxa6GkKLenvri7RUmGhkFN01+aUWE70HxZ2UZ
-           4B8Sz0F2FOlqrVlIXpYyMrcIJfoFeR+SNXfOIK+6JCPaKpxSMDGlMC7UHe7Kw2q0e/
-           id2x7dFNOZBBQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <deduce@gmail.com>; 7 Dec 2026 17:05:02 +0100
-Date: Mon, 7 Dec 2026 17:05:01 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axbZLf14HnDcko0K@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOkb+0cv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9BE1F00936;
+	Mon,  7 Dec 2026 16:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660168;
+	bh=sq6uLmKHrG+GSNqTsqKBnJA7d4LcSHTzh6bnT8cJhbM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VOkb+0cvggEecJ2yck4GPRABWV+mvEua4SpSclTLNiBz94AlNWRa4TovTFDizDDnH
+	 I+azZ+6/9QlhrrpyWLYwYjCTzC8tmyPc8djwC15hpO+Zg0dqUhKsrmTJjzvZDovxMw
+	 MT65fa8XaIXizwwsdaaf5w1c4kXmyVXF+8rg/wbduCLzMRqkNapAVnfyr/u9HpC7nx
+	 p0T8PWWAyXFF+lYDKBO4TeiambM/sW/m2MqzwWBUFjI6hNbEkbFWXTSFXX6Vvy/CER
+	 +QJOqX/V9RxbqqqCOC9IHh0zIBpZauSmWJ5IESt7z8y8yeLzmXDvvEeHbmsboFLhF8
+	 q2jdRz/EL6hgg==
+Message-ID: <sashiko-outbox-254442@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 02/20] module: Introduce ksys_finit_module()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207144609.401439-3-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:16:07 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -77,328 +60,163 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-X-WP-MailID: 3dec8693e4eb4b98a0a77b8405428582
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [wTNE]                               
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] module: ksys_finit_module() clobbers audit_context union and
+  leaks module name
+- [Medium] module: idempotent() lacks recursion check for re-entrant
+  ksys_finit_module()
+- [Low] module: ksys_finit_module() breaks ksys_* API conventions and
+  lacks docs
+--
 
-On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
-> From: Lawrence Lin <deduce@gmail.com>
-> 
-> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
-> adding weak function"), ftrace_module_enable() checked every ftrace record
-> of a module being loaded with test_for_valid_rec(), scanning the whole
-> module symbol table per record under ftrace_lock. Commit 976c208caaf2
-> ("ftrace: Speed up module enable by binary searching module symbols") made
-> that check binary search a sorted copy of the module's symbol addresses
-> instead.
-> 
-> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
-> mcount_loc table") fixed vmlinux at build time, noting that the real
-> solution is to not add a weak function into the ftrace table in the first
-> place. Modules are not covered by it, and still keep such records: a weak
-> function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
-> its mcount location, has no symbol, and stays in the table disabled as an
-> __ftrace_invalid_address___ entry. In an x86_64 distribution build of
-> v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
->
-> Do the same for modules when they are loaded. In ftrace_process_locs(),
-> after the locations are sorted, find for each symbol of the module, by
-> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
-> and zero the locations no symbol marked. ftrace_process_locs() already
-> skips zeroed locations, so no record is created for them, and
-> ftrace_module_enable() no longer has to check records or build a sorted
-> symbol array; drop ftrace_mod_syms and the enable-time check. This costs
-> one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
-> time once at load.
+commit ad0000a497fb5e44a4dc5979a88ca4387cd21dca
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-Are there good reasons to have this code at all? Wouldn't it be simpler to
-mark weak functions in modules as notrace, as proposed here
-https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
-?
+module: Introduce ksys_finit_module()
 
-The one reason I can see is that those function will be traceable if not
-overridden by strong symbol. But is is this really worth the additional 
-complexity and module load overhead just for 18 kvm symbols and maybe 10 
-more from other modules ?
+This commit adds ksys_finit_module() so in-kernel callers can load a
+module from an open struct file with kernel-space parameters.
 
-Regards
-Stanislaw
-
-> On a Ryzen 3 3200U (x86_64, v7.2.5, amdgpu loaded from the initramfs,
-> three boots each), amdgpu finishes initializing 6.19 s into boot on the
-> unpatched kernel and 2.00 s with this change, and the kernel part of boot
-> reported by systemd-analyze drops from 6.65 s to 2.46 s. Loading radeon
-> and nouveau, which have no hardware on that machine, goes from 137 ms to
-> 64 ms and from 457 ms to 118 ms. available_filter_functions loses the 18
-> __ftrace_invalid_address___ entries of kvm; its module entries are
-> otherwise unchanged.
-> 
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Lawrence Lin <deduce@gmail.com>
-> ---
->  kernel/trace/ftrace.c | 204 +++++++++++++++++---------------------------------
->  1 file changed, 70 insertions(+), 134 deletions(-)
-> 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 958dd7c9bc8c..bd0a4d582734 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -26,7 +26,6 @@
->  #include <linux/uaccess.h>
->  #include <linux/bsearch.h>
->  #include <linux/module.h>
-> -#include <linux/module_symbol.h>
->  #include <linux/ftrace.h>
->  #include <linux/sysctl.h>
->  #include <linux/slab.h>
-> @@ -4451,11 +4450,6 @@ static int print_rec(struct seq_file *m, unsigned long ip)
->  	return ret == NULL ? -1 : 0;
->  }
->  #else
-> -static inline int test_for_valid_rec(struct dyn_ftrace *rec)
-> -{
-> -	return 1;
-> -}
-> -
->  static inline int print_rec(struct seq_file *m, unsigned long ip)
->  {
->  	seq_printf(m, "%ps", (void *)ip);
-> @@ -7618,6 +7612,73 @@ static void test_is_sorted(unsigned long *start, unsigned long count)
->  }
->  #endif
->  
-> +#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> +struct ftrace_mod_locs {
-> +	unsigned long *start;
-> +	unsigned long count;
-> +	unsigned long *valid;
-> +};
-> +
-> +/* Mark the locations that lie at most FTRACE_MCOUNT_MAX_OFFSET after @addr. */
-> +static void ftrace_mark_valid_locs(void *data, unsigned long addr)
-> +{
-> +	struct ftrace_mod_locs *locs = data;
-> +	unsigned long lo = 0, hi = locs->count, mid, ip;
-> +
-> +	/*
-> +	 * ftrace_call_adjust() moves a location forward by at most
-> +	 * FTRACE_MCOUNT_MAX_OFFSET, so start looking that far before @addr.
-> +	 */
-> +	while (lo < hi) {
-> +		mid = lo + (hi - lo) / 2;
-> +		if (locs->start[mid] + FTRACE_MCOUNT_MAX_OFFSET < addr)
-> +			lo = mid + 1;
-> +		else
-> +			hi = mid;
-> +	}
-> +
-> +	for (; lo < locs->count; lo++) {
-> +		if (locs->start[lo] > addr + FTRACE_MCOUNT_MAX_OFFSET)
-> +			break;
-> +		ip = ftrace_call_adjust(locs->start[lo]);
-> +		if (ip >= addr && ip - addr <= FTRACE_MCOUNT_MAX_OFFSET)
-> +			__set_bit(lo, locs->valid);
-> +	}
-> +}
-> +
-> +/*
-> + * A weak function overridden within its module keeps its mcount location but
-> + * has no symbol. Zero such locations before they become records, as sorttable
-> + * does for vmlinux: keep only those with a symbol at most
-> + * FTRACE_MCOUNT_MAX_OFFSET before them.
-> + */
-> +static int ftrace_zero_weak_locs(struct module *mod, unsigned long *start,
-> +				 unsigned long count)
-> +{
-> +	struct ftrace_mod_locs locs = { .start = start, .count = count };
-> +	unsigned long i;
-> +
-> +	locs.valid = bitmap_zalloc(count, GFP_KERNEL);
-> +	if (!locs.valid)
-> +		return -ENOMEM;
-> +
-> +	module_kallsyms_on_each_addr(mod, ftrace_mark_valid_locs, &locs);
-> +
-> +	for_each_clear_bit(i, locs.valid, count)
-> +		start[i] = 0;
-> +
-> +	bitmap_free(locs.valid);
-> +	return 0;
-> +}
+> diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+> index 552d9710a0d57..c78eb2dcb6b7c 100644
+> --- a/include/linux/syscalls.h
+> +++ b/include/linux/syscalls.h
+> @@ -1270,6 +1270,16 @@ int ksys_ipc(unsigned int call, int first, unsigne=
+d long second,
+>  int compat_ksys_ipc(u32 call, int first, int second,
+>  	u32 third, u32 ptr, u32 fifth);
+> =20
+> +#ifdef CONFIG_MODULES
+> +int ksys_finit_module(struct file *f, const char *kargs, int flags);
 > +#else
-> +static inline int ftrace_zero_weak_locs(struct module *mod,
-> +					unsigned long *start,
-> +					unsigned long count)
+> +static inline int ksys_finit_module(struct file *f, const char *kargs,
+> +				    int flags)
 > +{
-> +	return 0;
+> +	return -EOPNOTSUPP;
 > +}
 > +#endif
 > +
->  static int ftrace_process_locs(struct module *mod,
->  			       unsigned long *start,
->  			       unsigned long *end)
-> @@ -7651,6 +7712,9 @@ static int ftrace_process_locs(struct module *mod,
->  		test_is_sorted(start, count);
+
+[Severity: Low]
+Should this helper use the ksys_* prefix and live in
+include/linux/syscalls.h?  Existing ksys_*() helpers keep the syscall's
+user-facing signature (int fd, __user pointers) and are shared with
+SYSCALL_DEFINE*(), whereas this takes a struct file * and kernel kargs.
+
+Declaring it in include/linux/syscalls.h rather than a module header also
+leaves callers without the MODULE_INIT_* flags and relies on an indirect
+forward declaration of struct file.
+
+When CONFIG_MODULES is disabled, the stub returns -EOPNOTSUPP instead of
+-ENOSYS like COND_SYSCALL(finit_module) and request_module(), diverging
+from the commit message claim that it behaves like finit_module().
+
+The new public API also lacks kernel-doc describing its context
+requirements (sleepable non-async process context), struct file
+expectations, NULL kargs handling, accepted flags, capability checks, and
+return values.
+
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 34e0204ea37c1..9024d8e728ff8 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+
+[ ... ]
+
+> @@ -3810,10 +3817,11 @@ static int init_module_from_file(struct file *f, =
+const char __user * uargs, int
+>  		info.len =3D len;
 >  	}
->  
-> +	if (mod && ftrace_zero_weak_locs(mod, start, count))
-> +		return -ENOMEM;
-> +
->  	start_pg = ftrace_allocate_pages(count, &pages);
->  	if (!start_pg)
->  		return -ENOMEM;
-> @@ -8036,129 +8100,8 @@ void ftrace_release_mod(struct module *mod)
->  	}
+> =20
+> -	return load_module(&info, uargs, flags);
+> +	return load_module(&info, uargs, kargs, flags);
 >  }
->  
-> -#ifdef FTRACE_MCOUNT_MAX_OFFSET
-> -/*
-> - * ftrace_module_enable() validates every record with test_for_valid_rec(),
-> - * which walks the whole symbol table of a module for each address in it, so a
-> - * large module loads in quadratic time.  Search a sorted copy of the symbol
-> - * addresses instead, the way get_symbol_pos() searches the kallsyms table.
-> - * The array is an accelerator only; records it cannot resolve are tested the
-> - * old way, so the verdict does not change.
-> - */
-> -struct ftrace_mod_syms {
-> -	unsigned int	nr;
-> -	unsigned long	addr[];	/* sorted, @nr entries */
-> -};
-> -
-> -static int ftrace_mod_syms_cmp(const void *a, const void *b)
-> -{
-> -	unsigned long va = *(const unsigned long *)a;
-> -	unsigned long vb = *(const unsigned long *)b;
-> -
-> -	return (va > vb) - (va < vb);
-> -}
-> -
-> -static struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
-> -{
-> -	struct mod_kallsyms *kallsyms;
-> -	struct ftrace_mod_syms *syms;
-> -	unsigned int i, nr = 0;
-> -
-> -	/*
-> -	 * mod->kallsyms stays valid until do_init_module() replaces it later
-> -	 * in this thread, so no RCU read-side section is needed.
-> -	 */
-> -	kallsyms = rcu_dereference_raw(mod->kallsyms);
-> -
-> -	if (!kallsyms || kallsyms->num_symtab < 2)
-> -		return NULL;
-> -
-> -	syms = kvmalloc(struct_size(syms, addr, kallsyms->num_symtab),
-> -			GFP_KERNEL);
-> -	if (!syms)
-> -		return NULL;
-> -
-> -	/* The symbols find_kallsyms_symbol() would consider. */
-> -	for (i = 1; i < kallsyms->num_symtab; i++) {
-> -		const Elf_Sym *sym = &kallsyms->symtab[i];
-> -		const char *name = kallsyms->strtab + sym->st_name;
-> -
-> -		if (sym->st_shndx == SHN_UNDEF || !*name ||
-> -		    is_ignored_kernel_symbol(name))
-> -			continue;
-> -
-> -		syms->addr[nr++] = kallsyms_symbol_value(sym);
-> -	}
-> -	syms->nr = nr;
-> -
-> -	if (nr > 1)
-> -		sort(syms->addr, nr, sizeof(syms->addr[0]), ftrace_mod_syms_cmp,
-> -		     NULL);
-> -
-> -	return syms;
-> -}
-> -
-> -/* The verdict test_for_valid_rec() would give, without walking the table. */
-> -static bool ftrace_mod_rec_is_valid(struct module *mod,
-> -				    const struct ftrace_mod_syms *syms,
-> -				    struct dyn_ftrace *rec)
-> -{
-> -	unsigned long base, best;
-> -	unsigned int lo, hi;
-> -
-> -	if (!syms)
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	/* A record is in executable memory; anything else kallsyms answers. */
-> -	if (within_module_mem_type(rec->ip, mod, MOD_TEXT))
-> -		base = (unsigned long)mod->mem[MOD_TEXT].base;
-> -	else if (within_module_mem_type(rec->ip, mod, MOD_INIT_TEXT))
-> -		base = (unsigned long)mod->mem[MOD_INIT_TEXT].base;
-> -	else
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	/* The closest address at or below @rec->ip, if there is one. */
-> -	best = 0;
-> -	for (lo = 0, hi = syms->nr; lo < hi; ) {
-> -		unsigned int mid = lo + (hi - lo) / 2;
-> -
-> -		if (syms->addr[mid] <= rec->ip)
-> -			lo = mid + 1;
-> -		else
-> -			hi = mid;
-> -	}
-> -	if (lo)
-> -		best = syms->addr[lo - 1];
-> -
-> -	/*
-> -	 * No symbol, or only ones below @base: let kallsyms_lookup() answer,
-> -	 * as it also looks in the BPF and ftrace trampoline tables.
-> -	 */
-> -	if (best < base)
-> -		return test_for_valid_rec(rec) != 0;
-> -
-> -	return rec->ip - best <= FTRACE_MCOUNT_MAX_OFFSET;
-> -}
-> -#else
-> -struct ftrace_mod_syms;
-> -
-> -static inline struct ftrace_mod_syms *ftrace_mod_syms_alloc(struct module *mod)
-> -{
-> -	return NULL;
-> -}
-> -
-> -static inline bool ftrace_mod_rec_is_valid(struct module *mod,
-> -					   const struct ftrace_mod_syms *syms,
-> -					   struct dyn_ftrace *rec)
-> -{
-> -	return test_for_valid_rec(rec) != 0;
-> -}
-> -#endif /* FTRACE_MCOUNT_MAX_OFFSET */
-> -
->  void ftrace_module_enable(struct module *mod)
+> =20
+> -static int idempotent_init_module(struct file *f, const char __user * ua=
+rgs, int flags)
+> +static int idempotent_init_module(struct file *f, const char __user *uar=
+gs,
+> +				  const char *kargs, int flags)
 >  {
-> -	struct ftrace_mod_syms *syms __free(kvfree) =
-> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
->  	struct dyn_ftrace *rec;
->  	struct ftrace_page *pg;
->  
-> @@ -8196,13 +8139,6 @@ void ftrace_module_enable(struct module *mod)
->  
->  		cond_resched();
->  
-> -		/* Weak functions should still be ignored */
-> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
-> -			/* Clear all other flags. Should not be enabled anyway */
-> -			rec->flags = FTRACE_FL_DISABLED;
-> -			continue;
-> -		}
-> -
->  		cnt = 0;
->  
->  		/*
-> 
-> -- 
-> 2.56.0
-> 
-> 
+>  	struct idempotent idem;
+> =20
+> @@ -3822,7 +3830,7 @@ static int idempotent_init_module(struct file *f, c=
+onst char __user * uargs, int
+> =20
+>  	/* Are we the winners of the race and get to do this? */
+>  	if (!idempotent(&idem, file_inode(f))) {
+> -		int ret =3D init_module_from_file(f, uargs, flags);
+> +		int ret =3D init_module_from_file(f, uargs, kargs, flags);
+>  		return idempotent_complete(&idem, ret);
+>  	}
+> =20
+> @@ -3832,23 +3840,46 @@ static int idempotent_init_module(struct file *f,=
+ const char __user * uargs, int
+>  	return idempotent_wait_for_completion(&idem);
+>  }
+
+[Severity: Medium]
+Can re-entering idempotent_init_module() via ksys_finit_module() on the
+same file inode self-deadlock the calling task?
+
+idempotent() hashes &idem solely by file_inode(f) without recording the
+owning task.  When userspace loads a parser module via finit_module() and
+an LSM hook inside kernel_read_file() triggers ksys_finit_module() on the
+same module file, the inner call matches the outer entry on its own stack:
+
+finit_module()
+  idempotent_init_module()
+    idempotent(&idem_outer, inode)     /* inserted into idem_hash */
+    init_module_from_file()
+      kernel_read_file()
+        security_kernel_read_file()
+          ...
+            ksys_finit_module()
+              idempotent_init_module()
+                idempotent(&idem_inner, inode)  /* matches idem_outer */
+                idempotent_wait_for_completion(&idem_inner)
+                  <-- waits forever for current to unwind
+    idempotent_complete(&idem_outer, ret)
+
+Because idempotent_complete() on the outer entry only runs after
+init_module_from_file() returns, the task blocks indefinitely in
+wait_for_completion_interruptible().  Tracking the owning task in
+struct idempotent would let idempotent() detect same-task recursion.
+
+[ ... ]
+
+> +int ksys_finit_module(struct file *f, const char *kargs, int flags)
+> +{
+> +	int err =3D finit_module_check(-1, NULL, kargs, flags);
+> +
+> +	if (err)
+> +		return err;
+> +
+> +	return idempotent_init_module(f, NULL, kargs ?: "", flags);
+> +}
+
+[Severity: Medium]
+Can calling ksys_finit_module() inside another audited syscall clobber
+current->audit_context and leak context->module.name?
+
+load_module() unconditionally calls audit_log_kern_module(), which sets
+context->module.name =3D kstrdup(...) and context->type =3D AUDIT_KERN_MODU=
+LE.
+In struct audit_context, module shares an anonymous union with execve,
+openat2, and mmap, discriminated only by context->type.
+
+When ksys_finit_module() runs during an audited execve() (for example from
+security_bprm_check()), exec_binprm() later calls audit_bprm() and
+overwrites context->type =3D AUDIT_EXECVE and context->execve.argc without
+freeing context->module.name.
+
+At syscall exit, audit_free_module() only frees context->module.name when
+context->type =3D=3D AUDIT_KERN_MODULE, permanently leaking the module name
+string and losing the AUDIT_KERN_MODULE record.  Calling it during
+openat2() or mmap() similarly clobbers the parent syscall's audit data.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D2
