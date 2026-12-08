@@ -1,68 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694253;
-	b=M+7QVVk8oJZexeMEMG70/zynehN+yJ0vm2AnX4M7MWwWAiBFiV5a0wCrCQebOKiE+53G
-	 94eBUXOQkDe/TQF3yI7qhhHpoc+5Wi3h/xm5lZ5lvIQXIB3BwAKKZdNJzRMA5L5yHWh3/
-	 Z3kVIrmhVoQnAH8S9xPKLIEpU54qu3dYZsaATtn3dYI5N5tYysL70OG9W5+g4f2G/jP0M
-	 +YjBeVu4nC8D/t8Ad0bBJWHv/UGkbU5hlsf4Jinm/71/OZCCGtDepiV764UVsvFPSv6r7
-	 UcWMb52yVJllEqSWgkKBM4L6nLHM2h+r1npSG+M7zXEw7xPfboochLU6k1UO0RWKVPw==
+	t=1796694568;
+	b=j71EQO0eryGkRZNG/LtsIbiTZiA4/mXZ4xiaJpQDRoy/wVDtRtvD8HDLqsTXW/SNNokn
+	 /UyzJfDHa8GDAJZ2I0BAcYMxwU5Ha2exiH1NgNuGhHxTp8aywOTZmVjUBWCdnmZj5Jpdb
+	 pN2aNhUmK568UQNnyvYBJvuy0zeKReS2+w5P5U2oYo+SetM6Ck0TLzI0phiWBxtO884/d
+	 KWRXQ9A4BoBquDrx0nLNRPBsaQNFkXQZJ7K6oFC0raOv/9Y6jM4QDMnNTye9i7+S6MZKc
+	 n0JNOF/87/AAkEctHsarebk7XPouwB9IFGYVsk5TQ7bZuy8/qFOEJO2HZbb+VaaaAZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694253;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nxObvUdSTjUCDFGD9PMxgKFSJtuyJ/7woRVS5PmFC+A=;
-	b=BX/0ajrSP7jaKNasUEb/tIfeu5uBkBrFNpDUUxxyGgLPzHFWNtnT2oJSt2ufmjAYoWfZ
-	 qMbUntvRww1TQ5BUyBHwqXlq7o6jtDJ0h8N1sS5dbfIm/6tR6rYFXXkhpdnl9ZVxiqzMB
-	 pbRKhMdIj+OcpHbbwG01fDRWWE+SlcQ1cfCJkXJczZbgfnAzo2GCjYP4SNgZ78a7fJvnl
-	 6D9+GhafE9HNsP4L7VlBEb4JzlyfEoh+dznrwj0lgfxAmpTNGDbcAvZCJKZb1irlXVZ3Q
-	 qvSIk7KHz0lDz9V3Bb1Jg2cln62869ZxP2fAokLEgJC3XJNUdzq1sg7gxJ7TRXq5N1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694568;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	b=iSg29OMoZx2pb+puZyy9mey2suipD69/0Xuv8PQ4K3Xg3rZQI4u+jR+TqU4W2d10kf+x
+	 qkwdOCvIcubWP1c2B88SVMrdA8Suoz2kRI7wgZVHP4HCZVe0OiQ6KDs1w0vZfJto6nUKQ
+	 4YNxZ0933M2VfKVIT6L7MU8ZpQ+sY6tTnU0FHqycc+tdQ/qDBs1+tkBkn+lkpKRdEOjD8
+	 Lnjz/FMnOlePsfPL7hCco8Pg5V32dUC49nJhN1x7ZmOanNWbMy64v/6b0/ACUELUAU/GN
+	 OMFNJD0OQuktp/k9HoUshzzkir4I2RJ59YoXstF4CvY4ci9q0xcOGacTjDxJ1O8LXGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNY6hci1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFBA606A31D;
-	Tue,  8 Dec 2026 01:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA2606A31D;
+	Tue,  8 Dec 2026 01:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNY6hci1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340841F0092B;
-	Tue,  8 Dec 2026 01:44:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339801F0092B;
+	Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694253;
-	bh=nxObvUdSTjUCDFGD9PMxgKFSJtuyJ/7woRVS5PmFC+A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DNY6hci1OID/AIdtzN/BpxOUN2SCBJmBH4lQc2DQlRAM7RtNsqR65zCfbaO+zqiMm
-	 xLUtElRi+PJWPcyr8+PbyviRNdlKG+h0XWCYhAQUiI/LN4PdiLbchHIL2xzdc3QtAR
-	 YEsP3ZWpE+2Al7Ji1xLwmt5Z5ndHykOp1cOzPsZupDv+UkOptV3sqJn/ulm6q2b+Bx
-	 BzcT9hB8N4/0IKj5nclaF0J/kyywUPNCUjJ3sOWLsMxl8KJBasFIOwKo1gSfCNvXLF
-	 rtzvwuZtD1jGVFZ3yrRGBm5JDPeuACVUFmU4Eq7m6PiukkmQczLkLPZrCcKhwVbhwk
-	 r2g4qa7c0/6dw==
-Message-ID: <sashiko-outbox-255549@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting
- DECL_TAG
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Arnd
- Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel
- Gomez" <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy Dunlap" <rdunlap@infradead.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>
-In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796694568;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=fkSHxfFSprt+0Gv+6Yy1qQFtT1bBZ3e1MYs96JBWAzSxIpS/qIZP7EFXVk0E7HOmL
+	 1rPw3DrQi6MggquIwmRrvD++IzKygCVSa4sPojbdXbBB35nZyK+V/ZNd3QIMUK+MZi
+	 4V+i0ATxwwp2KMEYsfhzgZAN4iNoaJ2NyB6mOOCt7forWdREU63YFH8BdpaoJbwPI/
+	 rhJhgYT2CeZcLdRZ9fkhOX8+0qXLpUWZ5uRmEiW+ytn37yP82dkG678M8GLmE8Y33P
+	 IFr4TQaG+sWniejHev06vM5QAJnIiX6Fn+5+Xc46DismMUrt+vHuTL/okCdlwkqc9J
+	 Ht51DMRsxXBlA==
+Content-Type: multipart/mixed; boundary="===============7534714861185836303=="
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -72,35 +49,29 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:44:11 +0000
+Message-Id: <9b1c4bca38daf1234599e12225a5575502aaa57bbc83e3348e038918d3ccbbb9@mail.kernel.org>
+In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting DECL_TAG
+From: bot+bpf-ci@kernel.org
+To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-doc@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
+Cc: atomlin@atomlin.com,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,corbet@lwn.net,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,petr.pavlu@suse.com,rdunlap@infradead.org,samitolvanen@google.com,shuah@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] libbpf: btf_dedup_vars() breaks btf__distill_base() on split
-  BTF
-- [Medium] libbpf: deduplicating VARs corrupts shared types in
-  map_btf_datasec_resize()
---
+--===============7534714861185836303==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 3b7f8e5620d8e8bbdca045fcc38bfc03ed969567
-Author: Stephen Brennan <stephen.s.brennan@oracle.com>
+> libbpf: Deduplicate VARs, respecting DECL_TAG
 
-libbpf: Deduplicate VARs, respecting DECL_TAG
-
-This commit adds a btf_dedup_vars() pass to libbpf's BTF deduplication so
-identical BTF_KIND_VAR types with matching incoming BTF_KIND_DECL_TAG sets
-are merged, and splits DECL_TAG deduplication into a separate pass after
-VAR deduplication.
+TL;DR: btf_dedup_vars() may merge a split-BTF VAR into a base VAR, which
+btf__distill_base() rejects with -EINVAL, so resolve_btfids could fail
+out-of-tree module builds.
 
 > diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> index a4bf01403a433..2e4ebc43dbe65 100644
 > --- a/tools/lib/bpf/btf.c
 > +++ b/tools/lib/bpf/btf.c
-
-[ ... ]
-
-> @@ -5903,12 +5920,144 @@ static int btf_dedup_ref_type(struct btf_dedup *=
-d, __u32 type_id)
 
 [ ... ]
 
@@ -109,77 +80,80 @@ d, __u32 type_id)
 
 [ ... ]
 
-> +	for (id =3D 1; id < type_cnt; id++) {
-> +		t =3D btf_type_by_id(d->btf, id);
-> +		if (!btf_is_var(t))
-> +			continue;
-> +		if (id >=3D d->btf->start_id)
-> +			t->type =3D resolve_type_id(d, t->type);
-> +		h =3D hash_combine(btf_hash_common(t), btf_var(t)->linkage);
-> +		count =3D starts[id + 1] - starts[id];
-> +		h =3D hash_combine(h, count);
-> +		for (i =3D starts[id]; i < starts[id + 1]; i++) {
-> +			h =3D hash_combine(h, tags[i].name);
-> +			h =3D hash_combine(h, tags[i].kflag);
-> +		}
-> +		d->map[id] =3D id;
-> +		if (id >=3D d->btf->start_id) {
+> +		d->map[id] = id;
+> +		if (id >= d->btf->start_id) {
 > +			for_each_dedup_cand(d, entry, h) {
-> +				cand_id =3D entry->value;
-> +				cand =3D btf_type_by_id(d->btf, cand_id);
+> +				cand_id = entry->value;
+> +				cand = btf_type_by_id(d->btf, cand_id);
 > +				if (!btf_is_var(cand) || !btf_equal_common(t, cand) ||
-> +				    btf_var(t)->linkage !=3D btf_var(cand)->linkage ||
-> +				    count !=3D starts[cand_id + 1] - starts[cand_id])
+> +				    btf_var(t)->linkage != btf_var(cand)->linkage ||
+> +				    count != starts[cand_id + 1] - starts[cand_id])
 > +					continue;
-> +				for (i =3D 0; i < count; i++) {
-> +					struct btf_var_tag *a =3D &tags[starts[id] + i];
-> +					struct btf_var_tag *b =3D &tags[starts[cand_id] + i];
+> +				for (i = 0; i < count; i++) {
+> +					struct btf_var_tag *a = &tags[starts[id] + i];
+> +					struct btf_var_tag *b = &tags[starts[cand_id] + i];
 > +
-> +					if (a->name !=3D b->name || a->kflag !=3D b->kflag)
+> +					if (a->name != b->name || a->kflag != b->kflag)
 > +						break;
 > +				}
-> +				if (i =3D=3D count) {
-> +					d->map[id] =3D cand_id;
+> +				if (i == count) {
+> +					d->map[id] = cand_id;
 > +					break;
 > +				}
-
-[Severity: Medium]
-Can merging distinct static BTF_KIND_VAR entries corrupt unrelated maps in
-map_btf_datasec_resize()?
-
-When bpf_linker statically links multiple BPF objects containing identical
-static array variables, finalize_btf() runs btf__dedup() and now maps both
-btf_var_secinfo entries to one shared BTF_KIND_VAR.
-
-If userspace later resizes one of those global data maps via
-bpf_map__set_value_size(), map_btf_datasec_resize() in
-tools/lib/bpf/libbpf.c updates var_type->type =3D new_array_id in place,
-corrupting the other map's array type relative to its DATASEC size.
-
 > +			}
 > +		}
-> +		if (d->map[id] =3D=3D id && btf_dedup_table_add(d, h, id))
-> +			goto out;
-> +	}
 
-[Severity: Medium]
-Does indexing base BTF VARs (id < d->btf->start_id) break
-btf__distill_base() on split BTF?
+Can a split VAR now be merged into a base VAR here, since cand_id is not
+restricted to cand_id >= start_id?
 
-When a split BTF VAR matches a base BTF VAR, remapping rewrites split
-BTF_KIND_DATASEC and BTF_KIND_DECL_TAG entries to reference that base VAR.
-Out-of-tree module builds (make M=3D...) run resolve_btfids --distill_base,
-which calls btf__dedup() followed by btf__distill_base().
+Before this patch VARs were self-canonical, so a split DATASEC only ever
+referenced split VARs.  After remap, a split DATASEC entry can point at a
+base VAR id.
 
-Neither btf_add_distilled_type_ids() nor btf_add_distilled_types() handles
-BTF_KIND_VAR, so both fail with -EINVAL.  Simply copying a base VAR into
-distilled base BTF would also drop its incoming DECL_TAGs, and merging it
-into base BTF hides it from btf__find_by_name_kind_own().
+btf__distill_base() does not handle that.  btf_add_distilled_type_ids()
+rejects any reference from a split type to a base type whose kind is not
+on its list, and BTF_KIND_VAR is not on it:
 
-Skipping base BTF VARs here (starting the loop at d->btf->start_id), or
-updating btf__distill_base() and split BTF VAR lookups consistently, would
-avoid this regression.
+		default:
+			pr_warn("unexpected reference to base type[%u] of kind [%u] when creating distilled base BTF.\n",
+				*id, btf_kind(base_t));
+			return -EINVAL;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208010400.2462=
-647-1-stephen.s.brennan@oracle.com?part=3D1
+btf_add_distilled_types() has no VAR case either.
+
+This sequence exists in-tree.  scripts/Makefile.btf adds --distill_base
+to RESOLVE_BTFIDS_FLAGS for KBUILD_EXTMOD builds, and scripts/gen-btf.sh
+runs pahole with --btf_base vmlinux (with the 'var' feature, so per-CPU
+variables are encoded) and then resolve_btfids.  In resolve_btfids,
+finalize_btf() calls btf__dedup(obj->btf, NULL) followed by
+btf__distill_base().
+
+For example, an out-of-tree module with a static DEFINE_PER_CPU(int, x)
+whose name, type and linkage match a vmlinux per-CPU variable would have
+its VAR merged into the vmlinux VAR.  The module's .data..percpu DATASEC
+then references a base VAR, distillation fails with -EINVAL, and
+resolve_btfids aborts with "FAILED to distill base BTF", failing the
+module build.  Any other caller of btf__dedup() followed by
+btf__distill_base() on split BTF would hit the same thing.
+
+The commit message does not mention that split VARs can be merged into
+base VARs.  Later commits in the series make this more likely:
+5b88780736e3 ("kbuild, btf: Add global variable BTF as a tristate")
+enables pahole global_var, so common names such as 'static int debug' get
+BTF, and 8d41401d58da ("resolve_btfids: Split global variables into a
+separate BTF file") allows DATASEC entries pointing at base VARs
+(vsi[j].type >= start_id).  No commit in the range updates
+btf_add_distilled_type_ids() or btf_add_distilled_types(), and
+finalize_btf() still runs btf__distill_base() before the split.
+
+Should split VARs only be matched against candidates with
+cand_id >= start_id, or should the distill code be taught to carry
+referenced base VARs into the new split BTF?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47961478421
+--===============7534714861185836303==--
