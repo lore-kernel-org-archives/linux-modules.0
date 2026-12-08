@@ -1,89 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734842;
-	b=SShKDDTeeex9CQz82hW9NFb/5ZZm0d9xSdTKBMEummOPw0Y05zlnku1yYO3g8tEDI+Fq
-	 AfuTjMCP2jOncy3s36njr/Lg690hH2UlVBftsTeOhks8xeXfV/g7v627zMigCiNDQDwUC
-	 AP4mTSoeffmQLEYxKwrYr4pv1pMsqeRpLVWkxK5DnvRdEXXSfR4x4EzlMC3nZOy+AwEKk
-	 0tZf7FwNZaceTfzjyIGPnfvvxa6vATiDit57TK991yvxRI8lk45odzX7ZD9S/gQSfAljW
-	 yM7MDfLM3J66oqGeGrGzLDUvH35tpUspPMCVGYlirCByQ1IJMkBwPrYMoOd20VJCpUA==
+	t=1796738178;
+	b=e7QH0qr2Wv3mDIUcYXMN+WFI3pfeUq3DRXVwtz3nKBnGRhIq1QMKzDqXafmgTM9KF/4A
+	 Lgf9W4OQzK8kQzGKZuALJHa2zWlkGNT1wb7JU4Y238O+HrAPrNZjTbLmA+qr4Rj/xE9nE
+	 QC5bIgnnOw63MFwLEWSsFULvCQVORQckOV9z3HAgL26vBe49t3IWeQCTQngO5QNhS69tF
+	 +57EhCEUPc8bQAV4EKmc0/aJQGEmz3iFf05MmzLGcCi1+fUMw7td1MpJQMqgRK4fLYBvd
+	 VyRmGUR6ioMq3yQ77yjgW91j+oKZKz2GSs9feSIT79PNfmIiMdi9GPBy+UewjnljJgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734842;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
-	b=3PUHedmYc+bGn0XExFcye5Mp9WDgnHVCahKImCGg99nkeZv0eulGyHmVP88xE/9BjQ7J
-	 YjgKLjfEprubT7gj/YQ2o7YgBl2BEr1EgwHfXFt0ByHymztwH2tbeLwN7gxcsLKxzylDM
-	 1KjgjqSHus87myg3ZhnbjK/ABo+PuwU01ipyyNrQDbCnkXC+SuB7LNIz04CNt4wEyH47q
-	 Y8gCti+K/YkJubkaDJKWu83V2pOR7Qz12wKXn3rVUhG8J9eDlxAFGiG+f4PzkFMvu7pTA
-	 ByNWTOol/92Ss8EBEtHkIWwHQ82rkYJSr1qJ2XmzSdm49GVwoZF67XTx0CkA2u7B+qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738178;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=;
+	b=OdZbVRk9jNNXIsLrNlAN8EH0VBmQ9q0A4tYeXu5CRufkqCCpA1OkaPl5CmG7TZexoMn9
+	 p/GQwUrFgviTu0QSGdY5n8FpwfyZ8Jo68+b5YzLVCkUpZQASBLyYUBodZlCyXKub6xMKG
+	 C88afBiZBTIkt1nj5eZdp9JZbEavFvglqI8fCgHSdL5dL/+sNzBHKI4a7L6vQk1ASGvHH
+	 xG8zlOMrjbNd1wsJUUyKzPeTjkTQo0EFDyqfya1FfucdG4RmilxL6+dWK2eAWPJ5CCM0y
+	 zqYIJcpCBBzYqqCDDMjmt2TJcRGIHX6skRhn8uUA6V07r4VU1xrVvxY9hLVB3CvxIXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9F606A333
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 13:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C9F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DD1606A31D;
+	Tue,  8 Dec 2026 13:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DD1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so3259375f8f.2
-        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 05:00:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796734841; x=1797339641; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
-        b=Wc4IO4eux6yNJw5CqQ8DInlZqZaG8+qrQ6ouNsxHJA99xgpVPvztfNcEwd8WqCeKys
-         EWI9/uNAO/Yv3SUQp3ia/pxQ7aYFywxRgguSxVf+gj3Jvxu/XzlY/e0GOFJPerL/dTa3
-         LtaDpLFjVXCluQuCdCyG/QwvsAvsY5Il6QvinIUUPCCC6CaHGPWmhoBVoLeGzPHCDZUg
-         2zXBxeDx3Jsd1L9BxTiJh+jXhvYHahPhtuOL7Z5dbUoijzFyFjmxf6bgO9OBcWVPlQn/
-         +ll7z/61TDmktRX/9cFC7hkHPvfq4XKiX6swh/QYkmZn/Gnt64pS1xFio+Lc0MTnehDE
-         6YRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734841; x=1797339641;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
-        b=kLrHVzwDxA1qbAaFwXJPAT8kUziuPAcwHgEyROSE95EikdrRiuU1IR/J/Et0IJj3zs
-         U/+p/p1yz0Dwuk6KzC713q2X3Eeirj2FUa7Q8lu77OVkT62YHusImwiC4Onx0dmIBtvX
-         Aljox4Gk0mdEikM121zlkaSKphQi9z5ThAHdBAGJfgqrE5mQ97LRqU0QgFj5UgNxU7lp
-         2QzchQwQCN5dj55CE/94+xJxLsxZDDyrB+SHAWMTbNHqD4wamESdHG/RTIKeb7XrlMvG
-         T2nds8lJ8njYlg19ZAvaT75Kk8RPPrK0mySRaRyvQULuROafLG2VZ+USOGlGN+iNDafU
-         vkAA==
-X-Forwarded-Encrypted: i=1; AL+hErHe1S5tiRgAEmzk5syMu7j+uL9yNU21dFXGB+G9pR3IWzoezOvjHCL7mRY+eFWbO5VTMTzuRRFejOPtPjrq@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/BtITDVMgClpvveftLW2omssSpJn7+WDnzJhNRSuX0nWPX88C
-	Qu0oYRMMDCpKJxycos4/G1HTym7k6/6RKU0MArK5O3P0Fy16ztUFK8SDnVoPZEZOrfk=
-X-Gm-Gg: AZFdTZeYJ/SK86CBJa0ArHo+UEMwqP66dmOoIO9+AlRmFpRoLCBhCM+rwA7J9ZVkzVv
-	SGdrInp6Iv6kkWqL04iM8gtmOf6cGO1iulMmrqi1oU7UiqJy0HU1VkqSkj8AF/MGBNCjElKrM8C
-	ADlxQaqSuRZkipiDXM1Wwgl4N13GoueXP5mQ6ewJ0kc5CkSKqPyRAzPSb9vrzay45O9bB3FlNcv
-	uFVBDt0IfAdVUlnAMssUw0Mlsx6HbOI8y1YpeY7Pc827sZ9UzaRB2Kf0fJdW4sXUTkZfG79NMHR
-	TbzNr0xWKC0waNrvCD7lpwkOtreZr/BrnThjNlMfRtrGoK0+3hftVKW60AdnT/ZKk4Y/DWmT0Ch
-	2x7nr1rz8IcBx7c+xV8KY93eB2IvSMhpKtEYfNtnolDeSbDENycs6NzN2CJ9oUO0HltG8wnSKqz
-	H9ZH7LP795URHVD7N22nUKXzR2I1AQoZ+pyH0e3F832IqwFbk5llHoRYCoJpfn7L67fcM/olUGu
-	q4HZuuuy82S0lxqSCa5CMp2WnCA00YjVRHD3PTLlQTh+k9dJcOQ0tNx2HC6Lg0UN4LCiCjbDVFR
-	TxYCsRfw/V7OAlpwkuJ5uIP0MP7fFQ0/LFFET6Sf670vKDnps+cp7cXheKT8ctVL2Et+vQs41Uj
-	l532gpVYE8A==
-X-Received: by 2002:a05:600c:4595:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bbeb8795damr269314235e9.9.1796734838904;
-        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5206bsm71330875e9.13.2026.12.08.05.00.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
-Message-ID: <92159c20-baf7-4a07-9f23-4e7835cc7edb@suse.com>
-Date: Tue, 8 Dec 2026 14:00:37 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=V7ZyOAjo
+Received: from omf09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 546A1160BF9;
+	Tue,  8 Dec 2026 13:56:14 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf09.hostedemail.com (Postfix) with ESMTPA id AEF4C20028;
+	Tue,  8 Dec 2026 13:56:09 +0000 (UTC)
+Date: Tue, 8 Dec 2026 08:56:08 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Chris Mason" <mason@kernel.org>
+Cc: mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] tracing: Reject event references on coming
+ modules
+Message-ID: <20261208085608.51ea3c7f@gandalf.local.home>
+In-Reply-To: <20261207201254.15208-4-mason@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+	<20261207201254.15208-4-mason@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -93,110 +67,52 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/7] modpost: cache section relocation mismatch state
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: AEF4C20028
+X-Stat-Signature: 44g1q9mf3gg687iqgp7yh4r9o3yioix6
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/9Y6W2Fd+Oaz3tlVzzPGyBcphYjtFrxM8=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y07yn0/e0BuRsETavAdNDJeYfwAyDZUeOy7Jqhzep5E=; b=V7ZyOAjogm9NC4GxHXVKT/lqpFtHGHfNRsH9OKK68E1uqpZVO/+Q+EOioSyhSEB640BuCZHn8ryKJYu860KJuQwGRR6GzTC6UuNC8++CbmBcA0o0CtvYcZqHHIdPiC/ZBCHTk+MyW1ZLETJZnkKS98bCarzZsax10PFsLlaq1As=
+X-HE-Tag: 1796738169-357368
+X-HE-Meta: U2FsdGVkX1+udRb1pREaLSEAwX6Rh8GrPrHyyQ/POKdt8L0PQD7CeGCGSxK8fpBufjPR9A5TD0vvgrqJm9DmRiCR6G9EiSSkp3CMTGrkeI2DwBvty04TaSDJJkc8B042a0oHBhYZwRto8487FmkEoySbko8pz+iF8f6+NIx7XoBuaxIInrw3kJDy78D2wObuqQgxH07dvalYASHLrBo5kz6pxngHWuwljGmojIeyJaiUu1sxlSPf4s3XxBBC13LvVnfppjI6YLGEjj6PzPpwD+zKtjvfr4udssqBC3lIAWn6xxQtvkQ0wf5v0dl8YYBmqpwEVvcf3Z0NW3w5JOYNgrt8EBp7KDKW
 
-On 12/4/26 9:27 PM, Lorenzo Stoakes (ARM) wrote:
-> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-> index 75374c64b8cc..b23b2bd727a8 100644
-> --- a/scripts/mod/modpost.c
-> +++ b/scripts/mod/modpost.c
-> @@ -886,6 +886,10 @@ static const struct sectioncheck sectioncheck[] = {
+On Mon, 07 Dec 2026 16:42:27 -0500
+"Chris Mason" <mason@kernel.org> wrote:
+
+> --- a/include/linux/trace_events.h
+> +++ b/include/linux/trace_events.h
+> @@ -431,7 +431,7 @@ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
+>  	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+>  		return trace_event_dyn_try_get_ref(call);
+>  	else
+> -		return try_module_get(call->module);
+> +		return !strong_try_module_get(call->module);
 >  }
->  };
 >  
-> +#define NR_SECTION_CHECKS	ARRAY_SIZE(sectioncheck)
-> +/* A source section's class is the set of sectioncheck[] entries matching it. */
-> +#define SECTION_CHECK_CLASSES	(1U << NR_SECTION_CHECKS)
-> +
->  static const struct sectioncheck *section_mismatch(
->  		const char *fromsec, const char *tosec)
->  {
-> [...]
-> @@ -1155,12 +1159,79 @@ static void check_export_symbol(struct module *mod, struct elf_info *elf,
->  			 name);
->  }
->  
-> +/* Which sectioncheck[] entries apply to a source section decides the result. */
-> +static unsigned int section_check_mask(const char *fromsec)
-> +{
-> +	unsigned int mask = 0;
-> +	int i;
-> +
-> +	for (i = 0; i < NR_SECTION_CHECKS; i++) {
-> +		if (match(fromsec, sectioncheck[i].fromsec))
-> +			mask |= 1U << i;
-> +	}
-> +
-> +	return mask;
-> +}
-> +
-> +static void init_mismatch_caches(struct elf_info *elf)
-> +{
-> +	elf->mismatch_caches = xcalloc(SECTION_CHECK_CLASSES * elf->num_sections,
-> +				       sizeof(*elf->mismatch_caches));
+>  sta
 
-Doesn't mismatch_caches end up rather sparse? The entries in
-sectioncheck have disjoint fromsec selectors, so most of the entries in
-mismatch_caches never get used.
 
-section_mismatch() currently iterates over all entries in sectioncheck
-until it finds the first problem, but it could also be changed to stop
-at the first fromsec match.
+Hmm, does this break cached events for modules? There's a feature to enable
+events within a module when it gets loaded:
 
-> diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
-> index 666beca685e4..98c06e78db38 100644
-> --- a/scripts/mod/modpost.h
-> +++ b/scripts/mod/modpost.h
-> @@ -160,6 +160,17 @@ struct elf_info {
->  	Elf32_Word   *symtab_shndx_stop;
->  
->  	struct symsearch *symsearch;
-> +
-> +	/*
-> +	 * Section mismatch caches, one per class of source section (the
-> +	 * sectioncheck[] entries matching it), indexed by destination section:
-> +	 *   0 - uncached.
-> +	 *  -1 - no mismatch.
-> +	 *  >0 - mismatch index + 1.
-> +	 * mismatch_cache is the one for the section being checked.
-> +	 */
-> +	int *mismatch_caches;
-> +	int *mismatch_cache;
+ ~# cd /sys/kernel/tracing
+ ~# echo '*:mod:trace-events-sample' > set_event
+ ~# cat set_event
+*:*:mod:trace_events_sample
+ ~# modprobe trace-events-sample
+ ~# cat set_event
+sample-trace:foo_bar
+sample-trace:foo_bar_with_cond
+sample-trace:foo_bar_with_fn
+sample-trace:foo_with_template_simple
+sample-trace:foo_with_template_cond
+sample-trace:foo_with_template_fn
+sample-trace:foo_with_template_print
+sample-trace:foo_rel_loc
+sample-trace:foo_timer_fn
 
-mismatch_cache(s) could be declared as 'char *' to reduce their memory
-usage. Potentially, this could be reduced to 2 bits per tosec by taking
-advantage of the fact that the mismatch index is already encoded in the
-row selected from mismatch_caches.
+I need to add a selftest to test this feature.
 
--- 
-Thanks,
-Petr
+-- Steve
