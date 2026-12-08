@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744758;
-	b=PYAGClJYZl+2RF/wgrG6jq92ZIFaEKZmlOa7YdyUG52o5yEI0C/vLMa6vG7Ncp78Ksru
-	 ouTwvQ+ta9BpjAB97TJSqibfEPLQcWnxY36Zo5VtBN/dkAVXKwBe+dI2dwWjRZV6FibJO
-	 uE7nuDtR36llVSvotVYxVFZkcQcAYH5i5kwI81k8o2xPD/3wR0ZOn/lNepee0rD2/XCb+
-	 273uOHyFJQAuRGrJknflRMhRkIR3by2TZwLcQ0wb55qEfW9mR8qRG0LEf2ueGTIhWhhQw
-	 4bxJtEBlnmK93BHnwRsD5QYokecg2M4dI2tSpvgnqXURr+OXUb4XV9fPhUd2JLSseKA==
+	t=1796746660;
+	b=NiQegVKpFefEG51xwTcpApV6g3uLqO6OtGCfADiqXIF2uBM8mP53+B708G8HFSxDU+Lb
+	 L+4ZP6U5DUvho9iEuCUot9bhGcFnYVfypMjirvFWyXeFbYuVd/4+rXglqU+rdNoGaHIJd
+	 G4T7qDXBKUKhEolLAGkafLmX/TWUucskvjiyVCTvDCqcNOCXjauhAfhUNNKV6jDJS81Y+
+	 rRzyf8wA5sCM9E62QAjRkmu6QWcNnVtJ4v7NWKzMzgHhWmrjkp+Wxl2bcgwjo6+vWPSJm
+	 kZqJT2mrfLxkdyWnpx96WdSkgQ3DoDVGJT5RZVfcyMqtkDnsA66SohKU4RFJtYXp6MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-	b=I7BKckqwfJukIu5od7RFX+Kxf/EqXd17VGC33A5MHm7WZ5pwCDNNiVRq5bEO5mqK7Ium
-	 NHOTEzvd4NkqF4RaBuKv2Rdexlq+QVSiL6SD2DMgTSfZaJCAi9wBa2K1X6esRlWLpr298
-	 Yh5Jn5c0Wt5fA8NEThDxIs59j/iVjoN2Y9gprmp7WfRA5RrQCv7Zf6thrgHQAHMifw8CN
-	 pEUAhuZgPB1MpeJB0qg3aixz15KLbT7MYy4HewmTqshMK/qMNx6N75+nrXrgDI8u21DWP
-	 6dDbcgUDX+9gqULn9ojtbVP9KwalzX69B0oHSvXZLrkwfrne6flbnABCKbDBlkAi5YA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ngjOHwwaBgJJeHFdKcm0GfVHy5W5mEi0w45olOBlBuc=;
+	b=08W8y1xMSEqDrB8r/WSdci1Zdly3STsFNL4aF4CWiz5d8nA8bZ6M7zeCrfQkoPCGLzbi
+	 CMyLyAxEnGvjiUCzn03lM0JsaNW7PsRjVnliVdIYDJ15M/08bObBuQ2PEGLVI4d+R6/O1
+	 kwPj/YMuz7ywVaH5gTVJfyOIad99Erd2eH7aJArIXo1FvlRji6ho73skzNklKFMm4x+J2
+	 HEFq4r+sGbB+rdHtPzq2x/zfb4RXkpaFnpSScj0D6BfDnnj7ZlB30DKyjsRe/zLVe7f+r
+	 ME+Q+G+c1b/fqeMRsGydDCy1VG19gJ/OIhB/C0r39xh7K7sN17YmcXc5/TGFVnK26uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhFqqSOA;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B64A606A31D
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 15:45:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B64A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D427606A333
+	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 16:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D427606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so30990875e9.3
-        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 07:45:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhFqqSOA
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so46051585e9.2
+        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 08:17:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796744756; x=1797349556; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796746658; x=1797351458; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-        b=MSn33OeOoJUYGlRa6dmHM0fH2GvPKX7O+sqQbH8isP+Qp82WcMXtybCYNw3riMgizf
-         /9Oi4qN/7wA6QZUVnhKa7y4O337m0YFmggihUMb1Lj/S/b8661/9YxpIMKpWnEdXC3tr
-         s1EraKIuJos4L9ibc5YXLYl61rfJFBLOIOrhohYy3s/MwtnwCscv2OSwAneqS85T5n+t
-         vQkKxsl+fFV2MxFNOpUA3Y1F88d4deaKKhiFB6zedtEHH5K3cR/EJfRKzyHpHdAgVWCs
-         Wti//UHYg02E+K2CrEMMrKkZC7Jaw6gOFrHCLl2KpQfISAAt8PLAwtQLe/Amo7lDq7Sw
-         dDkQ==
+        bh=ngjOHwwaBgJJeHFdKcm0GfVHy5W5mEi0w45olOBlBuc=;
+        b=DhFqqSOA33d4FBaJaP7B406ey91KDnusERRvHapfO10o8/8K/os65/ddfj0ETVjhu2
+         e4Pv70lPJeSWcyEU7rlcgrc6BKmPXeEMNThcr2W5s8S/rRhTE3DiHRresFi4oP3J3O14
+         DAyOinfPRNM58Mlsg+gC6giwHeJ13Trn0ewxsxhyZbmHTCJHaKDA7zR4rT0khCA2Op6i
+         /5wV56RWy+o8jtxGIBKt1mS435S2OauxdmuHgJXwzvAbp0FtlQ6dM0L+tHVo0xjGvhBJ
+         P5IL0kk4RJgR1gFct8fNP2Ln9W5u00KGtV6noI4Wl4/bx0rt+D0EFKH3NCFq1Z4JMEiV
+         BWQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744756; x=1797349556;
+        d=1e100.net; s=20260707; t=1796746658; x=1797351458;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
-        b=eKAoIja/v5v9+2k9/97jTHy9QfaiWQkNJROIV/LNGOAJ8n1RMdNqsa1VMP8ELOUllQ
-         pX/ZTjJWoPzXVUturGYpLUbLJeYe6mKysVAfTr3oRR8zCmYA4x1hkVq0e1UaPCfQ4REX
-         8L0VvylGE5e/4yFznqQEmgkkIaO7vSm00COvyIBGHDdYI74IhvC46UtBifn4hrnFqi6I
-         KI79LjLgE4cHgx3fuDL0pTdNwSP95l9MThQ9mVjbhz02rfs0PRe5Ho6JOxE1QyTpXagf
-         Ml3KS5+bU9OYRs6BI5mgdwcg0dkyv/hqiKOZ5xuhiNr8Ih9IiVEXY0CXA+GHGLWBfjKF
-         7zTg==
-X-Forwarded-Encrypted: i=1; AL+hErH51yuLJY4C6o5J8//P39ACltIOVQ4VFJJ9al5sZcupPCLWXRQVCRjPblbEtUFaAo3z/I/QjKxBB9B1zinv@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3BPD0yAyZfPwxkAro3vU6M4S8v7IfsJXmOrIskxCQbkX/ZUk9
-	c7kgeDt2wqs+0IbO5Q3hG3wyh4+s7Abyg1BFm/F7GcZpFAj0FuzvNe/gwIvpwaFzdlI=
-X-Gm-Gg: AZFdTZdz0SDY+6XDM5oCrSqT8VZx2iyqW2DNSBHxsm8Xs/pj4jQ3SnjgxW7di37SJPz
-	7Ru9RYIU0IIs+X3dfHgYqZe7w88BJ5lsd9nXmRZZfBhDN9zb2PvcSJltn+btv2cEnMZi7RDKaIk
-	cbO5Oo1lBqmmt90BVRGBO5J6hb1SW4ovDLCK/UIbLdpXnxuuZZ6frHvXLHsiEsOTaKkd71lf6XD
-	sieG6DxIgxF2DnW7mz37NHLDTxUtMoRj5qrIy2Pnr450/e1g0XsGWYIuTn8mjTTMQ2rIc0qL0+a
-	kyhJ+JK3GsKV9xa/1gzKMsS1a1AZLZluanYqsJu7POEi+IT9NNw6Q0uOifBclWj4QkC+TRljhXk
-	VGwQDtSWZqM17CP3IRerXr2N69/ED7V6AHHmYiwTXoapK5q96bMwWaP0hh+XOiBf9z3JX07usPL
-	2IPapCUZNEPhLwDwBbIIWcOFP8h5JqqXg5BJKzmpt5uDWjLUgvLFX27U/xAdgk/ILRyJwffZlo0
-	i0U3kbajoVr0b4CkOqoXFYIr6xV4JG8dJsO963XaMW6o06DD1+Djy1gE9K6R+Hj18hj9glIQvtt
-	q37OoJ1HXDe/0UqDlxsZyTfLkQAc9qPVW3NBfxjY9xEtVdJdTcow7pzMdymlma4C
-X-Received: by 2002:a05:600c:8b67:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bbeb8dc36emr256779345e9.16.1796744756504;
-        Tue, 08 Dec 2026 07:45:56 -0800 (PST)
+        bh=ngjOHwwaBgJJeHFdKcm0GfVHy5W5mEi0w45olOBlBuc=;
+        b=qUvyhun6u5OYsTSZlYKdUw2Fv5e/GbnB54YvyffKM4tBUhQoPPdfxyFs5swVDx6tpO
+         dEP3Z9OcQGrTvECWUD85e2LwHqgyO6l8NGTqyPXWp5aMMGJ9bspR+WdygMYNYle4azD5
+         hWYcZWe0lis4cC7Z3AcXdPy8LVfblxR5Pc0TZv4QWbrTWYyetUGc9BynUoMy0kK4vXIS
+         Tq7eNVApDr+E5lEVptSbQ0Wo43NLot0Lepl8tkcCcxgCbQmngL/meZPFa8rrzt5i6usz
+         E2Ncqrg+S32FhP5F85/8KmdHJGmD2iCzbxoCYXJjXJPv3Z/9oTZMU9PWOKvJATLz5qbn
+         ux3w==
+X-Gm-Message-State: APuU4Z/PMCwZADw/gC1SAKmmJOHpLbb2JWFwlSI/6M0+E8WoGsGPT6TT
+	Ggjs2Ne4kyIgqcqAk/3Cm5QiY1KQvnoAhb7/dNWpKaacH24VmmScLXDI44MJt7OHGno=
+X-Gm-Gg: AZFdTZd8xJae7rus9grXnJWkXBnOcNuxI6Li5zYnEZCn9ek5erwzDqPbQHYbW7IpaaI
+	VVybMoz4cvG/ZJduNS2m4lkTrw4IqYOJRhJesQJRXvk2rZ6TGQxeKGxe5jVJVNp/82ptDGsIeuo
+	F3nVLz4xoD4K21wDlry6kzUh5lQUbeUkm+kggsTdhPBtKj7mBAClPvbZCCZ6isbpal6EF5PdzEK
+	TCjmAHRZTA20j17xjV72eLXRfsxUrFmH7rxgS3dhmrn+yIIivohcrQglCNv1YqblosYXGQe2NX6
+	5dL0J3DlWBJxnMwgFtNdgivf8eey+Oqh6aOf+IFnHOACBNKG7eMF7yrZ+rnH5iqmI8AuqL3l5Wv
+	xaM6Hm4J4Vp4cOYFmDjaI7Ck2Z4afh7YGdpf2umoMFjF6bDXpwE944U+pJD3UCEZL3YZLbO4PyS
+	E9aUJs6knWMDJEc3+MzGMqJVikNSWdQEO3fP1ImXeLjYxO4M13LW24NdqxD/qyhi/Zb5hJCEwVu
+	IQ5VGEULGxJ0WO0dei2hKTCVdk64PTz5Yi4td2uixcDqRcM4zdpUdI34Yv0WoqCBs0nVIspL+pJ
+	ovUWNc6hmC2d5snj3238L8oJfgpU2SztrOYE+faxxZ/Ayy8ZC/6VnaDqujryKqQI
+X-Received: by 2002:a05:600c:3b29:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bbeb895630mr302313435e9.14.1796746657693;
+        Tue, 08 Dec 2026 08:17:37 -0800 (PST)
 Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm52170875e9.0.2026.12.08.07.45.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5a54sm19326f8f.11.2026.12.08.08.17.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 07:45:54 -0800 (PST)
-Message-ID: <48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com>
-Date: Tue, 8 Dec 2026 16:45:54 +0100
+        Tue, 08 Dec 2026 08:17:37 -0800 (PST)
+Message-ID: <229d361a-9c67-4f8b-a07f-e59267532554@suse.com>
+Date: Tue, 8 Dec 2026 17:17:36 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -93,67 +91,79 @@ List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ftrace: Drop weak function locations of modules
- when loading them
-To: deduce@gmail.com
-Cc: Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, David Laight
- <david.laight.linux@gmail.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-References: <20261004-ftrace-mod-bsearch-v2-0-c1de73e72e73@gmail.com>
- <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
+Subject: Re: [PATCH v3 1/3] module/kallsyms: include empty names in
+ is_ignored_kernel_symbol()
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: linux-modules@vger.kernel.org, Sami Tolvanen <samitolvanen@google.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ Daniel Gomez <da.gomez@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Jordan Rome <linux@jordanrome.com>,
+ Viktor Malik <vmalik@redhat.com>, Petr Mladek <pmladek@suse.com>
+References: <20261118145125.29399-1-stf_xl@wp.pl>
+ <20261118145125.29399-2-stf_xl@wp.pl>
 Content-Language: en-US
 From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
+In-Reply-To: <20261118145125.29399-2-stf_xl@wp.pl>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 10/4/26 9:51 PM, Lawrence Lin via B4 Relay wrote:
-> From: Lawrence Lin <deduce@gmail.com>
+On 11/18/26 3:51 PM, Stanislaw Gruszka wrote:
+> Both modpost and find_kallsyms_symbol() reject empty symbol names.
+> Handle them in the shared helper to avoid duplicating this check.
 > 
-> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
-> adding weak function"), ftrace_module_enable() calls test_for_valid_rec()
-> for every ftrace record of a module being loaded. For a module address,
-> kallsyms_lookup() scans the whole symbol table of the module, so loading a
-> module costs O(records * symbols), all of it under ftrace_lock. amdgpu.ko
-> has 16821 records and about 67000 symbols, and commit 4099b98203d6
-> ("ftrace: Fix softlockup in ftrace_module_enable") already had to add a
-> cond_resched() to this loop because of it.
+> This also lets is_core_symbol() reject empty names referenced by a
+> nonzero st_name. The reserved ELF null symbol at index 0 is preserved
+> before calling the helper.
 > 
-> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
-> mcount_loc table") fixed vmlinux at build time, noting that the real
-> solution is to not add a weak function into the ftrace table in the first
-> place. Modules are not covered by it, and still have such locations: a
-> weak function in virt/kvm that arch/x86 overrides inside the same kvm.ko
-> keeps its mcount location but has no symbol. In an x86_64 distribution
-> build of v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has
-> any.
+> Signed-off-by: Stanislaw Gruszka <stf_xl@wp.pl>
+> ---
+>  include/linux/module_symbol.h | 6 ++++--
+>  kernel/module/kallsyms.c      | 7 +------
+>  scripts/mod/modpost.h         | 2 +-
+>  3 files changed, 6 insertions(+), 9 deletions(-)
 > 
-> Do the same for modules when they are loaded. In ftrace_process_locs(),
-> after the locations are sorted, find for each symbol of the module, by
-> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
-> and zero the locations no symbol marked. ftrace_process_locs() already
-> skips zeroed locations, so no record is created for them, and
-> ftrace_module_enable() no longer has to test every record. This costs one
-> bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
-> time.
+> diff --git a/include/linux/module_symbol.h b/include/linux/module_symbol.h
+> index 698d3db2b37e..b93ef616a3f1 100644
+> --- a/include/linux/module_symbol.h
+> +++ b/include/linux/module_symbol.h
+> @@ -8,11 +8,13 @@ enum ksym_flags {
+>  };
+>  
+>  /*
+> - * Ignore local labels (.L*, L0*) and mapping symbols ($*). These symbols are
+> - * not useful for the kernel, for example, they should not appear in kallsyms.
+> + * Ignore empty names, local labels (.L*, L0*) and mapping symbols ($*).
+> + * These symbols are not useful for the kernel and should not appear in kallsyms.
+>   */
+>  static inline bool is_ignored_kernel_symbol(const char *str)
+>  {
+> +	if (!str[0])
+> +		return true;
+>  	if (str[0] == '.' && str[1] == 'L')
+>  		return true;
+>  	if (str[0] == 'L' && str[1] == '0')
+> [...]
+> diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
+> index 666beca685e4..eb01108702be 100644
+> --- a/scripts/mod/modpost.h
+> +++ b/scripts/mod/modpost.h
+> @@ -196,7 +196,7 @@ static inline bool is_valid_name(struct elf_info *elf, Elf_Sym *sym)
+>  {
+>  	const char *name = elf->strtab + sym->st_name;
+>  
+> -	if (!name || !strlen(name))
+> +	if (!name)
+>  		return false;
+>  	return !is_ignored_kernel_symbol(name);
+>  }
 
-Ideally, I think that build-time logic similar to that implemented in
-ef378c3b8233 should be applied to modules as well. In modules,
-__mcount_loc entries for unused weak functions could similarly be reset
-by setting them to 0 and canceling the corresponding relocations by
-changing them to R_NONE. This approach would have the advantage of
-performing the processing only once at build time and using the same
-logic for vmlinux and modules. Unfortunately, it looks like this would
-require some non-trivial reshuffling of the tools that post-process
-vmlinux and modules, namely sorttable.c and tracepoint-update.c, and I'm
-not sure how well it would turn out.
+The NULL check could be moved into is_ignored_kernel_symbol() as well,
+but either way, this looks ok to me.
+
+Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
 
 -- 
-Cheers,
+Thanks,
 Petr
