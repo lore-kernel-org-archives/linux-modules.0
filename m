@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763166;
-	b=NSPKQbCTEbZJydbkIn//pHkjlUWowoeKwd10rd3ylRdNXA2usc6o/GOYZZ/LEZjEjmGk
-	 FstlOX6v+bbJuyZ1i33friv8XR5rgUk2Zgsh/0oV+joZQs84AYLBghZN8N1XnzAXo2QEI
-	 ufaFRjsagb+stoZcTO+4T+u8Knlkwf9P+a6JQfBVZSmtR2FM5xh/9CN4x+go7RL+Wdujf
-	 UgWyx4efP+O9zPRxsbLx5CgyK1NTa2pKOJcQnjDgqELcqlliTWvNCdsDpk70MfcshwnXU
-	 a+KbdZNLgUAW5DAdsnFDlDFIj4k/7t3eli0puN+aujO8qsf8B5PpwAse3k3+tNiob4w==
+	t=1796765388;
+	b=IAq6nLeUmPOJXR2IKcLGZE+JWlerdVOqQEjy5gNPpGuTfwW95T5NWd0/wEaUgE9j3q0P
+	 IjAAZUaUk+cAuZm43+zx0cJO9QJOFrF1Ns+GeSzM8sPivRcQWL0JNmhe3gPVP7AoFvlD7
+	 FtH/A0xWreBdHg56lDBzHtHScplmFuIA8fPaNiRDHOU0mQ6NYWBREasEJ6tmthYJEGguT
+	 rYxkYELxP2e//OuwysGGEqEYVVz8cuMfsYNP06v4v2zprCo7bBCGkjeeIzHf7UrFUCDd4
+	 IiVHDlVeYRonVPRQipPI3V6YFlXKSFOlh4P6JqPbw+7wKpU/L6+PG0k5PTazfFtR0Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763166;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QT6wkjx1tUrTIpsLIDY/jSY5AaeJyGfD1sOVKcsLXM=;
-	b=C11Ke8lWvVERlz/66cPE3PfkgNO3zx6/mK+xcmjSmrqQNgTK6A9flueVnHq3dwWFwUas
-	 HMEIpEC+JLMGAZ69XSr29jI8GOwXNa15I7wxL/tiwsGaMMlDuZc0gzpBFdWW8b576T3pV
-	 8ry+Ml/Rb47TH+QF/6xl8UgudCADb6dLuEC7j8nNerDducXasCID4uJEmq+oNFZbhZVUD
-	 xqrym8hU+vZTbcDZN1rFBLBAbiW1Ag54Rppsy0T0tr8J6A9cR+G+HudxWwmM1QEldbOob
-	 vkBj3gUqYZ+76QyIkOxsO9iOiu0y+GNpD7sij6RTtpvRO3Qr2WmRciQxjjRM3VqtYwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765388;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=k7gezRBPwr3AUiBor2fUoAaDWG54VX2S5l7JD9/n6I4=;
+	b=t52KZxgfhAk6WxY6cEf07qU82wVivyL29HFjiVt9p9VSsukM+0K1kLPDnSkJ6iiuiiwN
+	 vph05ZsHg9ByLgBR0IzSDDVhDyZrizSyZGKGQbHCcmxv3E9JhRBhu7+ihBgQ/cTPHaVxS
+	 lD11qyX21u+rgI8vj8hpeNepATWX6I8zmKh8H9XJOLWU7hpr43BqtQhuoxxTKiw+TIR6X
+	 ViNQ4k8UhZsRxVgM/duR34jc6Jc9vtpbDUhBX5Grr5pZq+yDEYTZ97RgKmd1WQ8ow+4Ee
+	 YlUfwfPIuQEFkMeIG7u5ohyGxw2mjRqahrkiwzIlqSqqIblLGTqUu5tOgXW5BKo6LJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qaxFlSGd;
-	arc=none smtp.remote-ip=91.218.175.130
-Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mx+SIXGg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC988606A32D
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 20:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC988606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7BC606A32D;
+	Tue,  8 Dec 2026 21:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qaxFlSGd
-X-Envelope-To: linux-modules@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/QT6wkjx1tUrTIpsLIDY/jSY5AaeJyGfD1sOVKcsLXM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796763163; v=1; x=1797367963;
- b=qaxFlSGd5ikPyvpWeucnImvWC7UllvlvMGuz9wo5pry8ll4AqTSTXDaepJXBJtAmyD/ppXb0
- Xk4k9Ku5RtAGpHkBNjLGbTvIez+JNbiP9SjQ6ME4i2Fd+qTxpk4QEMUbj90s/Pa4wlQyd+nZv05
- HQAVX4QRu+qVc0cSGxPVBTnk=
-X-Envelope-To: linux-modules@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5cf2d444fc242f4;
-	Tue, 08 Dec 2026 20:52:43 +0000
-X-Mizu-Trace-ID: c5cf2d444fc242f4
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 08 Dec 2026 20:52:43 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Chao Huang <958028483@qq.com>, mcgrof@kernel.org, petr.pavlu@suse.com,
- da.gomez@kernel.org, samitolvanen@google.com
-CC: atomlin@atomlin.com, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, huangchao@kylinos.cn
-Subject: Re: [PATCH] module: report why forced module loading is rejected
-In-Reply-To: <tencent_0F8C6BB481537CE6A206DF593D14AFF5200A@qq.com>
-References: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com> <tencent_0F8C6BB481537CE6A206DF593D14AFF5200A@qq.com>
-Message-ID: <0D25BCAB-03B6-4703-89D7-FA64AB8E30B8@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mx+SIXGg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C3F1F0092B;
+	Tue,  8 Dec 2026 21:29:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796765388;
+	bh=k7gezRBPwr3AUiBor2fUoAaDWG54VX2S5l7JD9/n6I4=;
+	h=Date:From:To:Cc:Subject;
+	b=mx+SIXGgymq1Hld09F3mTTGwmy/lxuIiMWE/rpvrog0DmGF3EcfSWHpCvEqnczTHS
+	 /3+bpp74HuvwWBdJUr8sKsBiqMMNhDdhyYCycpdc76Cu66FNjkf6bhdr80SZHNXXZ2
+	 aRuQUBfGTYtQoN3ttoBt/ruvzOWxj0a/5LclpHUVuQy5iecHIiDIIj03ai7INxEq58
+	 fR9jWjZByrr0UK2JMiWT4UuJblANxpqTl7Gkr6t3yKUdx3eAGFDHDIcQRn5oFBWQnO
+	 KS6BXth4MNY/N93YzoDiAsZBuvYv1pFB0W8jQ1YLYMuZOLeN56YA1EBav19YHVdvaI
+	 qvSNW3TZPRz8A==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 58EDB780043;
+	Tue,  8 Dec 2026 16:29:47 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:29:47 -0500
+X-ME-Sender: <xms:y3YYa9nW5n3MT36aE52XsiGgFTJO6M94ygs2EUhl6gN24MNbME5tqA>
+    <xme:y3YYazpE6xlfyI9HMPFrtbMLfFJqWlG7mQqJo6tCzhKS88VQ9-nQ2B0bKpGFu8MvL
+    umyK6qkzyuJDtC5-H-Rt-exIOIlolt7pi4Kt0GNyTDXFsrmH60cSKIq>
+X-ME-Proxy-Cause: dmFkZTF41o3QzgndFsXwNIFb0bOy9Bi1oQTE/Gjj5Vy00Z37zuJK4IPSAwebJXvqkLz6k9
+    sccbBUXV4dzcMoP2qhma+gh6FSgM6JOKg584B9KVlSzKCQYbvjv83Cjg7w/z8Sf1sxTicp
+    JoH74iXHL4ywpZ18/5TWC4x1BbAd9qFGDTvGFeBjmn0NuVEkBpvUcIxg7qhbK0e6g6Vueb
+    l5isQR6BDrA1W5iu4JQFJu46p+2KoTA5YqVUcpjiER/J1NkhDBMhVGps937+djiJOIEPxK
+    IlX8XraJKkLoXx5figAqdisDAnuLuiAcD+eWenLrzNACxT0UPhoU/gQResw/xaQyUqSkkZ
+    MVWbwSSzRBJZyknsG/9mHz6Cc4b7djmuc7FqHd37Di9g2iTYACxq3nPNgwxZ8gNkFAqjCO
+    Cqhn5TyH7cM7fL/j/1LuQ1rQrwmyDiEMAHTqWJasJk0zFy+3dog4+1ME9KA0eUqlUF7Rc/
+    8b4F+l9kxwIp/5CBpRW5op3/zEebYUK2vdUZCdXZcR86gNA+0KIfOHcS1ciZOiQ2kOPfYx
+    D2JpGb1u0/Yd7xHRuQeljmgmFMisMXerP1kjdadaL4GwHCvBpH78AcSxsvvSjDP2eo5Gqu
+    WiU1c3f1YnntQ+Qw6MCcJjZLGeCi38B5duLsSj5+PHphIqtVQwvwQ1ZWW5Hg
+X-ME-Proxy: <xmx:y3YYaxuSGwkieS6cWOgLpk4LiB3oglJisupfnmx6nqsTLqPp5n646Q>
+    <xmx:y3YYa16JLsBBlvAhbXsZeBz4-79DJ2PaHFsGRvzLQ2zig0qXNdbBiw>
+    <xmx:y3YYazcX1Ble2KfJY-VsSOWfcsgAsC4Q33s4QIzvveD8SVHDdtRyWg>
+    <xmx:y3YYa1V7f_0afVy7IXNtdm9RjJfLC2u-YcBLaxoXeQ-s1njhKDYvFw>
+    <xmx:y3YYa4UtvAgra-JAUEDCNVkTvOWpmPnV6tOMnUnHH2vTm78-sSkmgWDX>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 17122F60088; Tue,  8 Dec 2026 16:29:47 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -66,24 +77,69 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AQTuYwOhV_MN
+Date: Tue, 08 Dec 2026 16:29:26 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261208005001.15208-1-mason@kernel.org>
+Subject: [PATCH v3 0/4] tracing: Reject event references on coming modules
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On 8 December 2026 08:13:57 GMT, Chao Huang <958028483@qq.com> wrote:
->Hi all,
->
->I wanted to follow up on this patch. Thanks again to Bradley for
->reviewing it. If there are any remaining questions or concerns, I'd be
->happy to address them.
+Hi everyone,
 
-hey guys, could you acknowledge his patch? like, if there's any issues
-please say.. :(
+This is v3 of the AI generated fix for perf events on modules that fail to load.
+Kernels without modules get a stub for strong_try_module_get() now, and nothing
+else has changed.
 
->
->Thanks for your time,
->Chao
->
->
+- Patch 1: a fix for strong_try_module_get() itself.  symbol_get() can hit its
+  BUG_ON() while a module is unloading.
+- Patch 2: prep patch.
+- Patch 3: the fix for tracing.
+- Patch 4: BPF uses the function too.
 
---- Thanks!
+A few other places can use freed memory if a load fails, and this series doesn't
+change them: validate_probe_symbol(), trace_fprobe_create_internal(),
+register_kprobe(), register_fprobe(), and perf events on synthetic events that a
+module has created.
+
+AI generated tests reproduce the use-after-free and the BUG_ON(), and both are
+gone with these patches.  The ftrace and BPF selftests give the same results as
+before.
+
+Changes since v2:
+
+- Patch 2: put strong_try_module_get() inside CONFIG_MODULES (Sashiko).
+
+Changes since v1:
+
+- Patch 3: use strong_try_module_get() (Steven, Petr).
+- Patches 1, 2 and 4: new.
+
+v2: https://lore.kernel.org/all/20261207201254.15208-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261204130200.15208-1-mason@kernel.org/
+
+This is on top of v7.4-rc6, and patch 4 needs the bpf fixes in there.
+
+Chris Mason (4):
+  module: Remove BUG_ON() from strong_try_module_get()
+  module: Move strong_try_module_get() to module.h
+  tracing: Reject event references on coming modules
+  bpf: Use strong_try_module_get()
+
+ include/linux/module.h       | 31 +++++++++++++++++++++++++++++++
+ include/linux/trace_events.h |  2 +-
+ kernel/module/main.c         | 16 ----------------
+ kernel/trace/bpf_trace.c     | 10 ++--------
+ kernel/trace/trace_events.c  |  2 +-
+ 5 files changed, 35 insertions(+), 26 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
