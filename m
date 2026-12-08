@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696470;
-	b=H1y4Zrie2N/q1k2Fgzxk/odoXi4rIR6YtDkkQwOewPYSggxPkc8cw7ElinpQCY56JHu/
-	 mmZg3tY3ashhha3kEMSHQSw7GzVmdzK+rqaoKMsyDvnnxtCnzptqzGxCkY+HFgq+w1Do+
-	 i4Os7fgOM0KLwJgYLBjUyw+0alKNpUw/mZvfvtaWWqpcCctJ+uHL8klcQTzdf7zHM0yjM
-	 1NjYRm9/9SqDBbKVzIGwiuMnTHzBQcHpRkAt0ceQfPUEwHaURftv4hQJNH5lUD/oIx/Sr
-	 10bEGabIiFCbZWYToJDMbxH5dg4+jE6bnG/AxnUrmS/zyqeSxscg3QtGbgDhxShe3Xw==
+	t=1796698799;
+	b=tnJSojIsaMRXr3VVHKgohZlHfmLJyi1H1ICfgbn0G37kYLzPMzoLrNLxMbSm1t2CqKmL
+	 IzKsylHMrES2jpSqBaZUfrPAa7glwtHtwZn10DBnjQ2QGU3cYhRKFTvUFRz09fNs+2zfw
+	 iqs+/5fmqx2+D8wPLmDWSXOFvY4TQcaSK+y7+ZjBPGZyCPQiJz1l6CErNke4toFE3ewPS
+	 OVKmZdh0D+50LOYi9pqqRImGTTbj7RaJb0+9aeqDqA/V7KApbYJqInaiPPBc0wuFau7Ug
+	 UMPkKe5xOAAqDVgz8TiiSACY+UsQSRjvX0AArOuAO60RpTfWJLmvBVywI3plRzasWGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q2Zm2HEANhyz6MD7MwDhzfPlxI94s1TCt92zjblrXBM=;
-	b=Nig6Ttl1p0Kk2G6q8MZxjA4pjaKN3IWbpupUBvPY9+Ko38+fyQ4wFc3lGqsUKd8uDm/f
-	 Ku/eHizvDiGc4hOPoyIf35kuvtjLNALfGeWi9fs/IBbqWUNBB9m0Ekl0gMqFD0nA8lOdY
-	 76gufGoffvbv0+Wa1a4qE+0UzKsHNbS2txRKIjnv1f8emx/iu8QA8a9bfmXmD+HO+rBoa
-	 Rk57OeW2Go7lxPacN150vkUOm7OP00ewidQ9jGPJYERt89dqKsVfbQ+4+TxUlH/TXuMAV
-	 xK2FYeEY3f3RsGtQOJTgZmap73qrR/EjiCTfLz9aro+IQRzCPY0nvgs273pokwXQHfw==
+	bh=CHw9xLK9xFseyDD2/pWBDlN8L+7+ZgocX1RqVrASfJ4=;
+	b=ktlI31TvsCbtCZWGRYS8w5vDPnUh/RVZRT7dCoCBpsCsUlXj9waV9g8EzcVVjjfMUU4J
+	 aPcW2UJfrCVHe/sacSPUiqZcfmpdkJpnf/dOorIfUQAAozR0mCp22lUra5T2XnqhUpyxz
+	 ++tDWUpj+JSMTMKUeNFkQ4Y/DDTK3M3aCFjfr1sFNOre7HB2sENm5u5SqELO9TmyZqbEv
+	 kvdiEayQTHgYgPuQfRr/Ssr/ZV5Fz5dYWZbnGsWXrXdAgLn+nL8aLGZBKksb+OT/Y8iUe
+	 Oc4c/5ZYtBmzeNRI/9xYDTq809NcE2bYx5Wax+T0MJmNcn6S/r2OqmetSxcXRpLhLmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drPALYYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAM3e3PY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196ED606A32D;
-	Tue,  8 Dec 2026 02:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5C5606A335;
+	Tue,  8 Dec 2026 02:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drPALYYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D0B31F00A10;
-	Tue,  8 Dec 2026 02:21:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAM3e3PY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 614E21F00936;
+	Tue,  8 Dec 2026 02:59:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696469;
-	bh=Q2Zm2HEANhyz6MD7MwDhzfPlxI94s1TCt92zjblrXBM=;
+	s=k20260515; t=1796698798;
+	bh=CHw9xLK9xFseyDD2/pWBDlN8L+7+ZgocX1RqVrASfJ4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=drPALYYHVTpDBQkxu8Nc4ScrNS/oNxMbeF4dmWTU5SfyFew5nIdnv4HYEPZR6OULv
-	 BnkFMPPYpuav+b8Dw1SZ8WiU/QO8A77PpfQD4PUvZYsO2xPCo7xRFMV2NaegvkLdTB
-	 39j6nZpLZOzhGW93fr5IgBdkxf9WXiUmFsj6yr/m7vsrWrpcGTTj5MwvhT+zDTRYWG
-	 i9S7iCZVc20rUVP+I3GPcI9fu+GLM9mSUUWAJMV8vnSjyF9JqiWiSs4em/p3vegCPk
-	 gUzXCOirnEC9ns/1HosOqC2pNHlqitS8wsT9nri2L2EkHDpl8ZtBhCgnINIMZfT6Yj
-	 xJ+0tSvcr+TKg==
-Message-ID: <sashiko-outbox-255605@kernel.org>
+	b=hAM3e3PYSkLzv7gSTqIc0tPU6vTctm9cuIGqvsdsHeu9w3C1+Nn1NeVlaiK8Gktbv
+	 Wx9UGdstxu7z4dPA1T6+GS4pvvcIoCxGEEZ0/TWPSaH6Sw2uMsS6e6eC3O3qw4/G+Y
+	 dFOplfbM2x9cxKrcPLZSDUwYNXY+s7EfL77LL6bHouMZND5E014E4x5Ra6uyba+TU7
+	 fTVFFqoIrWqruxqvPB/PTOJ1h/yaYqkefE7B7o/7cAc2cKy/9CYBIFOY6TA43RU/Mu
+	 qAkAwdDzY/i+/5X2JUug9Qk4/SxvgJO80AplT6TY5oZCzBO0pArdmOYmkixyYpywLJ
+	 WoetZy/YCOCiQ==
+Message-ID: <sashiko-outbox-255671@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 3/6] bpf: allow var overlap in read-only data
- sections
+Subject: Re: [PATCH bpf-next 6/6] kbuild, btf: Add global variable BTF as a
+ tristate
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
 Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
@@ -58,9 +58,9 @@ Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov" <ast@kernel.org>,
  Tolvanen" <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong
  Song" <yonghong.song@linux.dev>
-In-Reply-To: <20261208010400.2462647-4-stephen.s.brennan@oracle.com>
+In-Reply-To: <20261208010400.2462647-7-stephen.s.brennan@oracle.com>
 References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <20261208010400.2462647-4-stephen.s.brennan@oracle.com>
+ <20261208010400.2462647-7-stephen.s.brennan@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-modules@vger.kernel.org
@@ -72,60 +72,63 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:21:08 +0000
+Date: Tue, 08 Dec 2026 02:59:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: btf_datasec_check_meta() .ro prefix misses valid
-  read-only sections
+- [Medium] bpf: external module BTF distillation fails on deduplicated
+  base BTF_KIND_VAR
 --
 
-commit 27562e8838b3826061881ea3860d88fbbc889675
+commit d045ef962f9a078c3b49fd4c05c69493db66b0a4
 Author: Stephen Brennan <stephen.s.brennan@oracle.com>
 
-bpf: allow var overlap in read-only data sections
+kbuild, btf: Add global variable BTF as a tristate
 
-This patch relaxes BTF datasec verification in btf_datasec_check_meta()
-to allow overlapping variables and skip the variable size-sum check when
-the section name starts with ".ro".
+This commit adds CONFIG_DEBUG_INFO_BTF_GLOBAL as a tristate to generate
+split global variable BTF for vmlinux and kernel modules and expose it in
+/sys/kernel/btf.
 
-> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-> index 104f936e28f4f..e5debed991863 100644
-> --- a/kernel/bpf/btf.c
-> +++ b/kernel/bpf/btf.c
-
-[ ... ]
-
-> @@ -5384,6 +5385,7 @@ static s32 btf_datasec_check_meta(struct btf_verifi=
-er_env *env,
->  		return -EINVAL;
->  	}
+> diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+> index 8cd8c88d45806..1f466233e2895 100644
+> --- a/scripts/Makefile.btf
+> +++ b/scripts/Makefile.btf
+> @@ -28,9 +28,16 @@ btf-inline-feat :=3D inline
+>  pahole-flags-$(call test-ge, $(pahole-ver), 132) +=3D --btf_features=3D$=
+(btf-inline-feat)
+>  endif
 > =20
-> +	is_ro =3D strncmp(btf_str_by_offset(env->btf, t->name_off), ".ro", 3) =
-=3D=3D 0;
->  	btf_verifier_log_type(env, t, NULL);
+> -export PAHOLE_FLAGS :=3D $(pahole-flags-y)
+>  export BTF_INLINE :=3D $(btf-inline)
+> =20
+> +btf-global :=3D $(CONFIG_DEBUG_INFO_BTF_GLOBAL)
+> +ifneq ($(btf-global),)
+> +pahole-flags-y +=3D --btf_features=3Dglobal_var
+> +endif
+> +
+> +export BTF_GLOBAL :=3D $(btf-global)
+> +export PAHOLE_FLAGS :=3D $(pahole-flags-y)
+> +
+>  resolve-btfids-flags-y :=3D
+>  resolve-btfids-flags-$(CONFIG_WERROR) +=3D --fatal_warnings
+>  resolve-btfids-flags-$(if $(KBUILD_EXTMOD),y) +=3D --distill_base
 
 [Severity: Medium]
-Does matching only the ".ro" prefix miss standard read-only sections
-such as .init.rodata, .ref.rodata, and .data.rel.ro?
+Can enabling --btf_features=3Dglobal_var break external module builds during
+BTF base distillation?
 
-Module linking in scripts/module.lds.S leaves .init.rodata (used by
-__initconst), .ref.rodata, and .data.rel.ro* as separate sections rather
-than merging them into .rodata.
+With KBUILD_EXTMOD set, finalize_btf() in resolve_btfids runs btf__dedup()
+then btf__distill_base().  In tools/lib/bpf/btf.c, btf_dedup_vars() indexes
+base vmlinux BTF_KIND_VAR entries, so a module variable matching a vmlinux
+per-CPU variable is remapped to that base ID in the module DATASEC.
 
-When the compiler folds identical constants in one of those sections
-(such as qed_mfw_ext_1g and qed_mfw_legacy_1g in
-drivers/net/ethernet/qlogic/qed/qed_main.c), btf_datasec_check_meta()
-returns -EINVAL and btf_parse_module() discards the module's global BTF.
+btf__distill_base() then returns -EINVAL because neither
+btf_add_distilled_type_ids() nor btf_add_distilled_types() handles
+BTF_KIND_VAR, aborting resolve_btfids and failing the module build.
 
-Userspace BPF objects have a similar gap: libbpf treats .data.rel.ro and
-.data.rel.ro.* as SEC_RODATA, so merged constants there will also fail
-BPF_BTF_LOAD.
-
-Conversely, a 3-byte ".ro" prefix also matches arbitrary writable
-section names starting with ".ro", disabling overlap and size-sum checks
-for them.
+Restricting btf_dedup_vars() to split BTF IDs (id >=3D d->btf->start_id) or
+adding BTF_KIND_VAR handling to the distillation helpers would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208010400.2462=
-647-1-stephen.s.brennan@oracle.com?part=3D3
+647-1-stephen.s.brennan@oracle.com?part=3D6
