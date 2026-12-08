@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722881;
-	b=rgaz6vZRPgSm3Wb01rTAhjUM9pn4XZVR6dfbGxRiOY3JT4LxZVTlehUZEU8ExLO6xKHi
-	 TfvYOTQ1v57piq7QgHJ029i/pF3fadP0iL7RqpcY0b3qlsbUwJZqBL33rUIeKfi2MyN7H
-	 9M1eUvFwNDuG7Wf7Lyg9wL9Ee3EGTmYcc9IRHUGfd/+73SjgOoavbeXvIOLWOIvrljdFy
-	 4DnA+9OMR5aCgWXQdPYoc/nJxGC9JzQFK+WIlrHL5LiVK0J8kG4YUPc4uSMnvRmf+2Bsr
-	 TOFmHFYAXwmkrKpmGJ3ztm/bfac7Zg4F64WSVKLaQ6VIrbALRvBQPwDoU0eTF+Dk/QQ==
+	t=1796725692;
+	b=e1XqCrPs6xZt/zGPyi8gVTXgX+BSRQalHFk2YARKxmci/DHN7L6NaAM5MzkT2CSi2RLz
+	 LAZj/ALi0UakAiHxer6mFqEg4Zc6VQTN1qLMHr9b/UH5cBiY5NskxQ0Ykb0Sc7oETu5bY
+	 TBuN8OT6OYySMcdBmVFgTnQ671Iik3Y6Rd2YvEWf5ymyYzZmobzFueVcfa1QLX+hLRwYo
+	 RwFEiROD8i1wfh6+W80m4nSnRuIJdMNIGWaNj5M70Pzl9KtGYKKIX4OmEZ1E0ccWQT7Xs
+	 1/SB7vN/pdSbOQKKGrmgnpsz5BSZpo4tKCK8+9GdcocX/QiU5S4rkWWf0t3Fh3G9oYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=b1jpha94r4LwBvQ9E1jyrLRvB6KmZFhxf45ZAOdJBUA=;
-	b=LD75tPoe93Z2ZxhBmSlgGOHU3q4OYxAOzIhKUP1ZIi//x9AvrGd58UQ8f3PB6/Raz1tF
-	 Pm9rdINDw6WtM4m/3OfEBt92CcSy0k6TI+sH2656gTPf809cX8sjx/YE/disOLgf5yRTJ
-	 48eUvLGQ0FTXkY8Fi8jd92avgda04toC0XI5HsDgSW9IkWZGLXPNFuSETm+856aZHWyea
-	 kKhL6jXUeMQQMC9/LmFnFiMNqgwQtE/KkVtYsirTAQcE7Z4FzFSCFe3kvBi+ao4Ybnv+4
-	 ljtWI/m0fneCURhs18ACO50qxFtbwgLuqTS3KRGRORasC1ZjIm1puCGmNx8cGz35m8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725692;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
+	b=vJiHsY4VOhFApbwVPKoZOZkjksLOkY8Z9R/PkG3u/4i28JCKfxg6vJJIEJiu7DJjBwJM
+	 rSs4/fqvnKWwzfoJ3IUsmUe5H/wzIXeVVfGIilkXFVuWRod3TA5V5MVZrwcjsFnb2Mj7N
+	 ElF1RhN2Qnt6/IlQjIo0ZiZINuX2M1qd+Tpk1LOXB1c7tzmCjP7xNZRy8BZzCR18nHnF+
+	 OhZ7TBBO7ES2SJCtOCW1sejnBsoFEiMJWoUPupUJVfX1O+MAqdNzwV1ChwHJO41e9jtKB
+	 L15N+AqJnINLp52wliS+v4wJdXDY/zGxYxS+EFoahpKioeWg05sCNjYcVVFZAJj9UwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IkGh+aEw;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2F1606A32D
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 09:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IkGh+aEw
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so42511215e9.3
-        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 01:41:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796722878; x=1797327678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b1jpha94r4LwBvQ9E1jyrLRvB6KmZFhxf45ZAOdJBUA=;
-        b=IkGh+aEwUkes9ow0MzIUsC6sipanRaa364l4sgd+1bYUkFKyctv2YCpbqWqbbMysbr
-         RDpWTVlAd9vJSuoIlwiiC2xbBoCjtkaY+Vr6jtkh5ewW41EgPRh96nuUeOkOWlNCuXeq
-         OWRHn1qRnfWaIJrvPPGop579L7xdpEeX32cxttJL44MWIKZ9MQu14pJt5Y9hgBOjRsHr
-         ZUC3r2e3x3V3P6n6tJUbow05mfMx96sPa6pSTm2yblF/zy5KhEQlzucNhZM7GNjY1qyT
-         f9+WeVJzuSCe3acPiqstEMOTOnYPqI51JUDgWV2/T3s41uX8k8IcyKVvqIzvPXSYu3QW
-         s3pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722878; x=1797327678;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b1jpha94r4LwBvQ9E1jyrLRvB6KmZFhxf45ZAOdJBUA=;
-        b=kWXUsvDEAS2sAIDXfoeQ1NgPV4vi0roujjKV5QnPcBwAaNZ6KAdflCC6h3eI3iQxCt
-         Hve6hKhpOwcY373OMsXL+3Mn0gwzFz5iDCtS9p0+G4wPp/5Ln0lTDvzmG/UB32j9TS5u
-         LNSnQc8QmHoSXtzG2Z+VZTq4xViw3DtIPvW6WKs6yzcBdOZdDftsf7ncckj7JCK5dLEK
-         4xc5iVd7VxkU8ex9rxb34f6OOZUTdzyiJFIHMhZ4HdQtInsuvdgEXIQhLRpClRdMt7UK
-         zOMz6dtC0mNFqn0eUfSU+YlmhBeHoU8hbf7dGNQ/UyDyctOKY5SqqmQgVExoWyGyEUos
-         QysQ==
-X-Forwarded-Encrypted: i=1; AL+hErFELzQp+AOjDCR/yrvPHuOd5Lai0MsMObWlDVbfoq0MgsjOct5RkIaqpkmI/xSy6e/sROLtJ51zNyqZFoAc@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tCXYJoLy6/m3SsjMV2WE6cP8Np86f8ksyk50xn3lRwvjcW4gW
-	on+5KwEnhlzIy8hYIxOA8hKsVKpyB2sugzPArT3JgX1xYdqhnfvueYO/TSL/rSCgbfk=
-X-Gm-Gg: AZFdTZewG7ASD1Xzy4VGgSU2ftXrpetpZJeEUqpftQ5geP7fVeEk5cEaxyIekQmrFbo
-	dwtffPJtapMKp9Ayh6HorVZ6se1+JeAEEPAzRiY8zHm2jhAgOYSsNrjGRXh7EwoUeBy9EpkJBST
-	stJyXxWxcZOgWMuw0vy3hPGrlwFsCy5RFTEzVgwb5rHEpYd6pJlUPwS/lRyL42VcRdgp2+n9nLM
-	Y04JC4pw9Eedp9++fMAoiiOhR06IjqNsEHuO1mYDRdDLXyJlSEZfpsTYYYYBf6w9zZIGQrTTOX6
-	F8NpGiHcDBWq9A4jOSgY2eieSkC1+yywt5pA2OnB1lG+XQZB8xFCTWQzfwiE1C82bWj6sLWZBuJ
-	1uN/aqVF4EmwkXjkIxc52O43ZRnUpZMqSoMulJ0jUtCxjgdwSYearslUaoeALrpeVR5GlneY4FU
-	b3uRQGVyV+nObOkP5Z7pk1viNZnWDsSWB3g/nUmxtnyQ+QJUb5fh4CC1kgFEngdh3dnMmWjpmDw
-	WaKap+78y0iUXsqSXH2mdBSf1jowx3a6wRjKfVsedVnrz0IDHYn0G0zNdDjbRP5vZgkWQBy+xTb
-	E0W9dUzwsaScE/qsuv7hcXXZSQiQa27zUYP9P8qnOJzpIAuBtxapH7wd5a2SwO6zD+QQgd5OSrg
-	fHke1VlrqjQ==
-X-Received: by 2002:a05:600c:470a:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bbeb603179mr280417935e9.0.1796722878451;
-        Tue, 08 Dec 2026 01:41:18 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm57932095e9.8.2026.12.08.01.41.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:41:18 -0800 (PST)
-Message-ID: <b3c269a8-2e9e-4516-b5a9-9641e2faa091@suse.com>
-Date: Tue, 8 Dec 2026 10:41:17 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E009D606A32F
+	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 10:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E009D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+Received: (wp-smtpd smtp.wp.pl 46562 invoked from network); 8 Dec 2026 11:27:52 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796725672; bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
+          h=From:To:Cc:Subject;
+          b=cDWWz8xAHTDiJk+Rtko7o+3UI+cISk9T69PBjGbC7be13iTaGrV4W56oHxL3tGRPu
+           tj427MAVBLh+NmIez9Xv3XAGSshWDKJe5EkeCbxPt8qYHg2dcnZO6HjPxhg6iEnXbE
+           PzAatc56IWlDXN103jQkLxVlu+7qHvrercmOXMesCORn+H2jzNBPQEz2z8+73gjNrb
+           f3w11LgcsTMznG6/6Ynry6X1TUsUH6wQUGC1dUQQlF63RENXx/WYBFmzpBhESN4COX
+           BU3+1sCKJQh7CRTxXJ46CdScfqxv9tFXH0AE8zpuKhfCkOm9kusILocYSGKqi4Ems4
+           9uEn5oCb3XfUQ==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 8 Dec 2026 11:27:52 +0100
+Date: Tue, 8 Dec 2026 11:27:52 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axfbqM9a1IV-qRjg@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
+ <20261207133246.566a3ae9@gandalf.local.home>
+ <axcMzCDtSkvU_6Oo@wp.pl>
+ <20261207151259.6856a23e@gandalf.local.home>
+ <axcevklltJ7smt4e@wp.pl>
+ <20261207233121.3be2a7f0@pumpkin>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -93,57 +82,92 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] test_kmod: Stop worker threads outside thread_mutex
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: mcgrof@kernel.org, da.gomez@kernel.org, samitolvanen@google.com,
- atomlin@atomlin.com, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261206015533.3417145-1-202300460064@mail.sdu.edu.cn>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261206015533.3417145-1-202300460064@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207233121.3be2a7f0@pumpkin>
+X-WP-MailID: 31fa0ee5a2eb124ea1c7a3d6100abef2
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [kdNE]                               
 
-On 12/6/26 2:55 AM, Tian Xuechen wrote:
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> On Mon, 7 Dec 2026 22:01:50 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 > 
-> test_dev_kmod_stop_tests() holds thread_mutex while kthread_stop()
-> waits for a worker to exit. The worker needs that same mutex to
-> clear its task slot and record completion, so cleanup can deadlock.
+> > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
+> > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > >   
+> > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > functions to module code at build time. That would remove the need for this
+> > > > > patch set.    
+> > > > 
+> > > > One possible reason is the build-time overhead. It has to be done for
+> > > > any build module (or some program has to be run to filter modules
+> > > > without weak symbols).  
+> > > 
+> > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > (sorting the tables). The overhead of this is really small for build time.
+> > >   
+> > > > 
+> > > > What I'm proposing is essentially like:
+> > > > 
+> > > > #define __weak		__attribute__((__weak__)) notrace  
+> > > 
+> > > Yeah, but this then does make it impossible to not trace weak functions
+> > > that are not overridden. It may not be a big deal for you, but it removes
+> > > the tracing scope.  
+> > 
+> > Yes, that would make them impossible to trace. But we are talking about
+> > only ~30 functions. All but four of them either return a default value
+> > or have an empty body. It might also be possible to make those four
+> > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > that.
 > 
-> Take a reference to the task under thread_mutex, release the mutex
-> while stopping the task, then clear the slot under the mutex. This
-> also clears the slot when the worker is stopped before its thread
-> function runs.
+> Aren't those the functions that are overridden my a real function (with the
+> same name).
+> The ones that aren't overridden still get called and you might want to
+> trace them..
+
+Well, yes, my concern is the cost of keeping those few functions
+traceable.
+
+> I'm not sure whether you can use a weak symbol inside a loadable module
+> as a stub for one that may be in the kernel.
+> I'm pretty sure that works for userspace shared libraries.
+
+FWICT a weak function defined in a module can only be overridden
+by a strong definition at module build time. So from the .ko file
+we already know whether the weak or strong definition is used.
+
+What is causing the problem, and being root issue here, is that
+the linker leaves the weak function's code and its corresponding
+entry in symtab.
+
+Regards
+Stanislaw
+
+> David 
 > 
-> Release the filesystem module reference in the worker that acquires
-> it and retain only the lookup result in the slot. Reusing a slot
-> then leaves the stop path with no filesystem reference to release.
 > 
-> Fixes: d9c6a72d6fa2 ("kmod: add test driver to stress test the module loader")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-
-Looks ok to me.
-
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
-
-> @@ -346,33 +317,31 @@ static int try_one_request(struct kmod_test_device *test_dev, unsigned int idx)
->  	return fail_ret;
->  }
->  
-> +/* Both callers hold trigger_mutex and config_mutex. */
->  static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
-
-Nit: This comment-only note is consistent with the rest of the
-lib/test_kmod.c code. In the future, the module could instead use sparse
-annotations or lockdep assertions to describe its locking. Here, that
-would look something like this:
-
-static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
-    __must_hold(&test_dev->trigger_mutex, &test_dev->config_mutex)
-
--- 
-Thanks,
-Petr
+> > 
+> > > There's already work to remove notrace from inline, we  
+> > 
+> > FWICT there are tens of thousands of inline functions, so that is
+> > indeed a big deal. But weak functions in modules, IMHO, are not.
+> > 
+> > > don't need to add it to something else if there's a better method.  
+> > 
+> > I hope that method will be simple and fast (no code is the simplest
+> > and fastest code ;-)
+> > 
+> > Regards
+> > Stanislaw
+> > 
+> > > > [But have to deal with possibility that __weak can be used on data,
+> > > > so introduce __weak_func define and use it for module weaks functions]
+> > > > 
+> > > > This should eliminate the need for handling of weak functions in 
+> > > > modules, both at build time and at module load time.  
+> > > 
+> > > -- Steve  
+> 
