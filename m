@@ -1,114 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744407;
-	b=fXK/xkpHNG7Mg6FGZAKtlle6iTsIXGtFYvMq5bMbkPBBDdcaWO/dmT7/Iu8soKNk1kX5
-	 lm55lPcBhulLXUC6bZ/w6cGHJ3sgkOv1QS5IRn6hIUtOVZFQR/VGXItIVpjTLINd1eSI4
-	 KfqpTYnSJL/XJk9v4KRwJRQ7fsIdw+e6emBwYpbfI+VvyJ2r7plFRQD7NQOKwHDeTV7S1
-	 KQyKWA4pCYlZx5p9m/rDMwKOFlCKuuIStnxFfwbsCVSh6TUZtqBYC2Cly7XFyVrgcvG0R
-	 rjy9ZNl2uN+tbTwi52mStiu/NjRU7lrkfmhKaf8h09UrIF2M+bh9W80EuGvQjJwNBkA==
+	t=1796744758;
+	b=PYAGClJYZl+2RF/wgrG6jq92ZIFaEKZmlOa7YdyUG52o5yEI0C/vLMa6vG7Ncp78Ksru
+	 ouTwvQ+ta9BpjAB97TJSqibfEPLQcWnxY36Zo5VtBN/dkAVXKwBe+dI2dwWjRZV6FibJO
+	 uE7nuDtR36llVSvotVYxVFZkcQcAYH5i5kwI81k8o2xPD/3wR0ZOn/lNepee0rD2/XCb+
+	 273uOHyFJQAuRGrJknflRMhRkIR3by2TZwLcQ0wb55qEfW9mR8qRG0LEf2ueGTIhWhhQw
+	 4bxJtEBlnmK93BHnwRsD5QYokecg2M4dI2tSpvgnqXURr+OXUb4XV9fPhUd2JLSseKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744758;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-	b=p5BU/60qvNp0wrzbAL3NR/kzqxDqIO4m5KBSkvhsmzdU4f+zASrSYLPKDjM/MwwmJp2j
-	 L5TFXKxRyu0RznIoluTE6jqd066Zc3lIur5wSo3O68YZT7ykwCkf7hU/go05SSGJ+Dctb
-	 8dggghFJh/kvfQqRWZev0B90IyuUoOEqMUHTkl2PgIKtd/mqqpvEpfBvA2Uuf3fzWGPUN
-	 rMz/ymnX2jsR9D3d3sQqHmmQmbkTlxLE4xMPs4pFzZVNEx/479wNvFDW9H8r1TTljGTBc
-	 6r7wCWl4neQ8WV+kILnNd5LhoQgfqg0hZc+J8UeIfFtjdJZHIDzweUwwttfUVkYqBUA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
+	b=I7BKckqwfJukIu5od7RFX+Kxf/EqXd17VGC33A5MHm7WZ5pwCDNNiVRq5bEO5mqK7Ium
+	 NHOTEzvd4NkqF4RaBuKv2Rdexlq+QVSiL6SD2DMgTSfZaJCAi9wBa2K1X6esRlWLpr298
+	 Yh5Jn5c0Wt5fA8NEThDxIs59j/iVjoN2Y9gprmp7WfRA5RrQCv7Zf6thrgHQAHMifw8CN
+	 pEUAhuZgPB1MpeJB0qg3aixz15KLbT7MYy4HewmTqshMK/qMNx6N75+nrXrgDI8u21DWP
+	 6dDbcgUDX+9gqULn9ojtbVP9KwalzX69B0oHSvXZLrkwfrne6flbnABCKbDBlkAi5YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2457606A32F
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 15:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2457606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B64A606A31D
+	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 15:45:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B64A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mVfAjCAR
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so33631785e9.2
-        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 07:40:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MSn33OeO
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so30990875e9.3
+        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 07:45:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796744405; x=1797349205; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-        b=mVfAjCARCx5cJMBReAm2pZKZOSU60gQwSaqgM3gdeVz98m8qyTwKQu2yA0tLuN4E35
-         5/v1OUIBtJLk+NA1MljpvGpY1uw+3NYStgY8UCII7owaQQl+MGIcO7bUnXPcXHHuRtsA
-         Ju44bESgI7sk0FY5pFcWJFdlPuj7oz6o1tLP8fhy3wgWxSj4oYO80K80yFvA5sfZ79Zq
-         rdSEkmbmu6BjhVMGI4ZxwjiQcb+Wq36H+ElhnHLd3Vzn7+aQzVnladrBB/Vwy+dJhl9Y
-         XfdaYoTCeIPv5gEQ/BSV/NFNRy+zVqc8nrJbeRp9NrALwuijD9SZvu9o0tD5xNLc5NPl
-         e2Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744405; x=1797349205;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796744756; x=1797349556; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7KqWfWHzbtOt2fzV8L+027WssUqOhhPQ1L+E+/xxatY=;
-        b=EOPd/xPAGzr3FGeW8Gx9SjiSlJQ4rtQxKPNcWOdPh8xk+frhwi+tQDSzBpHo0dzKUE
-         mhQJdd08vL3+XF6HUf8YskSUYxjaO5OqNcnAl+dr92pZOAxv2vF8VPITPqjp2Y4zGzlr
-         O36mhfjUt0Os13kHcvkPqXZZirfcvrkm5dt1tlr9quGiJA3JHh9xn/kloNMeONPr0ZHS
-         q6tXaR6JNhlWQgrZ2SHaelxLGQL8+OQ43WeVASNFnJs4GFosFUzf03rOrlPhfDfw6mVQ
-         N7TBgUsFn+/D/G1vgHl77eMtIcny3R2vUFNtvmmd9+Qnl/Y58upd/pVfVKJhJADnxish
-         hT+g==
-X-Forwarded-Encrypted: i=1; AL+hErFH+0I9D42T7iQF00CjpfrzWC2AMuacfSuo7KFRJdwHlwGNIKLyDJft0UkfdwGkSO2RlMZXpWrvfCeXCxnQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JuoI8zj2mkv+sXqfRzirZ2SE2TVnTXAJd9d/vMCJIiIkPKp3W
-	hEkO2zO9EQr4HUGzX3gEqeM711EWf9Ys4p5Id95wislxQCjZWhPsxsjL
-X-Gm-Gg: AZFdTZdSXinszof1YL00r0xNyXaD/JpSKACth7I5xK129VEn4+UOVgiz70tA8HI3ibb
-	OiSpYxsqKy90y2xQv9PHhTQJn+T77sNOLCPOt7r8PWuKXLmIWXMhzHnBH366DK2fXuLo2VKLjbE
-	Drok71WbyDBAa4Zt37k6P8GGkEQObqQjoP5rX+yW7Vasjd40Wh2bEaBjTSqN2SiXpOgDt+Vvc2q
-	2FhvETF7JIHLdVnqfguBlcuSZ8Lzn1CwCiDQyKElLcFpDLCdLDrQXWEa7FQg6ZqTAFJ4qmIM52z
-	bqPT/zPEzr2meLsuOutR9h5cuVbkgvmWr/ey6rSEVEFVUf297MwTsfZl+CSnOL9ycGQeXLGeopS
-	+C8j1Hiuriq43GiBnxy8/H/GMI9TC8lus8ypMhXEph/80kWl65BqqfBuTQdYjN5e1woX/BMUYdR
-	tTuwAwDWo0n4AnXqA8vBWiAqzJqfYHtZn/a1aYGQ+tSu+c9PmiTaaJrVA//BE4iEfEy0GmRpqti
-	r1Qq0b3G4gtlAf3kN+IvJpiAfV1/mEdxS45xZwyVVwVIXVdzi7c29KN8GwXQfTH8rd8dkl9IVQz
-	pvmMVNk60fWJebWRYEjnTszuxAmIXvN+fdoQb7+8JnM4V10KE7lqtRYFkIS/oER8
-X-Received: by 2002:a05:600c:848d:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bbeb8eb88amr246457895e9.20.1796744405063;
-        Tue, 08 Dec 2026 07:40:05 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bae488sm95804195e9.4.2026.12.08.07.40.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:40:04 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:40:03 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
- <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261208154003.4de9ed25@pumpkin>
-In-Reply-To: <20261208093217.78d9ac07@gandalf.local.home>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-	<20261207233121.3be2a7f0@pumpkin>
-	<axfbqM9a1IV-qRjg@wp.pl>
-	<20261208112914.689f047c@pumpkin>
-	<axf6aCvtRMOljYGi@wp.pl>
-	<20261208093217.78d9ac07@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
+        b=MSn33OeOoJUYGlRa6dmHM0fH2GvPKX7O+sqQbH8isP+Qp82WcMXtybCYNw3riMgizf
+         /9Oi4qN/7wA6QZUVnhKa7y4O337m0YFmggihUMb1Lj/S/b8661/9YxpIMKpWnEdXC3tr
+         s1EraKIuJos4L9ibc5YXLYl61rfJFBLOIOrhohYy3s/MwtnwCscv2OSwAneqS85T5n+t
+         vQkKxsl+fFV2MxFNOpUA3Y1F88d4deaKKhiFB6zedtEHH5K3cR/EJfRKzyHpHdAgVWCs
+         Wti//UHYg02E+K2CrEMMrKkZC7Jaw6gOFrHCLl2KpQfISAAt8PLAwtQLe/Amo7lDq7Sw
+         dDkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744756; x=1797349556;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pClrXMUByZPmJjAtAC80cr9w6iLyMax7y9UoIdIZXOI=;
+        b=eKAoIja/v5v9+2k9/97jTHy9QfaiWQkNJROIV/LNGOAJ8n1RMdNqsa1VMP8ELOUllQ
+         pX/ZTjJWoPzXVUturGYpLUbLJeYe6mKysVAfTr3oRR8zCmYA4x1hkVq0e1UaPCfQ4REX
+         8L0VvylGE5e/4yFznqQEmgkkIaO7vSm00COvyIBGHDdYI74IhvC46UtBifn4hrnFqi6I
+         KI79LjLgE4cHgx3fuDL0pTdNwSP95l9MThQ9mVjbhz02rfs0PRe5Ho6JOxE1QyTpXagf
+         Ml3KS5+bU9OYRs6BI5mgdwcg0dkyv/hqiKOZ5xuhiNr8Ih9IiVEXY0CXA+GHGLWBfjKF
+         7zTg==
+X-Forwarded-Encrypted: i=1; AL+hErH51yuLJY4C6o5J8//P39ACltIOVQ4VFJJ9al5sZcupPCLWXRQVCRjPblbEtUFaAo3z/I/QjKxBB9B1zinv@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3BPD0yAyZfPwxkAro3vU6M4S8v7IfsJXmOrIskxCQbkX/ZUk9
+	c7kgeDt2wqs+0IbO5Q3hG3wyh4+s7Abyg1BFm/F7GcZpFAj0FuzvNe/gwIvpwaFzdlI=
+X-Gm-Gg: AZFdTZdz0SDY+6XDM5oCrSqT8VZx2iyqW2DNSBHxsm8Xs/pj4jQ3SnjgxW7di37SJPz
+	7Ru9RYIU0IIs+X3dfHgYqZe7w88BJ5lsd9nXmRZZfBhDN9zb2PvcSJltn+btv2cEnMZi7RDKaIk
+	cbO5Oo1lBqmmt90BVRGBO5J6hb1SW4ovDLCK/UIbLdpXnxuuZZ6frHvXLHsiEsOTaKkd71lf6XD
+	sieG6DxIgxF2DnW7mz37NHLDTxUtMoRj5qrIy2Pnr450/e1g0XsGWYIuTn8mjTTMQ2rIc0qL0+a
+	kyhJ+JK3GsKV9xa/1gzKMsS1a1AZLZluanYqsJu7POEi+IT9NNw6Q0uOifBclWj4QkC+TRljhXk
+	VGwQDtSWZqM17CP3IRerXr2N69/ED7V6AHHmYiwTXoapK5q96bMwWaP0hh+XOiBf9z3JX07usPL
+	2IPapCUZNEPhLwDwBbIIWcOFP8h5JqqXg5BJKzmpt5uDWjLUgvLFX27U/xAdgk/ILRyJwffZlo0
+	i0U3kbajoVr0b4CkOqoXFYIr6xV4JG8dJsO963XaMW6o06DD1+Djy1gE9K6R+Hj18hj9glIQvtt
+	q37OoJ1HXDe/0UqDlxsZyTfLkQAc9qPVW3NBfxjY9xEtVdJdTcow7pzMdymlma4C
+X-Received: by 2002:a05:600c:8b67:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bbeb8dc36emr256779345e9.16.1796744756504;
+        Tue, 08 Dec 2026 07:45:56 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm52170875e9.0.2026.12.08.07.45.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 07:45:54 -0800 (PST)
+Message-ID: <48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com>
+Date: Tue, 8 Dec 2026 16:45:54 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -118,55 +92,68 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+To: deduce@gmail.com
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ Stanislaw Gruszka <stf_xl@wp.pl>, David Laight
+ <david.laight.linux@gmail.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+References: <20261004-ftrace-mod-bsearch-v2-0-c1de73e72e73@gmail.com>
+ <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261004-ftrace-mod-bsearch-v2-2-c1de73e72e73@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Tue, 8 Dec 2026 09:32:17 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
-
-> On Tue, 8 Dec 2026 13:39:04 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+On 10/4/26 9:51 PM, Lawrence Lin via B4 Relay wrote:
+> From: Lawrence Lin <deduce@gmail.com>
 > 
-> > I haven't looked at the patches yet. The idea of storing traceability
-> > information in kallsyms sounds reasonable to me, but it would also
-> > require quite amout of rework. I think Steven should comment on that.  
+> Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
+> adding weak function"), ftrace_module_enable() calls test_for_valid_rec()
+> for every ftrace record of a module being loaded. For a module address,
+> kallsyms_lookup() scans the whole symbol table of the module, so loading a
+> module costs O(records * symbols), all of it under ftrace_lock. amdgpu.ko
+> has 16821 records and about 67000 symbols, and commit 4099b98203d6
+> ("ftrace: Fix softlockup in ftrace_module_enable") already had to add a
+> cond_resched() to this loop because of it.
 > 
-> The thing is, the tables have to be ordered by address not name. The
-> setting of the events are done by name but that's the slow path as it's
-> human controlled. Finding ftrace locations is done at run time by kprobes
-> and other functions at execution time (hot path) based on the address of
-> the function so the way the data is stored is optimized for that.
-
-Does that need to find all possibly locations, or just those that
-have already had a trace attached (normally much smaller).
-
-> I really do not see the advantage of storing tracing data with kallsyms
-> especially as a lot of symbols are not traced.
-
-The kallsyms code has three big tables:
-1) Symbol addresses offsets in address order, 4 bytes per symbol.
-2) Symbol names, variable length records in the same order as (1).
-3) Sorted symbol names, indexes into (1) (current kernel) or (2)
-   (with my speedups).
-There is a much smaller table that contains the offsets into (2) for
-every 'nth' symbol. Currently every 256th, but 64 is a better choice.
-The kernel I'm running has 124k symbols.
-
-The mcount_loc table is 8 bytes per call and has 47k entries.
-So you could add 3 bytes to every kallsyms symbol for the same memory use.
-All you need is the offset to the place to be patched.
-
-kernel startup reports 46k symbols and allocates 184 pages (16 bytes per symbol).
-In total that is about 1MB of memory that is rarely used.
-I'm sure that could be allocated 'on demand'.
-
-I just looked at amdgpu.ko.
-About 18k symbols in .text, all but 250 of which have mcount_loc entries.
-Most of those are perf_trace_xxx, trace_event_raw_xxx, trace_raw_output_xxx
-and __bpf_trace_xxx.
-
-David
-
+> Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+> mcount_loc table") fixed vmlinux at build time, noting that the real
+> solution is to not add a weak function into the ftrace table in the first
+> place. Modules are not covered by it, and still have such locations: a
+> weak function in virt/kvm that arch/x86 overrides inside the same kvm.ko
+> keeps its mcount location but has no symbol. In an x86_64 distribution
+> build of v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has
+> any.
 > 
-> -- Steve
+> Do the same for modules when they are loaded. In ftrace_process_locs(),
+> after the locations are sorted, find for each symbol of the module, by
+> binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
+> and zero the locations no symbol marked. ftrace_process_locs() already
+> skips zeroed locations, so no record is created for them, and
+> ftrace_module_enable() no longer has to test every record. This costs one
+> bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
+> time.
 
+Ideally, I think that build-time logic similar to that implemented in
+ef378c3b8233 should be applied to modules as well. In modules,
+__mcount_loc entries for unused weak functions could similarly be reset
+by setting them to 0 and canceling the corresponding relocations by
+changing them to R_NONE. This approach would have the advantage of
+performing the processing only once at build time and using the same
+logic for vmlinux and modules. Unfortunately, it looks like this would
+require some non-trivial reshuffling of the tools that post-process
+vmlinux and modules, namely sorttable.c and tracepoint-update.c, and I'm
+not sure how well it would turn out.
+
+-- 
+Cheers,
+Petr
