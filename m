@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753195;
-	b=Y6jn9iG2DtE0On/9b1Dq/fW4SXMtayaM10gQLBHeorXQcESbYIkeJZ6OLsasj73dve9H
-	 8pSCP02QJqYH3DG46htRsj/BZPI7G7OMSrALmFTDt2gBUECXeX/VKOlmejj1D7Mwa5gTn
-	 uFmhNIULn3zQTa/RstAe+QWEXSCWZlYVtmup+5/uYdWGogHTtCsJ+2La7/HgqE6j9yOUx
-	 hsZ73GA39zVRf4GuVkEcH6Y+XjiJz+dMTJ9ZeMT20USP+g7+dsaFksdEPSpoWMRlLVAK4
-	 rqWS6nCa+42Uqbr+c9mmSRxC9buHYy1ItcP1ADV4+vwRLPiWYJa7nG6IHHvemAR9Yrg==
+	t=1796753426;
+	b=Wd8Ue2HvbkA3YP2PhFcO6Y5NknQ3Tg9kR9a4WieaSA8P+C0Vk425Wxx1SiHUSIeykug6
+	 ZfWGY5RC7KprnPa3IuW+Bj3VC5F+25cpRttC/MXS4O6v7KoqRj/qoudWrOWeWiY2qbqE9
+	 0xWy4B6jrK0c81wCw6gcp3OiIhs6P/RtQp9nLQRfB9mXIXzdDazMcSzvZLHC+KAtuu7aw
+	 VrnztsxLGedwqs7nU/7yZJbekZHlset8vra6aGDWqv3ro1H1dCmbV7/owJgqXAn0WMIij
+	 +ScfyYFHbpxCwe70DNt8omMNsm2rKnTnlXZgaNo3phIDthlgrjv0DSTb2vTgsClvXhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753195;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uaHhqiDxPS8h3w5AvY1Z0IjqXXG+0PGZ6tEy0Mhi/5Y=;
-	b=fiMNRMoSSOkih8Y7Po9fbKmJY23nRY6DZ1NuKHKO4HNc4wwDNwugn/5hS7nO7bHngEZj
-	 JsY8QHybzEGGiGpxB4XMvt9LRU0Fz1BHqDWr5s/IHAu/5tQpjhAqxr3/l/R30R/mWBY/F
-	 KAOiKGGEAkOfi+T5YlOwcN96yntQUY4ddt2jXcKoXq5PDxxKl3WViCAug8WkB2a1hG3HJ
-	 IszBZ5G5hlj64nviMceQy7Bnp0fNiRcvpZE/7oghF7rfJJ+u/ANPvhZhtSf58imebrVL0
-	 apX0uxRTRQvhGOd79DuqbFvJqcn3hkm3Q4RJuGasncyFwUFtgZ6F3BY+EHofkmHIjjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753426;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=SO6I0HCmsSq22ylzmbt/i3w5TpdetSZH57y96b6Ure4=;
+	b=eo7cxWWqnOW84ZIf/QTrDomv1MvMwWtsbABvCDV6K6Trdhg0U3zh+PTYSx6H4uHCtUSG
+	 7UoaY/o8rcBmVXbs9FotRzycTQE/AthkO17qPaNKVpREqkOwcucfArnc7rpqJeV4iCUQ/
+	 d4wzIZVirn/w9tdk8Kyb3pMDU3iSKWhzsRlPRTPd7XXexlwDTCOxLvYNap1xxRBRvhWeG
+	 qTTHMbJRGuf2a7R5SHJ7grDHk1O/0mhBn6PjYyDwguCX0PJgowMVu0ZpbJoKO243ONASC
+	 yM+L978eauFBzE1zx7lRm/myQ2leiEablhAzRiScybCrSb6b6JUJBAp/czLZ8YWQ1yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy+Toa7h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=QMikrSqs;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E772D606A31D;
-	Tue,  8 Dec 2026 18:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D82606A31D;
+	Tue,  8 Dec 2026 18:10:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy+Toa7h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5522E1F0092B;
-	Tue,  8 Dec 2026 18:06:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753194;
-	bh=uaHhqiDxPS8h3w5AvY1Z0IjqXXG+0PGZ6tEy0Mhi/5Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hy+Toa7hF3r3mVJm3uvGoPVqN/fYu2Juek2Lf1rUMR+gw4wRmEJ5t/czoFkd7EuNu
-	 nKLWVmilbc7tfhSQFbCdnfMnfL+E63FtrUsiFmU9begKluigM1+FNtTTWmo/tRKqXn
-	 bHdruWMljNFBg1hk5tqo03peKuskNboHbcSHKQ2P0dJcb4uW3zqvlKdY2njy5ekJyJ
-	 7YAgz1onZxjUYjic+sKc+p/35tEpe5nYl69wuRg4KlRgEh0bHdj5dfHnT0O9iOcG9o
-	 DmCLuWRogHBIC2OG5EynLiAepBCWH85qpF1ZjVGBfA2Uf9+pGvWLQq/AJPs4ME9Puz
-	 uktY7Jhzg/a5g==
-Message-ID: <sashiko-outbox-257217@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] module: Ignore SHT_NOBITS sections in
- any_section_objs()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-modules@vger.kernel.org, bpf@vger.kernel.org
-Cc: "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261208174344.478067-1-piyus@iiitd.ac.in>
-References: <20261208174344.478067-1-piyus@iiitd.ac.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=QMikrSqs
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 75B21A6811;
+	Tue,  8 Dec 2026 18:10:22 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id A413280011;
+	Tue,  8 Dec 2026 18:10:18 +0000 (UTC)
+Date: Tue, 8 Dec 2026 13:10:17 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Stanislaw Gruszka <stf_xl@wp.pl>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261208131017.2c70c746@gandalf.local.home>
+In-Reply-To: <20261208154003.4de9ed25@pumpkin>
+References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+	<20261207233121.3be2a7f0@pumpkin>
+	<axfbqM9a1IV-qRjg@wp.pl>
+	<20261208112914.689f047c@pumpkin>
+	<axf6aCvtRMOljYGi@wp.pl>
+	<20261208093217.78d9ac07@gandalf.local.home>
+	<20261208154003.4de9ed25@pumpkin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -60,51 +80,68 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:06:33 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: A413280011
+X-Stat-Signature: 69krz1di4i1kdw9mxad9yioncj8bxx6r
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+olVRQ+8m+WLJZyp5eDYe/NDiDF2gwsXE=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SO6I0HCmsSq22ylzmbt/i3w5TpdetSZH57y96b6Ure4=; b=QMikrSqszpRJRIcomoHffN1SBV1Zcj6cFCjdvwdZDtZJqGvSdyAb/Jra699mU2S+B9Qe/cOiOSSjBR6U08oe0mZIprYkfV5yKPuwS4DZlJn3UVqdNZscnsaZjk4qvdmC5Wb9Aa0n2w8SZIFxrgOmbAfnm3upMzqodYyGMZ9S5+E=
+X-HE-Tag: 1796753418-583269
+X-HE-Meta: U2FsdGVkX1+KouRA/1BWSgFqPmvAdxO3chjn7MyfsUigQy14m/o8rCfiG1AEYrGHFC8uOAKIWWq3/kWZ7azHXe68akMTbWftM9uid3tisUu/VLB2bl3JPNRdoqdbGsMYDR+nuhOVKsdXNVNBug+U+wJI8MgN2sDj2Avps92RNwi3Y6L9hhBaZJIquU1YCHV3Dxee95vn/DyxtlfDpEMHxU/8j1SZVMjGOBWkDqWYwjE/38ikfijHIYmTpc9j35bLSnBYbS2Gp2sf2A1neRed4kVkMC8Dl+KEv99uoGPV/dDbfIVhlTmyAIe15yacuOF5uo/CgCDONjlru0GGyVT/Q4EvpsTIf09Z
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] module: any_section_objs() misses SHT_NULL sections, leaving
-  BTF OOB read
---
+On Tue, 8 Dec 2026 15:40:03 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-commit 9079bfd849f13b22b5ad4674d2e6dbb4d9406d21
-Author: Piyus Kedia <piyus@iiitd.ac.in>
+> > 
+> > The thing is, the tables have to be ordered by address not name. The
+> > setting of the events are done by name but that's the slow path as it's
+> > human controlled. Finding ftrace locations is done at run time by kprobes
+> > and other functions at execution time (hot path) based on the address of
+> > the function so the way the data is stored is optimized for that.  
+> 
+> Does that need to find all possibly locations, or just those that
+> have already had a trace attached (normally much smaller).
 
-module: Ignore SHT_NOBITS sections in any_section_objs()
+It usually is to find if the location is managed by ftrace or not.
 
-This commit makes any_section_objs() treat SHT_NOBITS sections as missing
-so BTF loading does not read from an unvalidated sh_addr and sh_size.
+> 
+> > I really do not see the advantage of storing tracing data with kallsyms
+> > especially as a lot of symbols are not traced.  
+> 
+> The kallsyms code has three big tables:
+> 1) Symbol addresses offsets in address order, 4 bytes per symbol.
+> 2) Symbol names, variable length records in the same order as (1).
+> 3) Sorted symbol names, indexes into (1) (current kernel) or (2)
+>    (with my speedups).
+> There is a much smaller table that contains the offsets into (2) for
+> every 'nth' symbol. Currently every 256th, but 64 is a better choice.
+> The kernel I'm running has 124k symbols.
+> 
+> The mcount_loc table is 8 bytes per call and has 47k entries.
+> So you could add 3 bytes to every kallsyms symbol for the same memory use.
+> All you need is the offset to the place to be patched.
 
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 34e0204ea37c1..3b0e0d191accf 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-> @@ -336,6 +336,10 @@ static __maybe_unused void *any_section_objs(const s=
-truct load_info *info,
->  {
->  	unsigned int sec =3D find_any_sec(info, name);
-> =20
-> +	/* A SHT_NOBITS section has no data in the image. */
-> +	if (info->sechdrs[sec].sh_type =3D=3D SHT_NOBITS)
-> +		sec =3D 0;
-> +
->  	/* Section 0 has sh_addr 0 and sh_size 0. */
->  	*num =3D info->sechdrs[sec].sh_size / object_size;
->  	return (void *)info->sechdrs[sec].sh_addr;
+Note that some architectures (arm and powerpc on some configs) extend the
+dyn_ftrace structure with another pointer.
 
-[Severity: Medium]
-Should this also ignore SHT_NULL sections?
+> 
+> kernel startup reports 46k symbols and allocates 184 pages (16 bytes per symbol).
+> In total that is about 1MB of memory that is rarely used.
+> I'm sure that could be allocated 'on demand'.
 
-elf_validity_cache_sechdrs() skips validate_section_offset() for both
-SHT_NULL and SHT_NOBITS, and rewrite_section_headers() still sets
-sh_addr from sh_offset.  A non-zero SHT_NULL .BTF section whose sh_size
-exceeds the image still triggers the same vmalloc out-of-bounds read.
+Possibly. That would be a bit of work though. I'm guessing you would
+suggest that the kallsyms save the locations that have mcount. Note, that
+the addresses are not necessarily at the start of the function. Before
+"fentry", it used to be at mcount locations, which is after the frame is
+set up. This is architecture specific. The kallsyms tables may need to save
+the offset of where the mcount call is as well.
 
-Filtering only after find_any_sec() also lets an inactive SHT_NULL or
-SHT_NOBITS section shadow a valid later section with the same name.
-Skipping both types inside find_any_sec() would handle both issues.
+It would also have to separate the conversion of call mcount to nop from
+the pages. That's usually done at the same time the pages are created.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208174344.4780=
-67-1-piyus@iiitd.ac.in?part=3D1
+I'm not saying it can't be done, but it would be a pretty big effort with a
+lot of invasive updates.
+
+-- Steve
