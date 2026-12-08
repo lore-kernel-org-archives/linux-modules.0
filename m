@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733553;
-	b=OjzKCgye/V6Zcx1SkcHYRnflMxOKOuF0zo3ppA8jC3tlFQ42+yTaNirM31DxcC2QkdNN
-	 RGFaaepTFzlb22bKOMNjTrImppsbbxow38WyKx5D17ilQy8OKX7WZh0a+BNovArxkLJOS
-	 7J5XN0dF758d7XW1fnakWhLuphZFu0TbiD+hhLbaE1V3NjX0rn0uBAOeSwNLHbweuW9AR
-	 MXbRuXHU0WLd7bVYmsZeuxcdwQuFqMNZqMBQgjs4B2uDcLmuu+wj8zkteW4dnqb0gLo+W
-	 eHha26wBjHpRWymSiIQSAdowuUxQKtz82w5knUqsVA0LEq1tHcY6gYLcMvImL6hUuwQ==
+	t=1796734842;
+	b=SShKDDTeeex9CQz82hW9NFb/5ZZm0d9xSdTKBMEummOPw0Y05zlnku1yYO3g8tEDI+Fq
+	 AfuTjMCP2jOncy3s36njr/Lg690hH2UlVBftsTeOhks8xeXfV/g7v627zMigCiNDQDwUC
+	 AP4mTSoeffmQLEYxKwrYr4pv1pMsqeRpLVWkxK5DnvRdEXXSfR4x4EzlMC3nZOy+AwEKk
+	 0tZf7FwNZaceTfzjyIGPnfvvxa6vATiDit57TK991yvxRI8lk45odzX7ZD9S/gQSfAljW
+	 yM7MDfLM3J66oqGeGrGzLDUvH35tpUspPMCVGYlirCByQ1IJMkBwPrYMoOd20VJCpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733553;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
-	b=dELFwufwKsrBCkA9PmaA7LbJSOL/Dje5h7Yf2GPfcy6nc0IDXj3aMZyf9CBPiYmeu3/P
-	 sTy59QEycwhc+g8Pazuzdd/2i+4YKahlS3RlUfYySYMCck7HgeaD323UXSR6DvW6lLnbK
-	 VAa/uigNMvn0N5caGLnY47EaT9FjixxeNmRw6SilOgqEqdOxb56nHICYHBrznH0UYPPhh
-	 IqTN0rsgcQbE1kp10ucSqAkj1UswzccIHbsxAuuSWePwTR5TrH1+oMw2UMvMxtqY+GdYi
-	 sUIOCvKUFsolaaMIfYOpd5T4UHkmxcV/ZOKdsI943GwtF1+pfSgahhmBBSGghfy0Lvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734842;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+	b=3PUHedmYc+bGn0XExFcye5Mp9WDgnHVCahKImCGg99nkeZv0eulGyHmVP88xE/9BjQ7J
+	 YjgKLjfEprubT7gj/YQ2o7YgBl2BEr1EgwHfXFt0ByHymztwH2tbeLwN7gxcsLKxzylDM
+	 1KjgjqSHus87myg3ZhnbjK/ABo+PuwU01ipyyNrQDbCnkXC+SuB7LNIz04CNt4wEyH47q
+	 Y8gCti+K/YkJubkaDJKWu83V2pOR7Qz12wKXn3rVUhG8J9eDlxAFGiG+f4PzkFMvu7pTA
+	 ByNWTOol/92Ss8EBEtHkIWwHQ82rkYJSr1qJ2XmzSdm49GVwoZF67XTx0CkA2u7B+qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs;
-	arc=none smtp.remote-ip=212.77.101.12
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6042606A32D
-	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 12:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6042606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9F606A333
+	for <linux-modules@vger.kernel.org>; Tue,  8 Dec 2026 13:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C9F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=jUYXvgqs
-Received: (wp-smtpd smtp.wp.pl 29230 invoked from network); 8 Dec 2026 13:39:04 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796733544; bh=0TNqxkpfJopedQ3qm6ScmjdHLH+RpC0KFVRHcbyH3UQ=;
-          h=From:To:Cc:Subject;
-          b=jUYXvgqsqz5mVEY4Wn8ajP+7Oj/xpxEXOEVg2Q/i/Nf03mSAWcNMEczMbjecUoPIo
-           BV2Rg6ljLU/f9oiUjw8DRQpfL6Mgcp9KQn7870TTM6jSRybl/NQtqUoY/xdOqj/Wis
-           oAFny4++UaJqM5HoGIUbbgj9/dzobNM+0ZUcyVe/Nh88sUQjo97TKk+/Ov7bTxFXMm
-           DcB6jZmPFM2ZlZ/4flJgfwWFrWmfcEr+CGlryvRI6Hox4h4x8nHUQZ+fgc7c4qmWHn
-           BhTmcp9k0WGazG2TJBeh8HqoT1EQj0GAne9JbKqdZgr4MrW3AWwY1u1MA1T2JQ2dXU
-           p+kZS+Ns/eNww==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <david.laight.linux@gmail.com>; 8 Dec 2026 13:39:04 +0100
-Date: Tue, 8 Dec 2026 13:39:04 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axf6aCvtRMOljYGi@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
- <axcMzCDtSkvU_6Oo@wp.pl>
- <20261207151259.6856a23e@gandalf.local.home>
- <axcevklltJ7smt4e@wp.pl>
- <20261207233121.3be2a7f0@pumpkin>
- <axfbqM9a1IV-qRjg@wp.pl>
- <20261208112914.689f047c@pumpkin>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Wc4IO4eu
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so3259375f8f.2
+        for <linux-modules@vger.kernel.org>; Tue, 08 Dec 2026 05:00:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796734841; x=1797339641; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+        b=Wc4IO4eux6yNJw5CqQ8DInlZqZaG8+qrQ6ouNsxHJA99xgpVPvztfNcEwd8WqCeKys
+         EWI9/uNAO/Yv3SUQp3ia/pxQ7aYFywxRgguSxVf+gj3Jvxu/XzlY/e0GOFJPerL/dTa3
+         LtaDpLFjVXCluQuCdCyG/QwvsAvsY5Il6QvinIUUPCCC6CaHGPWmhoBVoLeGzPHCDZUg
+         2zXBxeDx3Jsd1L9BxTiJh+jXhvYHahPhtuOL7Z5dbUoijzFyFjmxf6bgO9OBcWVPlQn/
+         +ll7z/61TDmktRX/9cFC7hkHPvfq4XKiX6swh/QYkmZn/Gnt64pS1xFio+Lc0MTnehDE
+         6YRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796734841; x=1797339641;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=waUkdiMfqo3APlhDKwgmPZ2NIaKqNdJpr6XbGtIOXDM=;
+        b=kLrHVzwDxA1qbAaFwXJPAT8kUziuPAcwHgEyROSE95EikdrRiuU1IR/J/Et0IJj3zs
+         U/+p/p1yz0Dwuk6KzC713q2X3Eeirj2FUa7Q8lu77OVkT62YHusImwiC4Onx0dmIBtvX
+         Aljox4Gk0mdEikM121zlkaSKphQi9z5ThAHdBAGJfgqrE5mQ97LRqU0QgFj5UgNxU7lp
+         2QzchQwQCN5dj55CE/94+xJxLsxZDDyrB+SHAWMTbNHqD4wamESdHG/RTIKeb7XrlMvG
+         T2nds8lJ8njYlg19ZAvaT75Kk8RPPrK0mySRaRyvQULuROafLG2VZ+USOGlGN+iNDafU
+         vkAA==
+X-Forwarded-Encrypted: i=1; AL+hErHe1S5tiRgAEmzk5syMu7j+uL9yNU21dFXGB+G9pR3IWzoezOvjHCL7mRY+eFWbO5VTMTzuRRFejOPtPjrq@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/BtITDVMgClpvveftLW2omssSpJn7+WDnzJhNRSuX0nWPX88C
+	Qu0oYRMMDCpKJxycos4/G1HTym7k6/6RKU0MArK5O3P0Fy16ztUFK8SDnVoPZEZOrfk=
+X-Gm-Gg: AZFdTZeYJ/SK86CBJa0ArHo+UEMwqP66dmOoIO9+AlRmFpRoLCBhCM+rwA7J9ZVkzVv
+	SGdrInp6Iv6kkWqL04iM8gtmOf6cGO1iulMmrqi1oU7UiqJy0HU1VkqSkj8AF/MGBNCjElKrM8C
+	ADlxQaqSuRZkipiDXM1Wwgl4N13GoueXP5mQ6ewJ0kc5CkSKqPyRAzPSb9vrzay45O9bB3FlNcv
+	uFVBDt0IfAdVUlnAMssUw0Mlsx6HbOI8y1YpeY7Pc827sZ9UzaRB2Kf0fJdW4sXUTkZfG79NMHR
+	TbzNr0xWKC0waNrvCD7lpwkOtreZr/BrnThjNlMfRtrGoK0+3hftVKW60AdnT/ZKk4Y/DWmT0Ch
+	2x7nr1rz8IcBx7c+xV8KY93eB2IvSMhpKtEYfNtnolDeSbDENycs6NzN2CJ9oUO0HltG8wnSKqz
+	H9ZH7LP795URHVD7N22nUKXzR2I1AQoZ+pyH0e3F832IqwFbk5llHoRYCoJpfn7L67fcM/olUGu
+	q4HZuuuy82S0lxqSCa5CMp2WnCA00YjVRHD3PTLlQTh+k9dJcOQ0tNx2HC6Lg0UN4LCiCjbDVFR
+	TxYCsRfw/V7OAlpwkuJ5uIP0MP7fFQ0/LFFET6Sf670vKDnps+cp7cXheKT8ctVL2Et+vQs41Uj
+	l532gpVYE8A==
+X-Received: by 2002:a05:600c:4595:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bbeb8795damr269314235e9.9.1796734838904;
+        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5206bsm71330875e9.13.2026.12.08.05.00.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 05:00:38 -0800 (PST)
+Message-ID: <92159c20-baf7-4a07-9f23-4e7835cc7edb@suse.com>
+Date: Tue, 8 Dec 2026 14:00:37 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -86,108 +93,110 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208112914.689f047c@pumpkin>
-X-WP-MailID: 834dbeb510aa51d5bdd4fa02df5c3b40
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [8fNE]                               
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 3/7] modpost: cache section relocation mismatch state
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>,
+ linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org
+References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
+ <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261204-build-speedup-v7-3-19a89034d8d1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 11:29:14AM +0000, David Laight wrote:
-> On Tue, 8 Dec 2026 11:27:52 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
-> > > On Mon, 7 Dec 2026 22:01:50 +0100
-> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> > >   
-> > > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:  
-> > > > > On Mon, 7 Dec 2026 20:45:16 +0100
-> > > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> > > > >     
-> > > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
-> > > > > > > functions to module code at build time. That would remove the need for this
-> > > > > > > patch set.      
-> > > > > > 
-> > > > > > One possible reason is the build-time overhead. It has to be done for
-> > > > > > any build module (or some program has to be run to filter modules
-> > > > > > without weak symbols).    
-> > > > > 
-> > > > > That wasn't the reason I had. It needs to do the work at runtime too
-> > > > > (sorting the tables). The overhead of this is really small for build time.
-> > > > >     
-> > > > > > 
-> > > > > > What I'm proposing is essentially like:
-> > > > > > 
-> > > > > > #define __weak		__attribute__((__weak__)) notrace    
-> > > > > 
-> > > > > Yeah, but this then does make it impossible to not trace weak functions
-> > > > > that are not overridden. It may not be a big deal for you, but it removes
-> > > > > the tracing scope.    
-> > > > 
-> > > > Yes, that would make them impossible to trace. But we are talking about
-> > > > only ~30 functions. All but four of them either return a default value
-> > > > or have an empty body. It might also be possible to make those four
-> > > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
-> > > > that.  
-> > > 
-> > > Aren't those the functions that are overridden my a real function (with the
-> > > same name).
-> > > The ones that aren't overridden still get called and you might want to
-> > > trace them..  
-> > 
-> > Well, yes, my concern is the cost of keeping those few functions
-> > traceable.
-> > 
-> > > I'm not sure whether you can use a weak symbol inside a loadable module
-> > > as a stub for one that may be in the kernel.
-> > > I'm pretty sure that works for userspace shared libraries.  
-> > 
-> > FWICT a weak function defined in a module can only be overridden
-> > by a strong definition at module build time. So from the .ko file
-> > we already know whether the weak or strong definition is used.
-> > 
-> > What is causing the problem, and being root issue here, is that
-> > the linker leaves the weak function's code and its corresponding
-> > entry in symtab.
-> 
-> But doesn't the tracing code have to look up the names in the symbol
-> table in order to return the names to the user?
+On 12/4/26 9:27 PM, Lorenzo Stoakes (ARM) wrote:
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index 75374c64b8cc..b23b2bd727a8 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
+> @@ -886,6 +886,10 @@ static const struct sectioncheck sectioncheck[] = {
+>  }
+>  };
+>  
+> +#define NR_SECTION_CHECKS	ARRAY_SIZE(sectioncheck)
+> +/* A source section's class is the set of sectioncheck[] entries matching it. */
+> +#define SECTION_CHECK_CLASSES	(1U << NR_SECTION_CHECKS)
+> +
+>  static const struct sectioncheck *section_mismatch(
+>  		const char *fromsec, const char *tosec)
+>  {
+> [...]
+> @@ -1155,12 +1159,79 @@ static void check_export_symbol(struct module *mod, struct elf_info *elf,
+>  			 name);
+>  }
+>  
+> +/* Which sectioncheck[] entries apply to a source section decides the result. */
+> +static unsigned int section_check_mask(const char *fromsec)
+> +{
+> +	unsigned int mask = 0;
+> +	int i;
+> +
+> +	for (i = 0; i < NR_SECTION_CHECKS; i++) {
+> +		if (match(fromsec, sectioncheck[i].fromsec))
+> +			mask |= 1U << i;
+> +	}
+> +
+> +	return mask;
+> +}
+> +
+> +static void init_mismatch_caches(struct elf_info *elf)
+> +{
+> +	elf->mismatch_caches = xcalloc(SECTION_CHECK_CLASSES * elf->num_sections,
+> +				       sizeof(*elf->mismatch_caches));
 
-Yes, and for an overridden weak function, the kallsym lookup returns
-a different symbol name. More details about the issue can be found
-in this thread:
-https://lore.kernel.org/all/20250102190105.506164167@goodmis.org/
+Doesn't mismatch_caches end up rather sparse? The entries in
+sectioncheck have disjoint fromsec selectors, so most of the entries in
+mismatch_caches never get used.
 
-> That is a slow(ish) path and the symbol table has the weak symbol flag.
-> What you need is a marker in the symbol table that the function is
-> traceable - then you can scan the symbol table and return the function
-> names that have the marker set.
-> 
-> It wouldn't even matter if the 'call mcount' weren't patched out of the
-> weak functions - they shouldn't be called anyway.
-> 
-> The combination of the 8 byte mcount entry plus the 16 byte per-tracepoint
-> data is about 1MB on my system.
-> Pretty much never used.
-> Yes, if I trace all kernel functions I need all the per-tracepount data.
-> But that is a very slow path and slows the kernel down significantly.
-> (I've only ever done that to find a call graph.)
-> Even if traces are added, they will usually be to a small number of
-> functions (to my mind anyway).
-> 
-> That is really true for both kernel symbols and modules.
-> 
-> Big modules probably ought to have the compression (etc) done by
-> scripts/kallsyms.c done on them.
-> Ideally at build time, but I suspect it is doable at load time.
-> The patches I posted (did you look at them?) speed up 'lookup by name'
-> by a factor of 18 for kernel symbols as well as improving the compression.
+section_mismatch() currently iterates over all entries in sectioncheck
+until it finds the first problem, but it could also be changed to stop
+at the first fromsec match.
 
-I haven't looked at the patches yet. The idea of storing traceability
-information in kallsyms sounds reasonable to me, but it would also
-require quite amout of rework. I think Steven should comment on that.
+> diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
+> index 666beca685e4..98c06e78db38 100644
+> --- a/scripts/mod/modpost.h
+> +++ b/scripts/mod/modpost.h
+> @@ -160,6 +160,17 @@ struct elf_info {
+>  	Elf32_Word   *symtab_shndx_stop;
+>  
+>  	struct symsearch *symsearch;
+> +
+> +	/*
+> +	 * Section mismatch caches, one per class of source section (the
+> +	 * sectioncheck[] entries matching it), indexed by destination section:
+> +	 *   0 - uncached.
+> +	 *  -1 - no mismatch.
+> +	 *  >0 - mismatch index + 1.
+> +	 * mismatch_cache is the one for the section being checked.
+> +	 */
+> +	int *mismatch_caches;
+> +	int *mismatch_cache;
 
-Regards
-Stanislaw
+mismatch_cache(s) could be declared as 'char *' to reduce their memory
+usage. Potentially, this could be reduced to 2 bits per tosec by taking
+advantage of the fact that the mismatch index is already encoded in the
+row selected from mismatch_caches.
 
+-- 
+Thanks,
+Petr
