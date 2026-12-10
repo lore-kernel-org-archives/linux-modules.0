@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884017;
-	b=xD8p2SuNt9TEujzPdm6oh+8QqaISVVr5M3EETbG98JeD1GXJra6YXum/3jc9lDp3xgKH
-	 M4YvYQCnuvmmMYKfJc5Us6da7HRikgTh6fq1Eu1/VnHweGr5TSuhaBRu7iYhCk72m7lzd
-	 cAV7aESc4NtgLC/C69GTMxZnhvVkplFEfjbpkpZN5R5HVkmkG3uR5oVhGUlVj8xaAWzem
-	 jdyGar6AqcOoagMJo/TJPnniNRxQryJ8GDZpV/4P0xmOBmCbgQPDQdeNatMzH4PrYdax/
-	 IG9HifxX0AJGRmYkYX7E2B1koiZm294IdL1couXbA3+iWodtDV+8DG+GtoyYN0CPf0g==
+	t=1796884653;
+	b=pnfIZMZDM0zGLaCxenwXWUsLvNLZLkvBPaR6xXECiaMpzlYUigHveHn8t2vK5gFHCgcp
+	 zImQYvWgM/45tpJVIZCwrie8EHXHnV4P3LNn84EdJoZax6dVcN1YLIUnwuK6TeQwyueWz
+	 XJg6kyxJnh2wCWGS4liMudQqcyhx45WvfzguUGtn1x/HINuB/Gj83EgGb7VLncpliPy6C
+	 Mxrx4ymPa+HicnPM7s1NIOwFnLzFzjkZmZujYjQf7unjPQ04ov/Z1DfRsCDPWlfn+tYYJ
+	 vged7F4bytvfewReMG8NP7Ssa/jdo5tQvFF6Tkdhcw+NcaJr1eQi6JE0d4u9OzyoXhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884017;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=EH/V0vtwVZwscsP5EVTev9eKalNVSKQE4K36dZtvw44=;
-	b=rVog03hw+7oQv0wPXWxcqHx9q753vxvi84oqz/5nZrFKWo8gDZlQb8npIYx6sbcELoAz
-	 cdaAtlT6YMjfuEnJdkZtNZFSOC8FlJwIalBPAX4qlP82xxSjCW2nAjRZDZLGhjBdoo58I
-	 yC1kewEB22vaiDz7rZ8Ye0H0fkaK15NwX7OCCETIE9GS0Zxi1IL2UOvDnLAOx+ShMB1Mq
-	 pkWkR/3SFmrofW7rU5gJts/LVrTFOrnbesFqbd2MFUIKz0fSs2q0F0LmkM8WuM1AEwtLR
-	 yBSYKwpwJyxYTwHkVIpktdJfBDUxvKLL+wETI2U2mqmQ2jQUxqqYio+z2BJFlIKDzlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884653;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=s+AwHk/N9nEoZZMtATsFI/7Sjh1tAkrZ29Pk0DGv29o=;
+	b=kUoa8gMY4CLknq2QsjlMlL6KB66DXl8t8bmfrHxCLxsntODNFPhGvjhq1qMVg5rw3vsl
+	 VB+DmX3bXv894sVizbe33VBM+mh1freTK7HZkBVM4BX2OU8PVni8MV012evnihVk9Yeld
+	 uX2GS3CfxnUwXTs1B5pZBBvLHppArftZ8K0RMFP+SoSaRbturq6tFiVJwY6Kjt2BqViiQ
+	 1glSRSw+uwd87ujQqa2ogyF77WDrORin6FD+XCjxcphiqhIYAO5NrsKG61s7LWbodxOGm
+	 7sgQXlQf4Ejv5JTNvXcpEVXXVYsLPQeZxv751YnRfA3ehX+DxMcqxtv0Dnv1iUPkOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pz1Q3Aur;
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwSl3CL0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C846606A31D;
-	Thu, 10 Dec 2026 06:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C846606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D33606A31A
+	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 06:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pz1Q3Aur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796884004; bh=EH/V0vtwVZwscsP5EVTev9eKalNVSKQE4K36dZtvw44=;
-	h=From:To:Cc:Subject:Date;
-	b=pz1Q3AurAyBP2QhlVJlfD/f+LysClF+l4w8FmkrAGja74IgOkN+wr0vaC/sHsXH6b
-	 V7W+fluOLtaR5BHnHhb/EL0LhnF1Pq/iMD30TzsVNzSGfg6w/wOJkKVN9zOfVGa6Z7
-	 UJdt2C9tdrqWse3JECpt8JYK0Dr7EqabtbEHEX+g=
-Received: from localhost.localdomain ([116.128.244.169])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 6AA2EC45; Thu, 10 Dec 2026 14:26:42 +0800
-X-QQ-mid: xmsmtpt1796884002tezxpox9e
-Message-ID: <tencent_68ADAC1A8AF57B58C6B1DB0829C072638209@qq.com>
-X-QQ-XMAILINFO: Nvb7z5mI5731pbMBkZSxZIQfnUNSehE24b9bKDUYSVFAObUYYy3GbKcbl2q9wt
-	 ArVClFqO4tS0OU06+SVTFMORTsqHDMeV+bI7V2ipx0M4i4HI/3ddFTao0NeuQxNWZ3AdcmnwB4zA
-	 5GioQfeX4WJRcZH3cLJ4Gk2da8b08lHxNyCjqy1JcNz+r9xeoDum1t1MZiRDXQnEoBlq4DbIOLm+
-	 faRnnEOcfAWUkaHh3KBT/6fyowoDRgisRTelZ3Gg9/sGj4WHpLKVjEZocqp9977w7fV3Ya6N/GFr
-	 FIAge3VBLaNmwHs8T5CRnGSXJJ2UluFX0dKJN43J7DEcbAPdeMjbqjFRYjihg+lEbShiHim7VFs9
-	 Hv4xxlG9awwsK9CIQZz5QF2ajGjojhLkFFFRzjDV9kq2xlYpB4sUEb1H+kr/1/9+9sawtB1PpZIm
-	 LqcKr+UVYSMrfbMgdp5Yw7c/ZtnKnkTMbBil2qM/z+wtF78cMTuBDzZVTHMtEdILNIckgriqJE+r
-	 ziv77Z4n9/jXlcoDK5ap1ApoK0I3mjDK8YSI6F94m9RSHnBjHmsSm4UlHhonNsT3wlSv3881z9wd
-	 +xSCCw74rFA8P/GL6HRs3abgGJq+3JlV+VDk4MaeUonVyLxnNDW+Zq+6I6qjwd4BWpo4ikxyRUZA
-	 P7xwlGnIHNU2HHnmwArK1IBXVqAvEIq8Z8m4sPxpi8OXyqfjkOSIGChp8YFbH4ZN4FCg52/QsjoR
-	 RZYSUCiImoONDhmjYitgRMxhBEQHHiA3NhEfXj1be8yAM77pWFR301rrgLiHEQFFvFEgMa6umGya
-	 ffaCjjDIfw7k+wNZp6DYw3n8sCSpuh24KrPpgtEsYnKDwiF4gab1yx5FY/zM90Q7vmWlK++AWa7Z
-	 P/ZbbyiosR5gBvQp+EuLc6JOHE8vS3xRwMvYTI7NguOOGoL46jaEPUfMMQBkRr2jCPcFUwrVc8mS
-	 /oHOqpulXLNBzp7RrusL+v1SC7oLiMQg+kysM48Z/003y52reI6NaACOjjibRSlHt0an0AGVQlJM
-	 /c1xkg1m2PPLrt/iLuTrE5+0W3fsX5e3CMKSftvXAPUnAKff1BFrgUP3EkYzHhNYgd7YWMCiS080
-	 YifzhpwyPoxcC+UM0=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Chao Huang <958028483@qq.com>
-To: atomlin@atomlin.com,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com
-Cc: bradley.morgan@linux.dev,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	huangchao@kylinos.cn
-Subject: [PATCH v2] module: report why forced module loading is rejected
-Date: Thu, 10 Dec 2026 14:26:07 +0800
-X-OQ-MSGID: <20261210062607.231447-1-958028483@qq.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwSl3CL0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7872C1F0092B;
+	Thu, 10 Dec 2026 06:37:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796884652;
+	bh=s+AwHk/N9nEoZZMtATsFI/7Sjh1tAkrZ29Pk0DGv29o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IwSl3CL0H/G5ozcx0LiBQhSxeDsq8Np9Ba55u0GTKUFVwVtbe1DBBXlKLDTR8Ragn
+	 5H2d+0tU/39X+FpYzkUWkBxWX2cuttRaGFwTyvmSn0xW9cewg/T5IXdrlbZWdODhJi
+	 fX/Eq6IWn3AQDVj0nvfqJs9kNdrbIcKdqzoFmyGm8MZSNI1SYH1MZ8eyWXjvjkv6h4
+	 nxL1N0BP7DTUdo7Lj6qnWk6OIX1ALaBf8eAGWFhcRBt/8mmRjCjDeyKLUkypBY6sou
+	 aiCD9lRdUqfZkgUoX26nt3V31NhirWZaMgVsIT/DzJAggs6H3epx/F64uSwiQcUW5O
+	 cIQHD7bIYYxKQ==
+Message-ID: <sashiko-outbox-260323@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] module: report why forced module loading is rejected
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chao Huang" <958028483@qq.com>
+Cc: linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <tencent_68ADAC1A8AF57B58C6B1DB0829C072638209@qq.com>
+References: <tencent_68ADAC1A8AF57B58C6B1DB0829C072638209@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -83,65 +59,56 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 06:37:32 +0000
 
-From: Chao Huang <huangchao@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] module: try_to_force_load() reads mod->name before struct
+  layout check
+--
 
-When CONFIG_MODULE_FORCE_LOAD is disabled, try_to_force_load() returns
--ENOEXEC without logging why the module was rejected. For example, with
-CONFIG_MODVERSIONS enabled, finit_module() with
-MODULE_INIT_IGNORE_MODVERSIONS suppresses the version sections and causes
-the module_layout version check to take this path. Users only see
-"Invalid module format" from insmod, without a diagnostic in the kernel
-log explaining the failure.
+commit 16b0ad2333f6c22d5b370701a29753c5bda77f42
+Author: Chao Huang <huangchao@kylinos.cn>
 
-Log the module name and the supplied reason, and state that
-CONFIG_MODULE_FORCE_LOAD is not enabled before returning -ENOEXEC. This
-also diagnoses the missing vermagic and exported-symbol version paths
-that use the same helper.
+module: report why forced module loading is rejected
 
-Fixes: 826e4506a0ac ("Make forced module loading optional")
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
-Signed-off-by: Chao Huang <huangchao@kylinos.cn>
----
-Changes in v2:
-- Add "cannot force load" to the error message, as suggested by Aaron
-  Tomlin, to explain why CONFIG_MODULE_FORCE_LOAD is relevant.
-- Carry Bradley Morgan's Reviewed-by and add Aaron Tomlin's Reviewed-by.
-- Rebuild and rerun all four module loading cases under vng; all passed.
-- Link to v1: https://lore.kernel.org/r/tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com
+This commit adds a pr_err() log message to try_to_force_load() when
+CONFIG_MODULE_FORCE_LOAD is disabled, reporting the module name and
+rejection reason before returning -ENOEXEC.
 
-Testing: built the x86_64 bzImage and a matching test module with
-CONFIG_MODVERSIONS=y and CONFIG_MODULE_FORCE_LOAD disabled, then ran:
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 34e0204ea37c1..b24fdc4fe14bf 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -1124,6 +1124,8 @@ int try_to_force_load(struct module *mod, const cha=
+r *reason)
+>  	add_taint_module(mod, TAINT_FORCED_MODULE, LOCKDEP_NOW_UNRELIABLE);
+>  	return 0;
+>  #else
+> +	pr_err("%s: %s: cannot force load: CONFIG_MODULE_FORCE_LOAD is not enab=
+led\n",
+> +	       mod->name, reason);
+>  	return -ENOEXEC;
+>  #endif
+>  }
 
-  vng --run out/arch/x86/boot/bzImage --cpus 2 --memory 2G \
-      --disable-microvm --verbose
+[Severity: Medium]
+Is it safe to read mod->name here before struct module layout compatibility
+has been verified?
 
-Normal loading and unloading succeeded. finit_module() with
-MODULE_INIT_IGNORE_MODVERSIONS, MODULE_INIT_IGNORE_VERMAGIC, or both
-failed with ENOEXEC and logged the updated diagnostic. All four cases
-passed; rejected loads did not leave the module loaded or set
-TAINT_FORCED_MODULE. Strict checkpatch passed.
+early_mod_check() calls try_to_force_load() via check_modstruct_version() ->
+check_version() and via check_modinfo() on the unvalidated info->mod.  With
+__randomize_layout, a module built with a different CONFIG_RANDSTRUCT seed
+can match sizeof(struct module) while placing name at a different offset.
 
- kernel/module/main.c | 2 ++
- 1 file changed, 2 insertions(+)
+Reading mod->name at a mismatched offset logs empty or garbled text and can
+read past the field if those bytes are not null-terminated.  Commit
+3e2e857f9c3a ("module: Add module name to modinfo") added info->name for
+early diagnostics, as used by check_version() and check_modinfo().
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..b24fdc4fe14b 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -1124,6 +1124,8 @@ int try_to_force_load(struct module *mod, const char *reason)
- 	add_taint_module(mod, TAINT_FORCED_MODULE, LOCKDEP_NOW_UNRELIABLE);
- 	return 0;
- #else
-+	pr_err("%s: %s: cannot force load: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
-+	       mod->name, reason);
- 	return -ENOEXEC;
- #endif
- }
+Passing info->name (or struct load_info) to try_to_force_load() would avoid
+dereferencing mod->name before layout compatibility is confirmed.
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_68ADAC1A8AF=
+57B58C6B1DB0829C072638209@qq.com?part=3D1
