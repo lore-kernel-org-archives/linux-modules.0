@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897916;
-	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
-	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
-	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
-	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
-	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
+	t=1796908151;
+	b=hjxXUPPGQbKyWE9Q5y2mfYnsf2SL0jjC96NUMslyHMzlEsl52Fquo+HzNGHw2ZyswAfc
+	 kfVR5Iq8uIfy89Cq9BRzCplg3R1Q/yYoTmrCN8QXNuab5yWQDNz2LCPqDDSfDsDzZz8b5
+	 gxbKHz6XWK7nFUc2eHsL32gpRbKAbEH3fvw27A3g551MaMoOxOlRkwoXZblnXNx6x2SXt
+	 P7mDtjCq+5Tubs/F3vjXvwo6wpdsvOpOSLRr/odgmWVlChg7gc7n9Ymv2atOHqFypfQ60
+	 LqccOZCHUnJ47Z2hGthQdPQRdJjpzDICWIms3WHKWKi606BcOUoqqWjfnSyeDnm1tsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
-	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
-	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
-	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
-	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908151;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/hFoyh1HQCRNz3DAl9aAvNyWasmbu5W+W4Z0dly0c+c=;
+	b=hBU0HqS2XrQtMk8yrbvm//KqNoCvsHBb0gLQmFrdHmOeCaTbDyIic5S04Ji/I5uUKALh
+	 pKxm6QCzcsqNYS1MjBFm/O9P1/idFpWR8i48jcAeybfc9v/btK/X8+bLoXRc/l+KWuBbH
+	 6eA3jD3vkzqfidOFjvNhY89hauOdqmOh4xrAZ9eqZjf14gXo/faUe0ep9cC5P3olr/bOH
+	 1MHuLndiSYLBgn16fdZfkcxqSiEKWqg40cgDyEepRWzPN78x+Zxpje8+yvaGuQDC4ZDyP
+	 VQExRpWdOEbIrgZbPZPlV2Wqu5Ntoq8M7QaWzZp++2mDq/fFRPI5PENUvAEKtMcYpRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v4kC44wC;
+	arc=none smtp.remote-ip=203.205.221.202
+Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
-	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E394606A31A;
+	Thu, 10 Dec 2026 13:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E394606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
-	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897916;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
-	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
-	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
-	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
-	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
-	 nI0YkPnXwvFkg==
-Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:26 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v4kC44wC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796908140; bh=/hFoyh1HQCRNz3DAl9aAvNyWasmbu5W+W4Z0dly0c+c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=v4kC44wCuIidUsSptpjX2OfGK8Rk1Nce6y6B2F2dBosuFrDL/3mMnc9KR8toKGCIU
+	 NK1x8Far1rLt/DAoCyYX69tha/Oua5i9UHbL1M5xXv0lznkeqRrWAKSRpP1kN4oO/H
+	 l7xBq6nLLyt3kGX9WBnczFtXaWiJnT+cKDH2MoRU=
+Received: from localhost.localdomain ([116.128.244.169])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 239A785F; Thu, 10 Dec 2026 21:08:57 +0800
+X-QQ-mid: xmsmtpt1796908137tx185a81x
+Message-ID: <tencent_D339D72978C00AB4F8B68763BCBBCD9A0205@qq.com>
+X-QQ-XMAILINFO: MzNwb/pqyJTk0IKgzN+sjRl5fWBpqbzhIbB19QbbUmT/Z25vETr6ns6Ni8N0a6
+	 nO+0NtlKQXlr+8Xnd5P6r4+B1mi1xfuuS5KJbe34mC6tJu0U3keZj5VIOYt+FFscBWURlq5VByLD
+	 H0V4k7dO1rj9lnjdMrW/tZaO+wcX4ZfhIIo7a8FCNWPKMw1NkYGloQoQMhw14h3BnynPTchSYD1P
+	 ET0Vl8RMEgNdimlQt6xHxWdDQIEblHQ6nvKudAjRwlDLp8LRMAxmsmh+id6+/C5xPGx755H7n2jt
+	 jknRoGySV8eZTmKEUkuuL3vEBzJkoTcySPuoqvgLSU88EIeUSuGXBk0fAu0+WkhWteLJfwEAksh8
+	 40HQwsoOGpjFmSU5woo1rnJVAy2vF83AI+bFha+VmejsYgnXrH/hwsJIguWF7bK8D3uNZ20u4/mQ
+	 M3vq4IeiNldaFTa7B8UboV4La5BEg94Bddvbs6q2x28HfJWaClk2LcxlCBnxt/zF20UqWNcaQROz
+	 y3NQ6XyLCCaUtAu5uuRIr4bHccChXmH6IE4nn53IWxNqM7ndQ4CUsdH//Bo0/OwTIPkaNzvXw4J2
+	 dY6FbJqQwZetfWfb4WNPoS84kpvC03t/VurIyHJcv9sgeQLDvHjM6KL7hOu2WIpvRh0DTZmgfYfn
+	 r0l0udT/7m0/FVYcm3qI2vvd1RvpN+xbpetvmRw8yZg7nJGEGk3ihSU2J8akCbHDvr6uo0gBnBso
+	 /Cc8xqsbpo8oBUmP0O444Dio6tWeAyjtqVmC3omHLdOB6W9S4mWDNVEbp047NoWOyoxPh/pu5WsH
+	 kM8LQPPfDIOcFvNZ0aXo66h8qzD7DKIucpSumrCAOfOidZM24U6ED7mUBAx9OfyfRvyso7Yx4YaG
+	 s4YqXGXJgRF83+ZBenCHwApK4NRuJnXtvvhCt6cDXoQYc/j5CdGfvkih8eadWlrysDlUJs/xgNFG
+	 /VyWz6EW5DHrOujX2iYHAbMRdhdXu6c/6zruAdnmA3HDrFiA0GjgxFn3qUai6ejvi5t5Eru1IYHj
+	 gsOyLrTdD4gWitkODB60lTQiYdGyyx/1GjJ1d+HtCgNAfgbabvEQdqqMG7d9M=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Chao Huang <958028483@qq.com>
+To: mcgrof@kernel.org,
+	petr.pavlu@suse.com,
+	da.gomez@kernel.org,
+	samitolvanen@google.com,
+	atomlin@atomlin.com
+Cc: bradley.morgan@linux.dev,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	huangchao@kylinos.cn
+Subject: [PATCH v3 0/2] module: report why forced module loading is rejected
+Date: Thu, 10 Dec 2026 21:08:52 +0800
+X-OQ-MSGID: <20261210130854.848816-1-958028483@qq.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <sashiko-outbox-260323@kernel.org>
+References: <sashiko-outbox-260323@kernel.org>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -51,83 +85,89 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
- <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
- <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
->>> Let's put the VARs into .BTF.inline instead.
->>
->> two different data sets for two different use cases, is it really a
->> good idea to lump them together? I'm trying to understand what's the
->> really disadvantage to separate vmlinux.global set of BTFs, and I
->> don't see much. why not?
-> 
-> In my mind BTF for inline and for globals is for user space debuggers
-> or in case of inline for libbpf re: Jiri's series.
-> 
-> The kernel doesn't use them.
-> So I don't buy size concern of combining two together.
-> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
-> 
-> Also if we start forking such inline vs global now it won't scale.
-> resolve_btfid, sysfs, build system even packaing would need
-> to be aware of such things.
-> Then CI test matrix and kconfig multipliers
-> I'd rather rename vmlinux.inline to .extra of whatever name
-> and keep adding all future things to it.
-> 
+From: Chao Huang <huangchao@kylinos.cn>
 
-That works for me; probably best to do it soon before tooling
-starts to make use of it with current name. We'd need to do it
-for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
->>> Also drop DATASECs. kallsyms has the addresses.
->>> Without the offsets there is nothing to dedup, nothing overlaps, and
->>> kallsyms can stay where it is.
->>
->> for static globals name is not unique, so having offset/address would
->> allow to disambiguate them, no?
-> 
-> idead of encoding file/CU in BTF makes sense to me.
-> 
-> I mainly didn't like datasec because of dedup special cases.
-> If you feel dedup concerns are overblown, then sure.
-> 
-> but vmlinux.global, vmlinux.macros (I'd love if we could store
-> #defines into BTF somehow), and all other future BTF extensions
-> for debugging and for userspace should go into one.
+When CONFIG_MODULE_FORCE_LOAD is disabled, forced module loading fails with
+-ENOEXEC and no explanation in the kernel log. This series adds a diagnostic
+that includes the module name, the supplied reason and the disabled option.
 
-macros would be great; especially great would be if we could
-convert numeric strings into numeric enum values and get CO-RE 
-support (as we have done manually in many cases).
+Patch 1 passes load_info alongside the module argument so diagnostics use
+info->name. The module argument remains the target for forced-load tainting.
+Patch 2 adds the rejection diagnostic using that interface.
+
+Changes in v3:
+- Split the series into two patches: pass load_info to try_to_force_load()
+  first, then add the forced-load rejection diagnostic.
+- Pass load_info alongside the module argument at all call sites and use
+  info->name in the helper's diagnostics.
+- Carry Bradley Morgan's and Aaron Tomlin's Reviewed-by tags on patch 2.
+- Build and test the four core loading cases with
+  CONFIG_MODULE_FORCE_LOAD=y/n under vng.
+
+Changes in v2:
+- Add "cannot force load" to the error message, as suggested by Aaron
+  Tomlin, to explain why CONFIG_MODULE_FORCE_LOAD is relevant.
+- Carry Bradley Morgan's Reviewed-by and add Aaron Tomlin's Reviewed-by.
+- Rebuild and rerun the four normal/force-flag loading cases under vng.
+
+v1:
+- Add a diagnostic to try_to_force_load() when CONFIG_MODULE_FORCE_LOAD
+  is disabled, reporting the module name, supplied reason and disabled
+  configuration option before returning -ENOEXEC.
+- Verify normal load/unload and MODULE_INIT_IGNORE_MODVERSIONS,
+  MODULE_INIT_IGNORE_VERMAGIC, and both flags under vng.
+
+Previous versions:
+v2:
+https://lore.kernel.org/r/tencent_68ADAC1A8AF57B58C6B1DB0829C072638209@qq.com/
+v1:
+https://lore.kernel.org/r/tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com/
+
+Related report:
+https://lore.kernel.org/linux-modules/sashiko-outbox-260323@kernel.org/
+
+Testing:
+- Built patch 1's main.o and version.o with CONFIG_MODULE_FORCE_LOAD=y/n.
+- Built x86_64 bzImage and modules for the complete series with
+  CONFIG_MODVERSIONS=y and CONFIG_MODULE_FORCE_LOAD=y/n, without warnings.
+- Booted each kernel with:
+
+    vng --run out/arch/x86/boot/bzImage \
+        --cpus 2 --memory 2G --disable-microvm --verbose
+
+  Automated probes ran as root via --exec inside the guest.
+- Test the following four cases with each configuration:
+  1. Normal module loading and unloading.
+  2. finit_module() with MODULE_INIT_IGNORE_MODVERSIONS.
+  3. finit_module() with MODULE_INIT_IGNORE_VERMAGIC.
+  4. finit_module() with both flags.
+  Normal loading and unloading succeeded with both configurations. With
+  forced loading disabled, the three force-flag cases returned ENOEXEC,
+  logged the expected reason and set no forced-load taint. With forced
+  loading enabled, they loaded successfully and set the module's F taint
+  and the kernel's TAINT_FORCED_MODULE flag.
+- Built the kernel and test module with different RANDSTRUCT seeds. Both
+  struct module layouts were 0x3c0 bytes, with name at offsets 0x2c0 and
+  0x138, respectively. Since the RANDSTRUCT hash is part of vermagic,
+  changed only that hash in the test module to reach the modversions check
+  with MODULE_INIT_IGNORE_MODVERSIONS. Loading returned ENOEXEC and logged
+  the module_layout rejection using the .modinfo name, without an Oops or
+  forced-load taint.
+- git diff --check and strict checkpatch passed.
+
+Chao Huang (2):
+  module: pass load_info to try_to_force_load
+  module: report why forced module loading is rejected
+
+ kernel/module/internal.h |  3 ++-
+ kernel/module/main.c     | 16 ++++++++++------
+ kernel/module/version.c  |  2 +-
+ 3 files changed, 13 insertions(+), 8 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.25.1
+
