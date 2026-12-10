@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935113;
-	b=SGHJzR5/co0Hy+wyrbdc1/ofGfKoj0ko9xmWMIBIQWN8QvS10a4Pr949KqukKi3A/4so
-	 vjwWJxOqecpZciH4BCKIUTNkdHTABkQXDDKsFyucLC+qNphdfIMv05sOrFo3xvNBnwlS4
-	 CQqiIBBixButMk+v/hSRubvNE1bg/FKXkPYRdPgRbO1/oYflxeazqLfWoNGU9cv+w+a5g
-	 Ihuv2qbDndYzVWUvrdaNRoSpM7BYBUzBjU7db2RGtRSH1N7cXjuCOeOANNMFZhOS+LSlq
-	 bAKuCcRvKnCpDvRnIeAXwxW/2EiCho85ZhzaNGeIa9a9CYMU1/bEgKn7uzCMAS6Ka0g==
+	t=1796935534;
+	b=wRE7sKHT902BRNjEH0HjDZ0wmXBLWOyKAxcX8IDfMGdy3JT9qtx6nxvZ3A5H+P3CrMAc
+	 00BeVvOuheNFy/29dExUKFqW/5ftgUcDjTKl2+F4DEILcIt4zqyB3OEKa1SSmOEtqIyT7
+	 OaPw0XjQcwglKjLOTpNgbfJYVtJIhOm049h1ZS7kBP9OR1al2xufZDTgxrdnz7BOBBExY
+	 LLxtT+wGck3ADUEBn2+itMr8/AOxRtvrIPHXw77Tu17uFDvJn2hZ7mLhofkdxHsCsj2B9
+	 QuEXSjgHwxJDjr00Xi4jW1rCFmVNI7r0dn/rInw4u/3cxSkSTjtPj+Aa8gc2p7kvBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935113;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R/+2DUZyV39utBIq8qlKcoXxifDkBE/b9hQXoYf2brg=;
-	b=4GuhrRR3mgmVuP2VFR3Wvo8bWZlpchelY13HJjgd4FSh0SinLqUaan9J4HRFN4yFmw+Q
-	 7mclVSSWjyfcsZ9pHqeZ1ueuR5QI2xinBaH4sQjqePbzzdE9i2pzDAZUDwbdsvVtmMU0l
-	 ZmKEd3/OTVLqtvkIR+LXR4kiFLNQ4oFNZYeCFJwrPeL9/lJmTcBvG8S1CKWAhbdpiLLLR
-	 KXzP8tyg16mSViyQ/UHmwcPiKi4gRIoP6awoFzSM/ABidY2Tohcfk9sg7t/OLmwWXLcyj
-	 S3ae3DAdn6NYj9T+04VUuQbA/uirN2jJdV7bFVZniRffGrKtj+W6Zpd85SMaw/qjF1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935534;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z7OQsP2nTGtPB0YeQuzOvrlu6UvkW+y70JOQyuKBT70=;
+	b=zDnLBoOGuYO/U1mbezWcVDZL3kBoMrqNmrYncvsUaBN2kBktR28BBDXfqCBiOBUUgTKe
+	 qaPurbfc58lOLgtO2Stsy6YT99Ym7gwno/swS16QdoFlzubruZV8W8SP1wEELMaS+8yd6
+	 FHfeWrcFf401dpOey6+dGPyOfZZ02NymjvKTG9KGSAVozmf4YWJnn9QIUNi/qZHuuFwEE
+	 2LHRyDYbTj9vQ4quFgyGMeLzIxCbvcTJPabArwgSF4HhauLgIAvMdNlHo8FkVoGQxL/lj
+	 jiJJM76SwfCeeCUQ8HxG5b3Aq8wvt7nkq5TObj0JDZN7V1C258t+NVTreY1Qoy7GbZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BnSfNi/6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.46
+Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F98606A31A;
-	Thu, 10 Dec 2026 20:38:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnSfNi/6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808A41F00936;
-	Thu, 10 Dec 2026 20:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935113;
-	bh=R/+2DUZyV39utBIq8qlKcoXxifDkBE/b9hQXoYf2brg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BnSfNi/6b6P2AeuModfDWB1dz92N0zHUTzPaqFm8OKLNlwOwDTBTAvknOgxYxO0VM
-	 sdnMF2CPxGLDBUPcWmMWYHxqeGOCZdG6Pp/4V5Fa9ex9Zl07ZFC1lRQ66BIRAm81AN
-	 eekzYloQDsHRr/ZdypW40hUsYWTl6Tj6CoTlwGa/GpdiBJin265A3xs+CAxRYelcLC
-	 +Ys/yrMcrpN0Mv1lnZKL+doch7b0wOng4LSGItw5kyYT+AbtlnbabQontCNNQHdakE
-	 shUs0HfwsyfGYrzz5OfEaWtKn7u2ECGE5oASg0iLPXotVQBK99in3QCTOrdMh682yT
-	 Zs3WRfsIWa/ww==
-Date: Thu, 10 Dec 2026 20:38:31 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <20261210203831.GA1957487@google.com>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210183100.GA1623288@google.com>
- <axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7698606A32E;
+	Thu, 10 Dec 2026 20:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7698606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jll780C5HzpTr0;
+	Fri, 11 Dec 2026 04:44:20 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id 1ABFB40009;
+	Fri, 11 Dec 2026 04:45:24 +0800 (CST)
+Received: from [10.81.204.128] (unknown [10.81.204.128])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0D2lGRLDxtrXi4MAA--.5795S2;
+	Thu, 10 Dec 2026 21:45:23 +0100 (CET)
+Message-ID: <7ef62a73-f365-4e8a-a626-54d59dd3f530@huaweicloud.com>
+Date: Thu, 10 Dec 2026 21:44:56 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -72,109 +51,86 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+To: Christoph Hellwig <hch@lst.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, viro@zeniv.linux.org.uk,
+ brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com,
+ da.gomez@kernel.org, samitolvanen@google.com, atomlin@atomlin.com,
+ akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+ jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+ omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+ linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, zohar@linux.ibm.com,
+ dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+ linux-integrity@vger.kernel.org, pbrobinson@gmail.com, zbyszek@in.waw.pl,
+ mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+ dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+ petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+ linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210144535.GA6070@lst.de>
+Content-Language: en-US
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261210144535.GA6070@lst.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:2hC2B0D2lGRLDxtrXi4MAA--.5795S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Kw4DXw1UAw1xCrykZrb_yoW8XrWDpF
+	WfKr1rJw4Dtr40yan7Aa18ta1YgwsayrWaqF95JrySywn8urn2yr1xZrW29asrCr4kGa1j
+	g3WrXr1UKayqyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUVZ2-UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAJDWsaHnx1iQABsr
 
-On Thu, Dec 10, 2026 at 10:45:14AM -0800, Saurabh Singh Sengar wrote:
-> On Thu, Dec 10, 2026 at 06:31:00PM +0000, Eric Biggers wrote:
-> > On Thu, Dec 10, 2026 at 08:38:07AM -0800, Saurabh Sengar wrote:
-> > > The CRC and crypto library initcalls enable static keys and update
-> > > static calls according to the CPU features. As subsys_initcall()s they
-> > > run after the secondary CPUs are up, and on x86 each of these updates
-> > > does up to three broadcast IPIs to synchronize all CPUs.
-> > > 
-> > > On a 640 vCPU Hyper-V guest (AMD EPYC 9965) that is about 170
-> > > broadcasts, and the library initcalls take about 250ms in total:
-> > > 
-> > >   sha256_mod_init()        41ms
-> > >   sha1_mod_init()          37ms
-> > >   sha512_mod_init()        35ms
-> > >   crc32_mod_init()         24ms
-> > >   crc64_mod_init()         24ms
-> > >   aes_mod_init()           21ms
-> > >   chacha_mod_init()        18ms
-> > >   gf128hash_mod_init()     17ms
-> > >   crc_t10dif_mod_init()    12ms
-> > >   poly1305_mod_init()      12ms
-> > >   blake2s_mod_init()        9ms
-> > > 
-> > > On x86 the boot CPU's features are known once arch_cpu_finalize_init()
-> > > has run, and the alternatives are already applied based on them before
-> > > the secondary CPUs are started. So these initcalls can also run before
-> > > SMP bringup, when code patching only has to synchronize the boot CPU.
-> > > The x86 perf code already updates static calls from an early_initcall().
-> > > 
-> > > Add cpu_feature_initcall(), which is an early_initcall() if the
-> > > architecture selects ARCH_HAS_EARLY_CPU_FEATURES, and a
-> > > subsys_initcall() otherwise. So nothing changes for modules or for
-> > > other architectures. Select it on x86 and use it for the lib/crypto
-> > > and lib/crc initcalls that select optimized code. The ML-DSA initcall
-> > > only runs the FIPS self-test, so it stays a subsys_initcall(). The
-> > > libgf128hash initcall still runs before the libaes one, as libaes
-> > > expects.
-> > > 
-> > > With this change the library initcalls take less than 2ms, and all
-> > > initcalls are done 263ms earlier.
-> > > 
-> > > Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
-> > > ---
-> > > On x86 this selects the code from the boot CPU's features, rather than
-> > > from the features common to all CPUs up at boot. I don't think that
-> > > matters: the alternatives are already applied from the boot CPU's
-> > > features, the secondary CPUs set XCR0 from them, and a CPU brought
-> > > online after these initcalls was never checked either. But please let
-> > > me know if CPUs with fewer features than the boot CPU are meant to be
-> > > supported.
-> > > 
-> > > My patch to batch the static call text pokes on x86 [1] gets all
-> > > initcalls done about 108ms earlier here on its own. With this patch
-> > > applied it makes no measurable difference on this guest (3435ms vs
-> > > 3440ms, mean of five boots each), though it may still help elsewhere.
-> > > 
-> > > [1] https://lore.kernel.org/r/20261209183846.1067377-2-ssengar@linux.microsoft.com
-> > 
-> > I agree with the premise of making these run earlier.  However, this
-> > patch overlooks that most the crypto and CRC code uses kernel-mode FPU
-> > sections, which need to be considered as well.
-> > 
-> > In most kernels the requirement is just that the code functions
-> > correctly: either irq_fpu_usable() needs to return false, or it needs to
-> > return true and kernel-mode FPU needs to work as expected.
-> > 
-> > However, the FIPS self-tests are in these initcalls too (for certain
-> > algorithms like aes, sha256, sha512).  For kernels booted with fips=1,
-> > kernel-mode FPU does need to be usable in the initcall, as the optimized
-> > code is supposed to be what is tested.
-> > 
-> > Anyway, I'll look at the details of this patch and whether there's any
-> > interaction with the FPU initialization code.  Just it seems this was
-> > not considered at all yet.
-> > 
-> > - Eric
+On 12/10/2026 3:45 PM, Christoph Hellwig wrote:
+> On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+>> It would have been great to build all the required parsers into the
+>> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+>> why I left the rpm parser [2] out, and allowed it to be loaded from a
+>> separate kernel module, so that Linux distributions can keep their existing
+>> RPM headers.
 > 
-> 
-> Thanks, I should have covered this in the changelog.
-> 
-> I boot tested an earlier version of this patch with fips=1 on the same
-> guest, and it came up without any warnings or panics. 
-> 
-> Here's my undersatnding:
-> On x86, arch_cpu_finalize_init() calls fpu__init_system() and
-> fpu__init_cpu() from start_kernel(), and fpu__init_cpu() sets
-> kernel_fpu_allowed on the boot CPU. So kernel-mode FPU is already set
-> up before do_pre_smp_initcalls() runs.
-> 
-> Please let me know if you want me to run more tests.
+> Adding in-tree hooks for out of tree modules is an instant NAK.
+> Don't do that.
 
-It should be safe, but the help text for ARCH_HAS_EARLY_CPU_FEATURES
-should clearly document the preconditions for selecting it.  Currently
-it only mentions the CPU features.  It should also mention:
+When I introduced the parser framework, I did have the rpm parser in 
+mind, because giving appraisal access to the signed file checksums that 
+Linux distributions already ship, at no cost for the vendors, seems to 
+me a very compelling argument (I know what it takes to inject a digest 
+list with the native kernel format in each RPM, because I did it, and 
+believe me, it is not nice).
 
-  1. Kernel-mode FPU/SIMD must already be initialized and usable on the
-     boot CPU before early_initcall()s run.
+I didn't think of the parser framework as an exception, since 
+filesystems work the same way: parsers call 
+digest_cache_register_parser() from their module init function, as 
+filesystems call register_filesystem().
 
-  2. Secondary CPUs must safely report kernel-mode FPU/SIMD as unusable
-     until their FPU/SIMD unit is initialized during SMP bringup.
+The first user of the framework is the in-tree TLV parser (patch 10). An 
+additional benefit of the framework is that in-tree parsers can be 
+selected individually and built as kernel modules. So, I could submit 
+the rpm parser for inclusion, and whoever does not want it can simply 
+not select it. Or, if the problem really cannot be solved, I'm fine with 
+leaving it aside for now.
 
-- Eric
+Thanks
+
+Roberto
+
