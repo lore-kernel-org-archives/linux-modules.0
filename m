@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908729;
-	b=ZO3kTUHm8+8zr99bF2q3Rtp3OOwsgnDx3kOrFhLLNfkXe9orMa5WFjoZi96x7Q5Z+vPx
-	 3kn/PnmYeOjlIzcxn2WudeE4k4JkRYcv+lHWPmc0gBPs0LzuafNuCopEEufdlmSoyqFdi
-	 xivUJ5goOdE6x/XN8kq+0pQhZl6W9bx211EQMCe4caLiQaK/xZ4DaJXxHa08JwVwquvGV
-	 0rtLnrW9Y+Y+Fs4nQC9/ByGjOaVSKKOtNN5oIIO+LlqmxnbXLf9I8ujd//Q/O8tGtMFN+
-	 cLgYq/BiuRMiXRsd6GktMr8LYNVniBkbL7NCwl537BV6gHGu8kCP00zkAJx6RyBCeZw==
+	t=1796913942;
+	b=Z+2YSXhoJBObuTdFeKZ3Kkgu6qfW2emIfEsGpytbNcOwF0/jp087RhpzG8llkpIfXKMy
+	 8Iryg0vFAG4SHJVUIABcdt4qybDVeWzkO69P0L5Jf3g4M2rEbNvvUDFDZ+SzzNSxjXTA+
+	 YC/yDh9dv0XoKNItxBuO56nIByMnRj5wY/KV6dTWuSMzkxATESyEZMaKFB1UajVPAWHXB
+	 12/B0vdDGMfnVtGAJiYmLNR09csfCwvRq+sIgCSPd8KuH9eVjtMflHtHFfAOZeNHcQA7I
+	 0AYLL5JwEnzY6WfzLpkEHQ76/94ZgeKxp46N9/3odAwXtSDtTyeiDXGHegdJ+8bZkxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908729;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AkC8QEqAK8oePy9NXYIWBeG32zVfweiFetuL7ymY9s8=;
-	b=0OD0jNHIXGfzkqWywrcbO8UIffyTCHM3MpFBk61SYFyyqIjBS6q3v1DP5wJ79ntZbFrN
-	 TkQb7LSQdJ9DwFtcaYqwC98HL9ZLt+EonxzCyzYhjAyEfmVerTeGr7THM3JLHKFLpUmqD
-	 h/0QMTaqFPBkO3lUAMVfCsOyhNoIfRONhpIkz/ma1Njdx46SI+Y6BtX3UkC4Izip8Ykwn
-	 g8rwRMIkU9Geh7ze+L/nVyJW/bKf4W/9NRlVeqKbJiSyYqGTB/ZGaZ7lLoEriuGL07ogF
-	 Jzk6plWXu82looN1AkklrerCiG2VDcEDIaGZrYhrc6Rz3rOrd6iOXzHe14lUz6KcQwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913942;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=WAmaXBYwk1dWD8VYxJnsTNPocb+9gSX7aEnBamzuti0=;
+	b=FqlF6yKAzXZLWXp+DTa3HtutaUS8LPm8WUzsErWPB5GIyHtrCKYZ0ab7r4DEkW3haliW
+	 DKhchFvDjEJykSPwLbf8RMhu9nJWdao2bFuVUd7DbwiO6I8tMXmCZ29slm7lsNqWXYmKz
+	 QGZ4uCb21RyoVK8rUD7w8JwZlnB0buGWXmMPmgxylcw8y5wq9jszz7941BdnuYyAlsrMP
+	 1hfPSpD6pMTdkgj5c9eseU8cuRmSLCpEd9oyL+HDoda3iCB6W3bkPloUqWNXbijLIwU6/
+	 Aqz+5L5wDpKVR5e7U0WCZgbOWauLnoQYuUTSHhb5GMciKR1geB5cg+mkwz9+YN+W3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWaNAyIy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE46606A329
-	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 13:18:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWaNAyIy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12FB1F0092B;
-	Thu, 10 Dec 2026 13:18:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908728;
-	bh=AkC8QEqAK8oePy9NXYIWBeG32zVfweiFetuL7ymY9s8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gWaNAyIykcV98zmS2U9a69tUffGMQAS9ItFVIstSXAiD6Gy9nlMvRVCiK9EAeAQwW
-	 04Q9OZkFRg11rwKl66iNHsTUYvJKssletJcabllXAIqjt6x7m0MwIbX0E8PR6aSek6
-	 jKW8TBISSHIA+ApO9gHJFZeCpN5E4IblIVLR22OSWR279g2wltjxap5svt0tpbcySi
-	 zDMx51A6+WBxN1miFytMt4kBnDRZZoCZkefGSuuLSOJT5Fszo7ZjjcmyYYfN4oVJzI
-	 WuFKuuSBo4Ky+l6wCEiVXhTr8aQiHUP7zMnNcz3A9MbhZ4pNsa9UnZ9bsPTYcDB48N
-	 Fo4OJXYaP1unw==
-Message-ID: <sashiko-outbox-261135@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] module: pass load_info to try_to_force_load
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chao Huang" <958028483@qq.com>
-Cc: linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <tencent_C95831172BF4708FAFB5B15064E46605DB0A@qq.com>
-References: <sashiko-outbox-260323@kernel.org>
- <20261210130854.848816-1-958028483@qq.com>
- <tencent_C95831172BF4708FAFB5B15064E46605DB0A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79897606A31A;
+	Thu, 10 Dec 2026 14:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79897606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id AC8CA68D0D; Thu, 10 Dec 2026 15:45:35 +0100 (CET)
+Date: Thu, 10 Dec 2026 15:45:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210144535.GA6070@lst.de>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com> <20261209030904.GC2380@sol> <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,37 +65,18 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:18:47 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] module: missing Fixes trailer for struct module randstruct fix
---
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is 
+> why I left the rpm parser [2] out, and allowed it to be loaded from a 
+> separate kernel module, so that Linux distributions can keep their existing 
+> RPM headers.
 
-commit e429efddac4c97c77d363e3798ffbae6e3e68e28
-Author: Chao Huang <huangchao@kylinos.cn>
+Adding in-tree hooks for out of tree modules is an instant NAK.
+Don't do that.
 
-> module: pass load_info to try_to_force_load
->
-> try_to_force_load() can be called while checking module_layout, before
-> the module's struct module layout has been validated. Reading mod->name
-> at that point may use an incorrect field offset when the module was built
-> with a different randomized layout.
->
-> Pass struct load_info to try_to_force_load() and use info->name in the
-> forced-load warning. Update the callers to pass the loading context
-> through to the helper while preserving the existing taint handling.
->
-> Link: https://lore.kernel.org/linux-modules/sashiko-outbox-260323@kernel.=
-org/
-> Signed-off-by: Chao Huang <huangchao@kylinos.cn>
-
-[Severity: Low]
-This fixes reading mod->name before struct module layout validation when
-the struct layout is randomized.  Should this include:
-
-  Fixes: 3859a271a003 ("randstruct: Mark various structs for randomization")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_C95831172BF=
-4708FAFB5B15064E46605DB0A@qq.com?part=3D1
