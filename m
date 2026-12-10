@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879649;
-	b=GWrg2DqSmCYv6E5/+VE3Y7qZZMunEzabhUrSfqqQ1oms57h1G9OsWqp3+DPghRAuQT3w
-	 +esRc/0brP/zeYCRIy776DruHgVWcSvcVC3BCVo+q2mE8YH2X8PYabGz6JXgvpT/mMuMo
-	 s59CpMT7WxGBh45d0+5EEzkzTIUuCXrnZXlgfKZZiBGZ4E7pt+QbgGEM/1XCxEVYUDcRl
-	 eDJH6GY17sMCOg+OQxUVTYPByS8Rvya3atWTj6ZUPJa0J3429Ya7IBMmH6brltXt4cuO7
-	 L2KT8MjV7FpNnb4CFsSv5ti/0++Y8af6aMRf1AVWfqFylk+fAYPM2jo7zMd3Z41Q/KQ==
+	t=1796881787;
+	b=VfBNEaPCUc8xMyQ+uuh3ES1eCMCjuuzFSMS4w9GZm8+Y/i4OhhADS3K7FRWHjqLmhAIU
+	 EpfY0qgrOFXYutNh5A1zbg9bkEL6L2err+vv7FOHvZlgYCkIlo+d7lfuBXBwjpks7WFwM
+	 wIUuEuuLMaA7MRgvKzBSuioXMN35KlbSVlo9nSn5aYE37gMGCqsyGm/mAOPnyZHRRnEhb
+	 Vwh1ZlDHULt84+mLKrjMKZcI3svMmQVcEKlX75igZbW6jVUatrv/kshfLY6PVPmf3gciI
+	 0WXf4n0Wpl4BMlzDR4Pus4IW7hA822J0QrswuY+NY/8bWBVdBebkHoNNo1JTltvQIzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879649;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3q9PMl7xsaSzXWcQ0OWiq9H+IJViTdw8RUoyrNBpGyg=;
-	b=uyS/eh62yERNiUOEAVmPnPd0E9puLO+NjuvyGWZdoMV6adYKsIeNar278W+rI4VWcosy
-	 QZ2Hmppyo8iPy0AyPs2HOYK8ulhqKFxER3NbWuje+BoD4ZaMM4ZoY5JBTbgse8pZOLiF0
-	 gI7MOVWyRhY61dN+Lymg8Bpkxocce6Crh4Br/n/EIdROo5TVhPgKTE6ZdldOuhChBHzn4
-	 BWeK2vmsgBoRKtGN7YrOOuVNav+LucKbH4rpsZ1CaQBIRtEgdoITBAstqadNBUpO1c7jc
-	 21rYwlx1gZ90IEiBbl9A3r9VAJAfMBSqhX0wjqnuIzipOBAeM8SF50b8S/aK2p2Fq9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881787;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zxUWyYxYr2e+mkzAi3WUW/+0vc7WiArQWq/G+yLzQNU=;
+	b=1MGADmyrAsJuOf7gSX20pNqv4zsEHIfYT7IxzqUiRE+8Yj+5wpwlcZhNtJ+49kS8mkNq
+	 EOL9+oOkZF+pKDWHRY7wKY0oZ8o3wQkOjSCbkWmPPhiK+ftKt0lOhMhegc1f54vwhxCjZ
+	 vy9PaQm7BB7CatVCPMqADd2HTllXdfAsX2KIDRW2vHF3aqNA0drapw/PT6u+dacLMJWrx
+	 8na+g4gGaPYh/CTDnpPCsw2Lpesg5gdzJfGozNV9cbizVebRtO5xQa8wdSYrcO1C9WhVE
+	 PrLVQ3gC0pDJXmM83PjQGXGr1BMP6N3vUv2R3E5kgqetgF2k6U62hjVq9i2rBuWzSkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=AZtaPOtD;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=YQC22lK3;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SYhyozul;
+	arc=none smtp.remote-ip=203.205.221.192
+Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F6F606A31A
-	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 05:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F6F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCAC606A31A;
+	Thu, 10 Dec 2026 05:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCAC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=AZtaPOtD;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=YQC22lK3
-DKIM-Signature: a=rsa-sha256; b=AZtaPOtDqEQp484s3HaIFu2X63Ht1l9GMeqUQrXBkFjQaEY4ZBBLhh0FJfJ5tqY40dKpp8MjACq0QG/3daceQvdGpU2MdOtyoLTu0NaFejX2sDGWJI9DEJ7CSft0x0rPVgpdMnfX+K07PaapYF6pLi2Wpfumvivv6jLI/f36qPSFWCSexW6gWIgJPSheAMU01HOVt8Zo9jH+THlouaMISs4RCEI6ODsjyXy4Vk0D1i9HrGeMo+3OdJJ+TU7kRd+mTltIDYu9oPcMk2leKp/9qw1DCG438MmqgpDp35U5TEHEvPtD7V0YbGBL4Dgx+NXNFHDw4iZdCFB9Ow6D2M+3GQ==; s=purelymail1; d=atomlin.com; v=1; bh=Y7wbsGb6KM2hJhP/gCTS6lqepoa+HQ/K3j3QyP0kI58=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=YQC22lK3L9l0sGi6h8F1KFYICFnKZgtywy7Xe69hCwrJ3XzEETXkEwSyjeoxmV5YQcXL1jGkvZ4fvZLgelmMjJXA9iU/DGQwIkKZnHwjPVQimzUsfSvcjVMemaNGPKWmXAs5CSoZLLjKmeLpqBz8d6h873a25nJIZoytgp9CDijzjNg9xZWFC2tD9Ovd8eYgv6jBsqMcESwhPoL7SkOnueK7kr4WRkn80oNTERCLoAMuGE/RvZAKcSfgnvbDj8vJRpcVxZ3dUTSGDMFgH7HfYtGQXPwGpZk7DUDaltP8/VY5iyFeWAZCeNbKUeYgUFkEjU/XWxw9PegFJ9IFUtRMWg==; s=purelymail1; d=purelymail.com; v=1; bh=Y7wbsGb6KM2hJhP/gCTS6lqepoa+HQ/K3j3QyP0kI58=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-modules@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -804237289;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 05:13:57 +0000 (UTC)
-Date: Thu, 10 Dec 2026 00:13:56 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Chao Huang <958028483@qq.com>
-Cc: linux-modules@vger.kernel.org, mcgrof@kernel.org, petr.pavlu@suse.com, 
-	da.gomez@kernel.org, samitolvanen@google.com, linux-kernel@vger.kernel.org, 
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SYhyozul
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796881776; bh=zxUWyYxYr2e+mkzAi3WUW/+0vc7WiArQWq/G+yLzQNU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SYhyozuly1xA6Epk40g2YtWG2q8mR1xnCfTbrurMba7ikjAuLoF1obmZxbzxNEmq/
+	 Xm9NBuRCLXHwGvy+raEDmzMIYgKKfKPZGEntvqeI6ghdy1cQMWb44G9Yl830JKbT2Q
+	 hQHJ+Wa6X4G6iXxlApbO3GlKWFZtftTW2y3n0kUA=
+Received: from localhost.localdomain ([116.128.244.169])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id C6213082; Thu, 10 Dec 2026 13:49:34 +0800
+X-QQ-mid: xmsmtpt1796881774t9nnudaa6
+Message-ID: <tencent_396D17ABF5A48CF7B6D55108E54E07C35B0A@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3Jugi8wEdpbiP1x91nVCGVxYSOGc5bZ5+m7wv6pH8CSBhpf9yaI8l
+	 TWi1R2PMSj3kDuuTri1ZNRbCXIcpwG0jurOZnFWLuuBzkWMwkhYW4QRwGLJdGlnu5YLRVXdEo+O8
+	 fUB8lRbkOo5nEwAa4+0EyOqttSKcELsY1/Pnn/aqlCudoy5S+d1tojo+cNjUJNPkYj6FnyogfrhL
+	 3PIDaZxTeCf6PjwN1zPa5UCdqwoUWWB38+b69uOn4PynB2KulYgwqBYmbcRH8O0zSyKkDimjxgfa
+	 tcam1P8D/s2/qprlSsLuQQSNAOEV99045rgKEfFciS09HOyCuNkffQ5W+ptZBk2rLNVhOHIGrsDv
+	 mlmm+620dh3IKxNOp9AlohDcK0kV/ecLbSMAsxGTSYMyP/R91Ic3aSYQEA+/aLVooF8dc900bNA+
+	 Pty2led3uuTYR/fTQ5/Htwo1ME1q+lW6OqvXDJTQSVRZT00hGK9CRrgRizm0OGTzReNHOSIKphBM
+	 JYsWL4UPoy/8nt/nxSdbDSDT3fdLgOvocQu/eOwHK7hTsJPzkYVbCICt5nkv2IGKCCWPhm7xJBZm
+	 Cok15FNOqXEZ/syCqtkebUvG/M5eUa+UiXvNzB7iGs+8z0MoTqn864IVL8dkzCSui7M+IPRhXFSm
+	 D+LKq6JAuX9C0yqxALeoWk9UNGazOce/uTYF3fEUeiSydnEroJihqUILEUK0Ms2GGmnm26ojdeTg
+	 ddJtCpbLDMkNU2xZKexFd+Tvvx7HaIh71Ur4Wn7AAngOBxaNgqKPSLSVEwOD0g9B1Ap9Pbe3ZfDE
+	 SrqEJijqI1fOAT+0CikQZe0xunWgnM1ItDoYHzeJZV+6Qt4TUzT5ztOqJm2wlWiTxuNR9wEh2f2a
+	 NjnUALoir9GhtEddQYOlpfECjHtKwGP7xlzgKzsCZcPvg7yH0q/B2fO+xIUX6gjD3Z4+XEHvpr+4
+	 7Sx9DzCq8nVPwSwfZT9GaJWy17u+s7U9MNFgdHK+U1BiSUIFMVZoLsT3QdKSSk5GD4FBNo1LnrXl
+	 yYSFMuonz01FhJ9p8H
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Chao Huang <958028483@qq.com>
+To: atomlin@atomlin.com
+Cc: mcgrof@kernel.org,
+	petr.pavlu@suse.com,
+	da.gomez@kernel.org,
+	samitolvanen@google.com,
+	bradley.morgan@linux.dev,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	huangchao@kylinos.cn
 Subject: Re: [PATCH] module: report why forced module loading is rejected
-Message-ID: <djxoyv3j3jro2sxf3ncs7z6rhi6pkg74oruup6z7hhf6ttxcno@g2hiu6r4qzl3>
-References: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
+Date: Thu, 10 Dec 2026 13:49:33 +0800
+X-OQ-MSGID: <20261210054933.186750-1-958028483@qq.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <djxoyv3j3jro2sxf3ncs7z6rhi6pkg74oruup6z7hhf6ttxcno@g2hiu6r4qzl3>
+References: <djxoyv3j3jro2sxf3ncs7z6rhi6pkg74oruup6z7hhf6ttxcno@g2hiu6r4qzl3>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,79 +85,25 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 11:43:17AM +0800, Chao Huang wrote:
-> From: Chao Huang <huangchao@kylinos.cn>
-> 
-> When CONFIG_MODULE_FORCE_LOAD is disabled, try_to_force_load() returns
-> -ENOEXEC without logging why the module was rejected. For example, with
-> CONFIG_MODVERSIONS enabled, finit_module() with
-> MODULE_INIT_IGNORE_MODVERSIONS suppresses the version sections and causes
-> the module_layout version check to take this path. Users only see
-> "Invalid module format" from insmod, without a diagnostic in the kernel
-> log explaining the failure.
-> 
-> Log the module name and the supplied reason, and state that
-> CONFIG_MODULE_FORCE_LOAD is not enabled before returning -ENOEXEC. This
-> also diagnoses the missing vermagic and exported-symbol version paths
-> that use the same helper.
-> 
-> Fixes: 826e4506a0ac ("Make forced module loading optional")
-> Signed-off-by: Chao Huang <huangchao@kylinos.cn>
-> ---
-> Testing: rebuilt the x86_64 bzImage and modules with CONFIG_MODVERSIONS=y
-> and CONFIG_MODULE_FORCE_LOAD disabled, and booted the patched kernel with:
-> 
->   vng --run out/arch/x86/boot/bzImage --cpus 2 --memory 2G \
->       --disable-microvm --verbose
-> 
-> A matching test module loaded and unloaded successfully without flags.
-> finit_module() with MODULE_INIT_IGNORE_MODVERSIONS,
-> MODULE_INIT_IGNORE_VERMAGIC, or both flags failed with ENOEXEC and logged
-> the corresponding reason and disabled configuration option. 
-> 
->  kernel/module/main.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 34e0204ea37c..010b5d69e50c 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-> @@ -1124,6 +1124,8 @@ int try_to_force_load(struct module *mod, const char *reason)
->  	add_taint_module(mod, TAINT_FORCED_MODULE, LOCKDEP_NOW_UNRELIABLE);
->  	return 0;
->  #else
+Hi Aaron,
 
-Hi Chao,
+On Thu, Dec 10, 2026 at 12:13:56AM -0500, Aaron Tomlin wrote:
+> How about:
+>
+>     pr_err("%s: %s: cannot force load: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
+>            mod->name, reason);
+>
+> I think adding "cannot force load" makes it immediately clear why
+> CONFIG_MODULE_FORCE_LOAD is relevant.
 
-Thank you for your suggestion.
+Agreed, that makes the message clearer. I'll update it as suggested
+and send a v2.
 
-> +	pr_err("%s: %s: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
-> +	       mod->name, reason);
->  	return -ENOEXEC;
->  #endif
->  }
+> Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
 
-How about:
+Thanks for the review!
 
-    pr_err("%s: %s: cannot force load: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
-           mod->name, reason);
+Chao
 
-I think adding "cannot force load" makes it immediately clear why
-CONFIG_MODULE_FORCE_LOAD is relevant.
-
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
-
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.25.1
-> 
-> 
-
-Kind regards,
--- 
-Aaron Tomlin
