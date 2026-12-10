@@ -1,121 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922113;
-	b=VwRrPWoij1XquJRaYUYSx7fcvsaDODDvnlNQZ7c/31nWdv0fd+J8FbsWa9/QunaTYtMx
-	 zAG4orGTidGB2nIsY1fynfsY1+zNX+gJV8fBWjsU3OiPcA2bX7GIltqvF9FPlWXzA/V6w
-	 aBqHoGEkIIQspIr342A9S647TR2e+mgo1e6MV692X8lbpSy9/UJk+AgF3t8t1bqdV+9sU
-	 147fYhWj07OfuI2t7d+xJDfAVwfd6n/l2kNcYqLrp3NS8tfEVrkVCXxXo1P5td61USD1t
-	 sb+WlvSarKSMj39DNhFwRnJMG+UXe+oDKGiDNhY706YqN/IQui8k9wQdSvFWDhfgDyA==
+	t=1796922598;
+	b=U9DEHZ3tX6UFFoXEzzGaupCI/pc7CCA+3bEZ/BMBS6/H81Uukrf0WoMqtOBKruxg56qP
+	 VVitfFMWuinmvIbQtXTEjH0jc6T2Rp8MWa/2AXS/yPRZSxZzvVgVf5sAneVwIahqnQQvj
+	 Rwg9SzgkGY/maMygpx6PyXgttun8NHobcypNFgpS+cjd50Xwg4XvPJNk4uvuvpiGytfYW
+	 9uLU7Pj2FncL4B8E7EekZwB3kZYjuP2T+toYgjbOBF18+9l01ibuxpcBzzaNLg54ZRXsc
+	 CE7+/qBMKjbaKFwhK547WeH0m08wMRpluEbQ+q1VF1DJ3XfIPsejtryzFK6JkXSvewQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922113;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=BL1KrhB2UeH44FAfHboGTfpNpQQf34EtBl/73/b4IoE=;
-	b=gDcUNzJofB8LrHn4+K5EgcdvI3z/xTDsFLhPQcdyLz6PQAcYGfKNgX4VVMlvwnmG97iv
-	 8di2AdgBaA+zlQIjoxlPi4egwBEr656y1McnzG/aGBsA1Nag3A78ZBKPPRzUtxUM2Kplp
-	 VCc57+M3bftRkZIcH3Os6WQjDkLqjDuGUdlrmQet6Sqq0yHRJPFWmTCjACBaC6cXOqcaT
-	 62BrBuWranhcHpBSyAIXiyyn+c9wiBnk+jDQvJcbG7YZwNtf5wpl2iP6xGT7y17SDXu6V
-	 yxZll2Ae2GEAyxLUH5HZ/Thpzt4AK2AL3VaVuuLN3FSXai782s1TnxZz4YBlAe3kQig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922598;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+	b=HvBwR8XxDZXJFNoMbHlr7CSxzjSkYjMGVCGG+EI4pBFFPv26njs97qO67Sv88VAisAGz
+	 thLCU6q5lhUIf8b7YQYJKafyFeMe+A+xzvdGqStapuze/5NmPbKzqmXBEoM32HBC4q6I4
+	 ZDbcXkvq9QqsNATYIdIAJ2rV2UvBsKllIhxvurb3cLJPTZ0UAAiNC/xA+Lkwm6C5NBfa0
+	 9uj44wwlBjBxYWch9iykkyAdMfUwvHu/aUMGBrrYFWsF98mX/NADSXz1Yn7vLWvvWdJhm
+	 rodQOzcY4QkhW6XyHwjby73dFNSdWeTpgiXle7LX0vsfHr+AmMJhbU9zqrR8sid3xTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="m/hh+skz";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ml9hhmhF;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=RKm6uXtp;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zIavIv8g;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUxb269Z;
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97145606A33C;
-	Thu, 10 Dec 2026 17:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97145606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05933606A31A
+	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 17:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05933606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=m/hh+skz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ml9hhmhF;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=RKm6uXtp;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zIavIv8g
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id CA93233681;
-	Thu, 10 Dec 2026 17:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796922100; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BL1KrhB2UeH44FAfHboGTfpNpQQf34EtBl/73/b4IoE=;
-	b=m/hh+skzad931XVNPGG4EzGbcY9ycBNYKyR3euY5hgbWscJJDMd5ED9D8BQgkSxl/BlMS2
-	vvbgJLNRijMXD/vrscMil6r2C3MQeq4k8i7vAa6jxlkVS0ttOv7ENRQfwTmgVUOxUP5C3G
-	Ac+WbQmREOijFNevZVqxK+yUGBHoOGQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796922100;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BL1KrhB2UeH44FAfHboGTfpNpQQf34EtBl/73/b4IoE=;
-	b=ml9hhmhF6taUXmnmsyUhe9/ctNAeV8PC7v/SfgInKPhiPsIQoIKdfx3b64nNSbxtP6JW1/
-	i/1uNcTn+OBt7xCw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=RKm6uXtp;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=zIavIv8g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796922098; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BL1KrhB2UeH44FAfHboGTfpNpQQf34EtBl/73/b4IoE=;
-	b=RKm6uXtpmnXkphzh06yTOG+/X8lKmm0c17iL5KhSwDYp7gvb2ZAvlR7fbh9t+EBYcN6GiI
-	L+NEQvT9ZjLs1dAH06tbHe/O9zMYOuohysYaxDK5T94AdQzLZGGT+ORwBhjPYszWcZ9aK3
-	/IBmK1QlO6iNbDmu3w/bzM5rWUXcTHc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796922098;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BL1KrhB2UeH44FAfHboGTfpNpQQf34EtBl/73/b4IoE=;
-	b=zIavIv8gvaolauPszxT4Xy+UQdydDJ6Y1d32umKyo4QupbMCUJy4F65g0THVR+qJeZIIYd
-	mVVINL0BJPgcvEAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E0DB13527;
-	Thu, 10 Dec 2026 17:01:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bme/FvLaGmuGCwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 10 Dec 2026 17:01:38 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 0F3CDCA114; Thu, 10 Dec 2026 18:01:38 +0100 (CET)
-Date: Thu, 10 Dec 2026 18:01:38 +0100
-From: Jan Kara <jack@suse.cz>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com, 
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com, 
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com, 
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org, pbrobinson@gmail.com, 
-	zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org, pmatilai@redhat.com, 
-	jannh@google.com, dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com, 
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com, 
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <lf2zt2bdibk7dno5vapw55vxk6scvftwcwgcftdrorajgom6cx@hh4xjowhs2ak>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUxb269Z
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4adea5b7a2fso367904fac.2
+        for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 09:09:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796922597; x=1797527397; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+        b=lUxb269ZtKIL65jh8rGtuwvwLzf2ntkWPaO1TXAj4+rNzxbYaWgZYasMMaNQC9kLAf
+         Bn13na6MK48XhQR17iRt52rjjnnPXUrR2vUsxx1afT8Dz0OJtkmmVGgTzjK3PXyQWLhq
+         ArW5deOwfEtlMMHl0jrq//KgREn/7RbW4d0b3nzo0rdXXglfUfcQfjdOZ4l9yDBc6bAI
+         R3OCFXt9CBpJ5txPhQo9Ka8dTtFPm/668/0Od8N3P5BdWfHva2BXIwPXWUePjs8WQ6kT
+         MZTM1VBtHsV14wXL4oPZDrRTe+VTIMWj5SfzTXpRsmNU0JZV6a4hBJ45tn+TB4PDSslR
+         ZZpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922597; x=1797527397;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4pLKLSO2Mzc2imA8AKUfrRgxdS+TkEcM6CJcQqdG0eM=;
+        b=MdlE0xpWTMvT1v8a2fmRvi45uDi0GuYLGCvE6dZ1bEi60xTZasuap6VxbFfiiCsh8W
+         2+gxNop1vAKMdW/IWsoCqLMg2Q2hg8gXj2UhI5L8e4tS6kX0tfgRLCDAQu6iiJvORTY3
+         UIsMd3/nFDs6skUJKDtfEm4JOdxWdzLp7hMWdve2Wa7qY1RfmpEWf7pybSOiwicUD+qe
+         bsjuvO8o9v94HI/u2Y6nUj+TtGTxxO66BCMvMHwcCLTkXHYWBEP1d5If6hU8PfdumQdh
+         PVJbt0N/XntmGFaNpSzo1dyOsdO9jQnx5vf7dBwjBuT5mVQplZ2gNPpoL3GJtifVyX/s
+         gpkA==
+X-Forwarded-Encrypted: i=1; AL+hErF1RswjPSKDi/TqR3glZc1yEOpIfKuQedKf3j1A9fryT0fsyUw3aPf5/yXze+wCRp+yDLqSnc51QRLdGBal@vger.kernel.org
+X-Gm-Message-State: APuU4Z+m4ybgKxb/tOOtL8mNC7Cisxnalp8U2PSsuOw0ONQpJOuSl5CU
+	FFJmGiUB2KGgsJnAS6klua2+9+FSUK/dRfZYGSV1HAJFkVv6tcJ5ihSz
+X-Gm-Gg: AZFdTZc3oXHTiQvMihErirFlncnMNfQSn7CHvA3wSi7wAn6tLvn0RlPnFFt3JVHJJsl
+	bNAsj8Wje6FKbljka/3hvo8AZPFxoD5LrP3QN/VrmFrqUVlPODVdSj07Gc8WADEvHPhLS6BNce1
+	rbRtV8knI8qycMqCFsr4VsDSZmWz6jPhVz4LAS1/LGfOU07OfUhv11dmvH1UaSpXL5pDlpNkHqq
+	U5G3WcDG8MicIARxBFPcDZ/eidIvvHAoNxgrTCRHwGlivy9u/ghpCkSsfnehgQh9qQL/wb+V2VB
+	Rw7nt2MLgGiDVzq4KHwUfCHRVyLEXw+i7TiYfffwI5sbs+yzNVGeONQBdqa6IVMcz4Xh4z98yDA
+	Poio4mhVUiJU4snFXk6xQ97CqDG8pvke+yimbnZzjuSBZJtiukyS+HvpxyXoBl05VD+9IJ4Q+rp
+	0ktVqzf04MmTUmnjYZaCBpDdCLCKVxNF+bw/I9JkWdLl2+sUhs7IG4u6zPG7ewmJ6Dk8Nn2Sy5F
+	8+98mak+8mK8deqI5MN+AFpHkMjqf/gyI8pvazqoYwhVeYXjiI2Lgy5QnFXHB6Ah3zfN4KULdtN
+	ExOixbT7s3LaYCWV6YyDf/5NVbMa2bm51WRvNO/Nv9K/EiQQ49Ml/jeRw1o1Ainlcr9r+HwzMtM
+	KFbART19TVk4sZu6rj4kd5pdktVkeZ9tn7ienNov+QE8LSliGX9/oyWaFjw6Deg==
+X-Received: by 2002:a05:6870:511b:b0:475:e2e9:4f4b with SMTP id 586e51a60fabf-4f513cb0ccfmr5113104fac.25.1796922596609;
+        Thu, 10 Dec 2026 09:09:56 -0800 (PST)
+Received: from starship.unifi.local (107-216-42-6.lightspeed.austtx.sbcglobal.net. [107.216.42.6])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c0647f2bsm4621568fac.8.2026.12.10.09.09.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:09:50 -0800 (PST)
+From: Lawrence Lin <deduce@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Lawrence Lin <deduce@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Stanislaw Gruszka <stf_xl@wp.pl>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules when loading them
+Date: Thu, 10 Dec 2026 11:08:45 -0600
+Message-ID: <20261210170918.983659-1-deduce@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207133246.566a3ae9@gandalf.local.home>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com> <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com> <axbZLf14HnDcko0K@wp.pl> <20261207181941.3384cac2@pumpkin> <20261207133246.566a3ae9@gandalf.local.home>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -125,560 +114,90 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[48];
-	RCVD_TLS_LAST(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[lwn.net,linuxfoundation.org,infradead.org,zeniv.linux.org.uk,kernel.org,suse.cz,suse.com,google.com,atomlin.com,linux-foundation.org,paul-moore.com,namei.org,hallyn.com,gmail.com,foss.st.com,vger.kernel.org,linux.ibm.com,oracle.com,in.waw.pl,lst.de,srcf.ucam.org,redhat.com,poettering.net,weissschuh.net,huawei.com];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	R_RATELIMIT(0.00)[to_ip_from(RLc75uie1r4xzm7c5owmwaz8q3)];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.cz:dkim]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: CA93233681
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-On Mon 07-12-26 15:53:05, Roberto Sassu wrote:
-> From: Roberto Sassu <roberto.sassu@huawei.com>
-> 
-> Introduce the Integrity Digest Cache, a component that extracts a set of
-> reference digests from a file called digest list, and allows its users
-> (e.g. security modules) to query a digest among those reference digests for
-> a given inode. The Integrity Digest Cache then determines which digest list
-> to use depending on the default path plus the last component stored in the
-> trusted.digest_cache.list xattr of that inode (optional).
-> 
-> Introduce the digest_cache structure, to store in a subsequent patch a set
-> of hash tables (one per algorithm and digest type) containing the reference
-> digests. For now, store the full path of the digest list the digests were
-> extracted from, a reference count, a serial number, a sequence number for
-> invalidation on global changes, and an RCU head to free the digest cache
-> after a grace period, for the lookups by serial under RCU.
-> 
-> Introduce the digest_cache_mark structure, to reference the digest_cache
-> structures from the inodes, by leveraging the inode marks of fsnotify. The
-> dig_owner pointer is set if the inode is the one reference digests are
-> extracted from. The dig_mutex mutex protects its check and assignment.
-> 
-> Introduce a new fsnotify group for the Integrity Digest Cache-specific
-> inode marks, and allocate it at module init. Register the fsnotify group
-> operations, and set digest_cache_free_mark() as implementation of the
-> free_mark method, to release the digest_cache reference when an inode is
-> evicted, unlinked or the filesystem is unmounted. Define the mark mask in a
-> subsequent patch.
-> 
-> Introduce digest_cache_get_mark() to get a digest_cache_mark structure for
-> a given inode, and allocate it if the alloc parameter is true (the mark
-> does not pin the inode). Since there is a window between checking the mark
-> and adding it, handle the -EEXIST error when adding own mark by giving up
-> on it and by fetching the existing mark. Introduce also
-> digest_cache_put_mark() to release the returned reference.
-> 
-> Allocate the digest_cache_mark structures from a dedicated kmem cache,
-> created at module init, so that their size is not rounded up to the next
-> kmalloc size, since there can be many of them (up to one per inode).
-> 
-> Finally, introduce the digest_cache_ref/unref() helpers for increasing
-> and decreasing the digest_cache reference count, and
-> digest_cache_put/free() to release a reference and free the digest cache if
-> the released reference is the last. Export digest_cache_put() to the public
-> Debug API.
-> 
-> digest_cache_ref/unref() and digest_cache_put() are wrappers of the same
-> functions with underscore prepended, passing the additional information
-> about the caller and line, to diagnose reference count imbalances.
-> Introduce also the digest_cache_ref_not_zero() variant, to grab a digest
-> cache reference if it is not going to be freed.
-> 
-> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+On Mon, 7 Dec 2026 13:32:46 -0500, Steven Rostedt wrote:
+> Now, I forgot what's the issues to doing sorttable and removing weak
+> functions to module code at build time. That would remove the need for this
+> patch set.
 
-AFAICS this just uses fsnotify subsystem as way to attach some arbitrary
-information you need to the inode. That looks like a hack. Why don't you
-just have some hash table indexed say by the inode pointer where you store
-these digest_cache structures? And you'd just need to get some notification
-about inode being freed so that you can release your entry in the digest
-cache but that's something that should be quite easy to arrange for...
+Petr suggested the same on the v2 thread [1], so I prototyped it to have
+numbers next to v3 before sending anything else.
 
-								Honza
+The prototype is a small host tool that Makefile.modfinal runs on each
+.ko right after "ld -r". For every relocation of __mcount_loc it checks
+whether the target lies inside a function symbol of the same section,
+which is the rule sorttable applies to vmlinux, and if not it turns the
+relocation into R_X86_64_NONE, so the entry is still zero after the
+module is loaded and ftrace_process_locs() skips it. On the kernel side
+it only removes the per-record check from ftrace_module_enable(), that
+is, the deletions of patch 2/2 without its additions. It is a separate
+tool rather than a sorttable mode only to keep the experiment small, it
+handles x86_64 only, and it was written with an AI assistant; it is not
+meant for merging as it is.
 
+Three kernels on ftrace/for-next (976c208caaf2) with the same config,
+under virtme-ng on a Ryzen 7 8745HS. Time spent in ftrace_module_init()
+plus ftrace_module_enable(), taken with ktime_get_ns() around the two
+calls in kernel/module/main.c, median of 10 loads of each module:
 
-> ---
->  MAINTAINERS                  |   7 ++
->  fs/Kconfig                   |   2 +
->  fs/Makefile                  |   1 +
->  fs/digest_cache/Kconfig      |  13 +++
->  fs/digest_cache/Makefile     |   7 ++
->  fs/digest_cache/internal.h   | 140 +++++++++++++++++++++++++++++
->  fs/digest_cache/main.c       | 169 +++++++++++++++++++++++++++++++++++
->  include/linux/digest_cache.h |  29 ++++++
->  8 files changed, 368 insertions(+)
->  create mode 100644 fs/digest_cache/Kconfig
->  create mode 100644 fs/digest_cache/Makefile
->  create mode 100644 fs/digest_cache/internal.h
->  create mode 100644 fs/digest_cache/main.c
->  create mode 100644 include/linux/digest_cache.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index f5ef90c79030..164a6bb12565 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -10652,6 +10652,13 @@ F:	Documentation/power/freezing-of-tasks.rst
->  F:	include/linux/freezer.h
->  F:	kernel/freezer.c
->  
-> +FS: INTEGRITY DIGEST CACHE
-> +M:	Roberto Sassu <roberto.sassu@huawei.com>
-> +L:	linux-fsdevel@vger.kernel.org
-> +S:	Maintained
-> +F:	fs/digest_cache/
-> +F:	include/linux/digest_cache.h
-> +
->  FSCRYPT: FILE SYSTEM LEVEL ENCRYPTION SUPPORT
->  M:	Eric Biggers <ebiggers@kernel.org>
->  M:	Theodore Y. Ts'o <tytso@mit.edu>
-> diff --git a/fs/Kconfig b/fs/Kconfig
-> index e05917adcd60..1754a3adf37a 100644
-> --- a/fs/Kconfig
-> +++ b/fs/Kconfig
-> @@ -125,6 +125,8 @@ source "fs/verity/Kconfig"
->  
->  source "fs/notify/Kconfig"
->  
-> +source "fs/digest_cache/Kconfig"
-> +
->  source "fs/quota/Kconfig"
->  
->  source "fs/autofs/Kconfig"
-> diff --git a/fs/Makefile b/fs/Makefile
-> index 055dfc23d82b..4d712fee2ff4 100644
-> --- a/fs/Makefile
-> +++ b/fs/Makefile
-> @@ -31,6 +31,7 @@ obj-$(CONFIG_AIO)               += aio.o
->  obj-$(CONFIG_FS_DAX)		+= dax.o
->  obj-$(CONFIG_FS_ENCRYPTION)	+= crypto/
->  obj-$(CONFIG_FS_VERITY)		+= verity/
-> +obj-$(CONFIG_INTEGRITY_DIGEST_CACHE)	+= digest_cache/
->  obj-$(CONFIG_FILE_LOCKING)      += locks.o
->  obj-$(CONFIG_BINFMT_MISC)	+= binfmt_misc.o
->  obj-$(CONFIG_BINFMT_MISC_BPF)	+= binfmt_misc_bpf.o
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> new file mode 100644
-> index 000000000000..6748cab485d6
-> --- /dev/null
-> +++ b/fs/digest_cache/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +config INTEGRITY_DIGEST_CACHE
-> +	bool "Integrity Digest Cache"
-> +	select FSNOTIFY
-> +	help
-> +	  This option enables a new component able to maintain a per inode cache
-> +	  of reference digests extracted from digest list files. It allows its
-> +	  users to query a digest for a given inode and to make a decision upon
-> +	  the query result.
-> +
-> +	  Digests can be extracted from supported data formats (e.g. a
-> +	  TLV-based format). Support for more formats can be added through
-> +	  third-party kernel modules.
-> diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
-> new file mode 100644
-> index 000000000000..e79adb6b2b89
-> --- /dev/null
-> +++ b/fs/digest_cache/Makefile
-> @@ -0,0 +1,7 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +#
-> +# Makefile for building the Integrity Digest Cache.
-> +
-> +obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
-> +
-> +digest_cache-y := main.o
-> diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
-> new file mode 100644
-> index 000000000000..af61548d7a35
-> --- /dev/null
-> +++ b/fs/digest_cache/internal.h
-> @@ -0,0 +1,140 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-> +/*
-> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-> + *
-> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
-> + *
-> + * Internal header of the Integrity Digest Cache.
-> + */
-> +
-> +#ifndef _DIGEST_CACHE_INTERNAL_H
-> +#define _DIGEST_CACHE_INTERNAL_H
-> +
-> +#include <linux/fsnotify_backend.h>
-> +#include <linux/digest_cache.h>
-> +
-> +/**
-> + * struct digest_cache - Digest cache
-> + * @rcu: RCU head for freeing the digest cache after the grace period
-> + * @ref_count: Number of references to the digest cache
-> + * @path_str: Path of the digest list the digest cache was created from
-> + * @serial: Serial number
-> + * @seq_num: Sequence number for global changes
-> + *
-> + * This structure represents a cache of digests extracted from a digest list.
-> + */
-> +struct digest_cache {
-> +	struct rcu_head rcu;
-> +	refcount_t ref_count;
-> +	char *path_str;
-> +	u64 serial;
-> +	u64 seq_num;
-> +};
-> +
-> +/**
-> + * struct digest_cache_mark - Digest cache pointer in the inode mark
-> + * @mark: Filesystem mark
-> + * @dig_owner: Digest cache created from this inode
-> + * @dig_mutex: Protects the other fields except for @mark
-> + *
-> + * This structure contains a reference to the created digest cache, protected
-> + * by a mutex.
-> + */
-> +struct digest_cache_mark {
-> +	struct fsnotify_mark mark;
-> +	struct digest_cache *dig_owner;
-> +	struct mutex dig_mutex;
-> +};
-> +
-> +extern struct fsnotify_group *digest_cache_group;
-> +
-> +/**
-> + * digest_cache_mark_inode - Get digest cache mark from inode
-> + * @inode_mark: Inode fsnotify mark
-> + *
-> + * This function gets the digest cache mark from the inode fsnotify mark.
-> + *
-> + * Return: The digest cache mark.
-> + */
-> +static inline struct digest_cache_mark *
-> +digest_cache_mark_inode(struct fsnotify_mark *inode_mark)
-> +{
-> +	return container_of(inode_mark, struct digest_cache_mark, mark);
-> +}
-> +
-> +/**
-> + * digest_cache_put_mark - Put digest cache mark
-> + * @dig_mark: Digest cache fsnotify mark
-> + *
-> + * Release a digest cache mark.
-> + */
-> +static inline void digest_cache_put_mark(struct digest_cache_mark *dig_mark)
-> +{
-> +	fsnotify_put_mark(&dig_mark->mark);
-> +}
-> +
-> +/**
-> + * _digest_cache_ref - Increase the digest cache reference count
-> + * @digest_cache: Digest cache
-> + * @caller: Calling function
-> + * @line: Line in the source file of the function call
-> + * @not_zero: Increment only if the counter didn't reach zero.
-> + *
-> + * This function increases the reference count of the passed digest cache.
-> + *
-> + * Return: The passed digest cache, or NULL if @not_zero is true and the
-> + *	   reference count is zero.
-> + */
-> +static inline struct digest_cache *
-> +_digest_cache_ref(struct digest_cache *digest_cache, const char *caller,
-> +		  int line, bool not_zero)
-> +{
-> +	if (not_zero) {
-> +		if (!refcount_inc_not_zero(&digest_cache->ref_count))
-> +			return NULL;
-> +	} else {
-> +		refcount_inc(&digest_cache->ref_count);
-> +	}
-> +
-> +	pr_debug("Ref (+) digest cache %s:%llu (ref count: %d, [%s:%d])\n",
-> +		 digest_cache->path_str, digest_cache->serial,
-> +		 refcount_read(&digest_cache->ref_count), caller, line);
-> +	return digest_cache;
-> +}
-> +
-> +/**
-> + * _digest_cache_unref - Decrease the digest cache reference count
-> + * @digest_cache: Digest cache
-> + * @caller: Calling function
-> + * @line: Line in the source file of the function call
-> + *
-> + * This function decreases the reference count of the passed digest cache.
-> + *
-> + * Return: The passed digest cache if ref. count becomes zero, NULL otherwise.
-> + */
-> +static inline struct digest_cache *
-> +_digest_cache_unref(struct digest_cache *digest_cache, const char *caller,
-> +		    int line)
-> +{
-> +	bool ref_is_zero;
-> +
-> +	/* Unreliable ref. count, but cannot decrement before print (UAF). */
-> +	pr_debug("Ref (-) digest cache %s:%llu (ref count: %d [%s:%d])\n",
-> +		 digest_cache->path_str, digest_cache->serial,
-> +		 refcount_read(&digest_cache->ref_count) - 1, caller, line);
-> +
-> +	ref_is_zero = refcount_dec_and_test(&digest_cache->ref_count);
-> +	return (ref_is_zero) ? digest_cache : NULL;
-> +}
-> +
-> +#define digest_cache_ref(cache) \
-> +	_digest_cache_ref(cache, __func__, __LINE__, false)
-> +#define digest_cache_ref_not_zero(cache) \
-> +	_digest_cache_ref(cache, __func__, __LINE__, true)
-> +#define digest_cache_unref(cache) _digest_cache_unref(cache, __func__, __LINE__)
-> +
-> +/* main.c */
-> +struct digest_cache_mark *digest_cache_get_mark(struct inode *inode,
-> +						bool alloc);
-> +
-> +#endif /* _DIGEST_CACHE_INTERNAL_H */
-> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
-> new file mode 100644
-> index 000000000000..78d062b0e324
-> --- /dev/null
-> +++ b/fs/digest_cache/main.c
-> @@ -0,0 +1,169 @@
-> +// SPDX-License-Identifier: GPL-2.0 OR MIT
-> +/*
-> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-> + *
-> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
-> + *
-> + * Implement the main code of the Integrity Digest Cache.
-> + */
-> +
-> +#define pr_fmt(fmt) "digest_cache: "fmt
-> +
-> +#include <linux/module.h>
-> +#include "internal.h"
-> +
-> +struct fsnotify_group *digest_cache_group __ro_after_init;
-> +static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
-> +
-> +/**
-> + * digest_cache_get_mark - Get/set digest cache mark
-> + * @inode: Inode the digest cache mark is obtained from/set to
-> + * @alloc: Whether or not the digest cache mark should be allocated
-> + *
-> + * This function attempts to get the Integrity Digest Cache-specific inode
-> + * fsnotify mark. If not present and @alloc is true, allocate, initialize and
-> + * add one. The reference must be released by calling fsnotify_put_mark().
-> + *
-> + * Since there is a window between getting and adding a mark, it can happen that
-> + * a mark already exists when trying to add one. In that case, put the
-> + * constructed one and use the added one. Otherwise, return the added mark.
-> + *
-> + * Return: A digest_cache_mark structure if found/allocated, NULL otherwise.
-> + */
-> +struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
-> +{
-> +	struct fsnotify_mark *inode_mark;
-> +	struct digest_cache_mark *dig_mark;
-> +	int ret;
-> +
-> +	if (!digest_cache_group)
-> +		return NULL;
-> +
-> +	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
-> +	if (inode_mark)
-> +		return digest_cache_mark_inode(inode_mark);
-> +
-> +	if (!alloc)
-> +		return NULL;
-> +
-> +	dig_mark = kmem_cache_zalloc(digest_cache_mark_cachep, GFP_KERNEL);
-> +	if (!dig_mark)
-> +		return NULL;
-> +
-> +	mutex_init(&dig_mark->dig_mutex);
-> +
-> +	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
-> +	dig_mark->mark.flags |= FSNOTIFY_MARK_FLAG_NO_IREF;
-> +
-> +	ret = fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
-> +	if (!ret)
-> +		return dig_mark;
-> +
-> +	fsnotify_put_mark(&dig_mark->mark);
-> +
-> +	if (ret != -EEXIST)
-> +		return NULL;
-> +
-> +	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
-> +	if (!inode_mark)
-> +		return NULL;
-> +
-> +	return digest_cache_mark_inode(inode_mark);
-> +}
-> +
-> +/**
-> + * digest_cache_free - Free all memory occupied by the digest cache
-> + * @digest_cache: Digest cache
-> + *
-> + * This function frees the memory occupied by the digest cache.
-> + */
-> +static void digest_cache_free(struct digest_cache *digest_cache)
-> +{
-> +	pr_debug("Freed digest cache %s:%llu\n", digest_cache->path_str,
-> +		 digest_cache->serial);
-> +	kfree(digest_cache->path_str);
-> +	kfree_rcu(digest_cache, rcu);
-> +}
-> +
-> +/**
-> + * _digest_cache_put - Release a digest cache reference
-> + * @digest_cache: Digest cache
-> + * @caller: Calling function
-> + * @line: Line in the source file of the function call
-> + *
-> + * This function decrements the reference count of the digest cache passed as
-> + * argument. If the reference count reaches zero, it calls digest_cache_free()
-> + * to free the digest cache.
-> + */
-> +static void _digest_cache_put(struct digest_cache *digest_cache,
-> +			      const char *caller, int line)
-> +{
-> +	struct digest_cache *to_free;
-> +
-> +	to_free = _digest_cache_unref(digest_cache, caller, line);
-> +	if (!to_free)
-> +		return;
-> +
-> +	digest_cache_free(to_free);
-> +}
-> +
-> +/**
-> + * digest_cache_put - Release a digest cache reference
-> + * @digest_cache: Digest cache
-> + *
-> + * Call _digest_cache_put() with the caller information.
-> + */
-> +void digest_cache_put(struct digest_cache *digest_cache)
-> +{
-> +	_digest_cache_put(digest_cache, __func__, __LINE__);
-> +}
-> +EXPORT_SYMBOL_GPL(digest_cache_put);
-> +
-> +/**
-> + * digest_cache_free_mark - free mark and release the digest cache reference
-> + * @inode_mark: Inode fsnotify mark
-> + *
-> + * On inode eviction/unlink/fs unmount, this function releases the reference
-> + * to the digest cache stored in the digest_cache_mark structure, and puts the
-> + * digest_cache_mark itself.
-> + */
-> +static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
-> +{
-> +	struct digest_cache_mark *dig_mark;
-> +
-> +	dig_mark = digest_cache_mark_inode(inode_mark);
-> +	mutex_destroy(&dig_mark->dig_mutex);
-> +	if (dig_mark->dig_owner)
-> +		digest_cache_put(dig_mark->dig_owner);
-> +
-> +	kmem_cache_free(digest_cache_mark_cachep, dig_mark);
-> +}
-> +
-> +static const struct fsnotify_ops digest_cache_fsnotify_ops = {
-> +	.free_mark = digest_cache_free_mark,
-> +};
-> +
-> +/**
-> + * digest_cache_do_init - Initialize the Integrity Digest Cache
-> + *
-> + * This function initializes the Integrity Digest Cache.
-> + */
-> +static int __init digest_cache_do_init(void)
-> +{
-> +	struct fsnotify_group *new_group;
-> +
-> +	digest_cache_mark_cachep = KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
-> +
-> +	new_group = fsnotify_alloc_group(&digest_cache_fsnotify_ops, 0);
-> +	if (IS_ERR(new_group))
-> +		return PTR_ERR(new_group);
-> +
-> +	digest_cache_group = new_group;
-> +	return 0;
-> +}
-> +
-> +module_init(digest_cache_do_init);
-> +
-> +MODULE_AUTHOR("Roberto Sassu <roberto.sassu@huawei.com>");
-> +MODULE_DESCRIPTION("Integrity Digest Cache module for digest lookup");
-> +MODULE_LICENSE("Dual MIT/GPL");
-> diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
-> new file mode 100644
-> index 000000000000..5bf562d10c6a
-> --- /dev/null
-> +++ b/include/linux/digest_cache.h
-> @@ -0,0 +1,29 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-> +/*
-> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
-> + *
-> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
-> + *
-> + * Public API of the Integrity Digest Cache.
-> + */
-> +
-> +#ifndef _LINUX_DIGEST_CACHE_H
-> +#define _LINUX_DIGEST_CACHE_H
-> +
-> +#include <linux/fs.h>
-> +#include <crypto/hash_info.h>
-> +
-> +struct digest_cache;
-> +
-> +#ifdef CONFIG_INTEGRITY_DIGEST_CACHE
-> +/* Debug API */
-> +void digest_cache_put(struct digest_cache *digest_cache);
-> +
-> +#else
-> +
-> +static inline void digest_cache_put(struct digest_cache *digest_cache)
-> +{
-> +}
-> +
-> +#endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
-> +#endif /* _LINUX_DIGEST_CACHE_H */
-> -- 
-> 2.43.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+                 for-next        v3    build time
+  amdgpu          16.3 ms    8.1 ms       5.7 ms
+  xfs              6.1 ms    2.3 ms       1.5 ms
+  i915             5.6 ms    2.9 ms       2.1 ms
+  xe               5.1 ms    2.5 ms       1.7 ms
+  nouveau          3.9 ms    1.9 ms       1.4 ms
+  btrfs            2.1 ms    0.9 ms       0.6 ms
+  radeon           1.8 ms    0.8 ms       0.6 ms
+  kvm              1.8 ms    0.7 ms       0.4 ms
+  mac80211         1.5 ms    0.6 ms       0.4 ms
+  total           44.4 ms   20.8 ms      14.4 ms
+
+For amdgpu that splits into:
+
+                 for-next        v3    build time
+  module_init      5.7 ms    8.1 ms       5.7 ms
+  module_enable   10.6 ms   0.07 ms      0.05 ms
+
+So both get rid of what the enable-time check costs, and doing it at
+build time also saves what v3 spends on zeroing at load, 2.4 ms for
+amdgpu. The tool takes 4.4 ms on amdgpu.ko, whose "ld -r" takes 1.3 s,
+and 39 ms for all 52 modules of this config.
+
+With the modules as built, available_filter_functions is the same for
+v3 and the build-time kernel, apart from the function v3 itself adds:
+the 18 placeholders of kvm are gone and nothing else changes.
+
+They differ on a module whose local symbols were stripped. After
+"strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
+ftrace locations:
+
+- for-next disables those 8234 records and lists them as
+  __ftrace_invalid_address___.
+- v3 zeroes them along with the weak ones, leaving 7723 records. This
+  is what the sashiko review of v3 pointed out.
+- The build-time kernel keeps all 15957 records, as the weak ones were
+  decided before the strip (kvm.ko still loses exactly its 18). But
+  with the check gone the 8234 are no longer disabled, and reading
+  available_filter_functions hits the WARN_ON_ONCE() in t_show().
+
+So deciding at build time is the only one of the three that tells a
+weak function from a stripped static one, but ftrace_module_enable()
+then still needs some answer for records without a symbol. If it keeps
+the check for them, it is back to what for-next costs at enable time,
+and the build step only removes the placeholders.
+
+Before I write a v4, which would you prefer?
+
+1. Build time: I would redo the prototype as part of sorttable, for
+   the architectures that zero weak functions in vmlinux today. Should
+   ftrace_module_enable() then keep its check for symbol-less records,
+   or is there a cheaper way you would accept to keep them disabled?
+
+2. Load time: v3 with the review comments addressed, including not
+   zeroing locations in modules that were stripped.
+
+[1] https://lore.kernel.org/all/48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com/
+
+Thanks,
+Lawrence
