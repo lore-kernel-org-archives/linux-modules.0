@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869407;
-	b=t2IfgA5veUoDUCEE6gIcL0KTNZhqJUPMPkk38Wvj7qQh4roMg6lb2p2zSMn/CmSLrTeo
-	 BO3uW1Rsatra7hV/HmrBcyVCl99BF7mKP+bZd5WgitHc/Vile/4gjFnyHf5gCD6lJyqq0
-	 jkmhr1sOkNgYu8B18ulKzSYtKrLqiOtrCofznwdHEIebrdQpcsfURw/qGE7dQqVCykEdG
-	 DLPqVIbEdaO7wwCTFNvLelzqLaFiAPyclinDz6S9URUN89qEjJoFk1rw6dzZKnEoiJbFO
-	 dLcQqYYmd2VujBl9moPovhnwINYWrq+A8zqJLhlVPR/kPw7JeoTCH/DFF97DagHGI9g==
+	t=1796879649;
+	b=GWrg2DqSmCYv6E5/+VE3Y7qZZMunEzabhUrSfqqQ1oms57h1G9OsWqp3+DPghRAuQT3w
+	 +esRc/0brP/zeYCRIy776DruHgVWcSvcVC3BCVo+q2mE8YH2X8PYabGz6JXgvpT/mMuMo
+	 s59CpMT7WxGBh45d0+5EEzkzTIUuCXrnZXlgfKZZiBGZ4E7pt+QbgGEM/1XCxEVYUDcRl
+	 eDJH6GY17sMCOg+OQxUVTYPByS8Rvya3atWTj6ZUPJa0J3429Ya7IBMmH6brltXt4cuO7
+	 L2KT8MjV7FpNnb4CFsSv5ti/0++Y8af6aMRf1AVWfqFylk+fAYPM2jo7zMd3Z41Q/KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=8TI0QD9dSSCcUmWgxet9eNzdAimTLM49RdeBsDJcMlo=;
-	b=URu/xcSDc5ljY5kfYriQvXdGsYbOBH0Em3+P70DGyzbhlRqDrEyW15xOu6PwtleAG6jf
-	 pmMDdIzAZSUQuXim5xwaW+JPxci4/CiZQ4qqYYBuXzKJ0ELwW/qUY0FRSDZ1fgdriYYYu
-	 10SEGaJv91AR31vNa/K/iT45IH4TgxS2SmYOjiXjdcLcEjM9zzQIQ2hKcMp7rqgZBUf5A
-	 cM/9eG8j0tQm0Xva49sNtyE2dvI/1zopwQe+rhfc+AtSqST0sYmewWO5+u6VM12Z41RI+
-	 jZz85hZ3w2IL7539Eu1onazxK3Xpgexwjk7N+8y6ihDw3XLvmo51voTLyig6nixINyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796879649;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3q9PMl7xsaSzXWcQ0OWiq9H+IJViTdw8RUoyrNBpGyg=;
+	b=uyS/eh62yERNiUOEAVmPnPd0E9puLO+NjuvyGWZdoMV6adYKsIeNar278W+rI4VWcosy
+	 QZ2Hmppyo8iPy0AyPs2HOYK8ulhqKFxER3NbWuje+BoD4ZaMM4ZoY5JBTbgse8pZOLiF0
+	 gI7MOVWyRhY61dN+Lymg8Bpkxocce6Crh4Br/n/EIdROo5TVhPgKTE6ZdldOuhChBHzn4
+	 BWeK2vmsgBoRKtGN7YrOOuVNav+LucKbH4rpsZ1CaQBIRtEgdoITBAstqadNBUpO1c7jc
+	 21rYwlx1gZ90IEiBbl9A3r9VAJAfMBSqhX0wjqnuIzipOBAeM8SF50b8S/aK2p2Fq9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfXYx3UP;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=AZtaPOtD;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=YQC22lK3;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8866A606A32E
-	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 02:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8866A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F6F606A31A
+	for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 05:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F6F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfXYx3UP
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f046b0adc0so11572125ad.1
-        for <linux-modules@vger.kernel.org>; Wed, 09 Dec 2026 18:23:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869407; x=1797474207; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8TI0QD9dSSCcUmWgxet9eNzdAimTLM49RdeBsDJcMlo=;
-        b=CfXYx3UPW7jaUMua71x774VQTIRXDa4u4KhiEMtPOXXVCy+lBPo0nxzTdN+i/s5jo4
-         IBcq4szqANYQ4ryuDpNM31FQTLLLCIAB+AbIwEfF2SQAPU6h2IpfE0n2bANhrM5RDtRx
-         lFUkl0JOiVz0P+kZMY6vnr291sYt7W5vFtsfntqLCDSpgHNTC7bSygrmu8EkYTqJTZ9n
-         SgUKKCb4uPeluvJ8lnzyPYGD+BRz4+tesykzlO2iN00Je5FVP2l1yn5TuVE3oRNflTjV
-         +1IH8sWFGTCrWmIbh+fzrBetLNOT0SdsG/j9pta8ylvcAAoplo2NCfO+qqiu+YI8pBiA
-         Hqaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869407; x=1797474207;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8TI0QD9dSSCcUmWgxet9eNzdAimTLM49RdeBsDJcMlo=;
-        b=yIPItLedcppkZeFJ9UzExet2XbiaraiGUQWE+rdwYWS7IfdI7ady+TpbvmOhwdfS+w
-         fWr3fjsMr2BFc4xMk0r0NaIpc1EcGnaDHVWvA9sGfwKNMUAr7VJ1b3MrtJALZlu/c6Jn
-         mkY11XcIrZ2/TnTwselYyTXNvMdHBYjzeDaDeuYUaiKQQQDDviQPejGVcFb46hvpoKWj
-         Rql8saVwE5LtqzX6Hb9U3SRtmkRAq4/85DUejG/OKdvhyPOx2CTxy3VmeVpcPjK0rxIn
-         HVOqBjB4J7Ph6oacfnlxCNjIXZ+6PBSnby4dp4XNC754u+/0rF0nKqR5Efd30Ns925XT
-         ZaBg==
-X-Forwarded-Encrypted: i=1; AL+hErExWsis+alOa4JvbojGKBKXXxs/9vMdnqtpgg2Pi/5RrP7f3NfSkNpCMhDSOJW1KNgjl+Ye7ja+zkQ820D5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTZcdcKV6hWvZWj9o/uhZuolbXvg/FYiROPcQV5+AkfPbb1Dov
-	Q298Xm/bumJtO/ByysOMsQON/Lcu9VyTQAFHv3DuoLQIPgFD2PCLjpTF
-X-Gm-Gg: AZFdTZfL4tV0dylMLeicRUi2EsfwQKNKJn76/T2PZ6RZ/PLX/AkJiTuIXD5oUR4Yf+F
-	iNqYzl5NOF/yPLakAEN8peHDNaKQ1wSUjuBXe5jbSAQX/ipkW87MeDz9CnyZV6O9ro/mwBUSCha
-	e4rIyn8BwnkYuOqiBZeFVY6jRwb3npsoOd+sWU6EitVIX/hKarSwdr4POIUy5prJna0/8ZEOxkP
-	7JptU26oMVAUJechv7d6p7d3sBIvmA2D2StDPX93oSLPbelmmEGeGjAF+mje9bf1r1+wVjThMfP
-	KYDE4jRQ7BjVLJWchGadRsI0vPRGuIPuLirOZCIhiKPM0HJ891crNyd2Oi+lD+Cwl5luWVAaRI3
-	eg4rHbGYCll0lZclznXjA9InRwYGjY8FSMC/mXsmQt90DTIMEr7Rtw0pIRhswX4cq+zzpLmFFCq
-	xscEovtf0B4+vSyKYmyHfSRuXWIWjTEEGLUdeQv7c8d768GFIPOId+JDorCbR6oKTia+fhhQR8E
-	EFhk0YBy0/CyM+PraKLjf5Gu9OwFm4NqRi32vVh8IxtFGE46dAA959WiJASz78h/mW97DeCYwHF
-	V7dHgUMO1TcVpao9IAhF3hvs4HEVmSTxl+L6jtNv34JX9n74WhJdtdS4hir4dZzcNlm1Mhn2+Mk
-	eXSKNpcTdbYAJTO/okNRO3ONb4QNHwUtUcdM=
-X-Received: by 2002:a17:902:cecd:b0:2f0:e66c:4c3a with SMTP id d9443c01a7336-2f42c43549bmr44803245ad.48.1796869406684;
-        Wed, 09 Dec 2026 18:23:26 -0800 (PST)
-Received: from localhost ([153.61.198.245])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f7610sm27787805ad.63.2026.12.09.18.23.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 18:23:26 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 02:23:25 +0000
-Message-Id: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Cc: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
- <linux-arch@vger.kernel.org>, <linux-debuggers@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-modules@vger.kernel.org>, "Aaron Tomlin" <atomlin@atomlin.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Daniel Gomez" <da.gomez@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Jonathan Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai
- Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>,
- "Nicolas Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen"
- <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
- module BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>
-In-Reply-To: <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=AZtaPOtD;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=YQC22lK3
+DKIM-Signature: a=rsa-sha256; b=AZtaPOtDqEQp484s3HaIFu2X63Ht1l9GMeqUQrXBkFjQaEY4ZBBLhh0FJfJ5tqY40dKpp8MjACq0QG/3daceQvdGpU2MdOtyoLTu0NaFejX2sDGWJI9DEJ7CSft0x0rPVgpdMnfX+K07PaapYF6pLi2Wpfumvivv6jLI/f36qPSFWCSexW6gWIgJPSheAMU01HOVt8Zo9jH+THlouaMISs4RCEI6ODsjyXy4Vk0D1i9HrGeMo+3OdJJ+TU7kRd+mTltIDYu9oPcMk2leKp/9qw1DCG438MmqgpDp35U5TEHEvPtD7V0YbGBL4Dgx+NXNFHDw4iZdCFB9Ow6D2M+3GQ==; s=purelymail1; d=atomlin.com; v=1; bh=Y7wbsGb6KM2hJhP/gCTS6lqepoa+HQ/K3j3QyP0kI58=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=YQC22lK3L9l0sGi6h8F1KFYICFnKZgtywy7Xe69hCwrJ3XzEETXkEwSyjeoxmV5YQcXL1jGkvZ4fvZLgelmMjJXA9iU/DGQwIkKZnHwjPVQimzUsfSvcjVMemaNGPKWmXAs5CSoZLLjKmeLpqBz8d6h873a25nJIZoytgp9CDijzjNg9xZWFC2tD9Ovd8eYgv6jBsqMcESwhPoL7SkOnueK7kr4WRkn80oNTERCLoAMuGE/RvZAKcSfgnvbDj8vJRpcVxZ3dUTSGDMFgH7HfYtGQXPwGpZk7DUDaltP8/VY5iyFeWAZCeNbKUeYgUFkEjU/XWxw9PegFJ9IFUtRMWg==; s=purelymail1; d=purelymail.com; v=1; bh=Y7wbsGb6KM2hJhP/gCTS6lqepoa+HQ/K3j3QyP0kI58=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-modules@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -804237289;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 10 Dec 2026 05:13:57 +0000 (UTC)
+Date: Thu, 10 Dec 2026 00:13:56 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Chao Huang <958028483@qq.com>
+Cc: linux-modules@vger.kernel.org, mcgrof@kernel.org, petr.pavlu@suse.com, 
+	da.gomez@kernel.org, samitolvanen@google.com, linux-kernel@vger.kernel.org, 
+	huangchao@kylinos.cn
+Subject: Re: [PATCH] module: report why forced module loading is rejected
+Message-ID: <djxoyv3j3jro2sxf3ncs7z6rhi6pkg74oruup6z7hhf6ttxcno@g2hiu6r4qzl3>
+References: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -117,43 +61,79 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
 
-On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
->> Let's put the VARs into .BTF.inline instead.
->
-> two different data sets for two different use cases, is it really a
-> good idea to lump them together? I'm trying to understand what's the
-> really disadvantage to separate vmlinux.global set of BTFs, and I
-> don't see much. why not?
+On Fri, Nov 27, 2026 at 11:43:17AM +0800, Chao Huang wrote:
+> From: Chao Huang <huangchao@kylinos.cn>
+> 
+> When CONFIG_MODULE_FORCE_LOAD is disabled, try_to_force_load() returns
+> -ENOEXEC without logging why the module was rejected. For example, with
+> CONFIG_MODVERSIONS enabled, finit_module() with
+> MODULE_INIT_IGNORE_MODVERSIONS suppresses the version sections and causes
+> the module_layout version check to take this path. Users only see
+> "Invalid module format" from insmod, without a diagnostic in the kernel
+> log explaining the failure.
+> 
+> Log the module name and the supplied reason, and state that
+> CONFIG_MODULE_FORCE_LOAD is not enabled before returning -ENOEXEC. This
+> also diagnoses the missing vermagic and exported-symbol version paths
+> that use the same helper.
+> 
+> Fixes: 826e4506a0ac ("Make forced module loading optional")
+> Signed-off-by: Chao Huang <huangchao@kylinos.cn>
+> ---
+> Testing: rebuilt the x86_64 bzImage and modules with CONFIG_MODVERSIONS=y
+> and CONFIG_MODULE_FORCE_LOAD disabled, and booted the patched kernel with:
+> 
+>   vng --run out/arch/x86/boot/bzImage --cpus 2 --memory 2G \
+>       --disable-microvm --verbose
+> 
+> A matching test module loaded and unloaded successfully without flags.
+> finit_module() with MODULE_INIT_IGNORE_MODVERSIONS,
+> MODULE_INIT_IGNORE_VERMAGIC, or both flags failed with ENOEXEC and logged
+> the corresponding reason and disabled configuration option. 
+> 
+>  kernel/module/main.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 34e0204ea37c..010b5d69e50c 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -1124,6 +1124,8 @@ int try_to_force_load(struct module *mod, const char *reason)
+>  	add_taint_module(mod, TAINT_FORCED_MODULE, LOCKDEP_NOW_UNRELIABLE);
+>  	return 0;
+>  #else
 
-In my mind BTF for inline and for globals is for user space debuggers
-or in case of inline for libbpf re: Jiri's series.
+Hi Chao,
 
-The kernel doesn't use them.
-So I don't buy size concern of combining two together.
-2Mbyte or 13Mbyte mmaped is the same thing for user space.
+Thank you for your suggestion.
 
-Also if we start forking such inline vs global now it won't scale.
-resolve_btfid, sysfs, build system even packaing would need
-to be aware of such things.
-Then CI test matrix and kconfig multipliers
-I'd rather rename vmlinux.inline to .extra of whatever name
-and keep adding all future things to it.
+> +	pr_err("%s: %s: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
+> +	       mod->name, reason);
+>  	return -ENOEXEC;
+>  #endif
+>  }
 
+How about:
 
->> Also drop DATASECs. kallsyms has the addresses.
->> Without the offsets there is nothing to dedup, nothing overlaps, and
->> kallsyms can stay where it is.
->
-> for static globals name is not unique, so having offset/address would
-> allow to disambiguate them, no?
+    pr_err("%s: %s: cannot force load: CONFIG_MODULE_FORCE_LOAD is not enabled\n",
+           mod->name, reason);
 
-idead of encoding file/CU in BTF makes sense to me.
+I think adding "cannot force load" makes it immediately clear why
+CONFIG_MODULE_FORCE_LOAD is relevant.
 
-I mainly didn't like datasec because of dedup special cases.
-If you feel dedup concerns are overblown, then sure.
+Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
 
-but vmlinux.global, vmlinux.macros (I'd love if we could store
-#defines into BTF somehow), and all other future BTF extensions
-for debugging and for userspace should go into one.
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.25.1
+> 
+> 
 
+Kind regards,
+-- 
+Aaron Tomlin
