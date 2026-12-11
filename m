@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952839;
-	b=Io4wplAsudRTfaoq5yPqIXMyuGD50hI73Ddrf1dyUUVHXgCFxCrH0Fp8EeDvCrJP3jDS
-	 z5DgjOCs4MDPk00zkbhvRrhd7Htk1JSzg/9OH3fiinfxXOImJ7MrsxXk0B+bCkI8OGyF5
-	 f64Tm+9KoeDIiQFBc5gRocU8Zhkxtlc8bo0xXez/9d8LROZE2x/R7pGCKVhHrLKCC4ND5
-	 IqFehYY1QhvOAnfO4MajL2SSZNGYnbz407GOG7RRuUuEFHtcdZukAwxDj1t8Y23e/ocRI
-	 nAniAvKPopyISMV3eAv5CVVGPNI6pk9Ijz2CC3x44cLQWmQ3MCvTvh7PD1FsmHQEEwg==
+	t=1796952845;
+	b=dYcnd2fVeyz2/A4FR61gdtvIeTeK9mLMoWYYPoIgOhtynD8242howU9kbsroiR5A8xsv
+	 a0niewKQdYwbEx3BpKlGGpEwZ/KNEmMPjyg1wgl+WRAo1n2+bCEtDiEc/Eebi6NIXHN3G
+	 xo21SaBQHW/PmjboZgT2oLrnhKZK9cqvzo1JMVWaIONWqx7f06+VtZbLS5hP6McZcsEmr
+	 PNnEpR8IJzReOLr7rWHG2sBqPEzuNM6iUZBJpxolSoZ5IFUEe0Gj5xOg+6MQNZECIMHuA
+	 A7P7Ho03aNkMnCMQBL/h0W6kO+F62C0R66o7v3FMg2I+JzV3EDpPODJUMwl/RUp7IOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952845;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=vB1uA4pD5t3P5CwxusObNzw9SXrNpQBAAxYMRPYsYuw=;
-	b=x+udMzmom0+J81KVNj+mjZKk6R2N7iPo00qvaIppq6Of5nyv515enatOFQ8tNxBDeJeI
-	 a/CRC6qzMhoHzRIM8ERM9Hw+iArLiYMLLetlxmWPVMSnvcWJm7Jiwk7/Q+JQGq8givfFq
-	 J/UI93fAmIZZOWYKiCSpuRJl3agrzoGYZp7rj6HAmTmvEuDw2BhxM/GivArsSTT5VC4Kf
-	 +0NEwKC7hh6BsqQzHS1h2yH+4DLSMYvYy/6aC79ScEa1lv12yBrDKd77nR/vrL4uc1Wir
-	 1a6J3Gsye7rTSlvmCAT19CAaTTljWj0IOo4lixaPCCPrtx0pdxArAd+16Gr97X0mBQw==
+	bh=uxOaKsHrkUXb4R5jZSp0IPW1IQm0JP8lN3IumZ/ejeU=;
+	b=vrz12ozbajXhG6dl6zkTDQHKVf1Spo+wNY6X1FA6jC6yDPv5Dy7ZeXmTN+7L5PCHHwre
+	 RVyranfgfydexYGiAWIgX1owYdU5AVPO+SJl+Fc3DMaAsFcgHNfpUfJ2pKZ1oJ5Pd1Gmw
+	 3/SUvvqxugqVnZbK7k//kIF6rSejh4iq2+Z6KCwXm+zGhzewAkC+UOKg1qMSOhvjRTe3M
+	 YYhqIaz/6neNI52wGg5NEpCbmqB609P+mSOZKNU42M7B0Qmx+bQbzNkVZXjf2hED9anAP
+	 VxpcUhTFLnNo9/M8jO/7P7gY9/5gnpsVFQkj8B9gDOr4tBqmte2xCOE+OHzYlOz8rlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wci2bMPU;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DpqPR+oK;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BCD606A32F
-	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 01:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BCD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8507606A32D
+	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 01:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8507606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wci2bMPU
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so514993eec.1
-        for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 17:33:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DpqPR+oK
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so647585eec.1
+        for <linux-modules@vger.kernel.org>; Thu, 10 Dec 2026 17:34:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952838; x=1797557638; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796952844; x=1797557644; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vB1uA4pD5t3P5CwxusObNzw9SXrNpQBAAxYMRPYsYuw=;
-        b=Wci2bMPUYsVUVaxQLipwFy16b9yncgP9d9ds9ZWqKFtxCVdnmjGK00E7rm6Sw9RX7l
-         VCI8LXRjvjr6y8T766eAk314lJKMUGON935EjCtflWjKy8acH35HXVug5SzPkcf2XuZI
-         4WboCyftYJV061bj8Dno0uBwrB0L00oSW+r99yOz9NtaNKeUsVmpAtRodDiWxeX/0bNM
-         zM9pq+dZMBozHC6CoKarPKYQC3bOb3jBFufL9lTOplVJe+DxdDzKgb6GzpmmSZVPdVKe
-         w0sr4DmubV/8aqc39J8NqfXzNvCZxXBcT6YdpTYLQ+Cunh1diRvo4gejjGaXmMpzrO9P
-         5VrQ==
+        bh=uxOaKsHrkUXb4R5jZSp0IPW1IQm0JP8lN3IumZ/ejeU=;
+        b=DpqPR+oKEWyx5ywfzdw+JbRYzlR2lm7NiNUzGlrXtQpKpIiXzFqKrWQwsZx6qm8X9l
+         ssIdA3qxKAjwKSfOSFdFUJiJkGfdIbi8MtBj5vd8HQctIzTxxIZkSOZcYT9vJv85/Eik
+         4ymZ7L5UpopUe/RBawt/OVeupaP3lQ+gbuZ826R+qCFqH5n8gVCF1ozf+keoHL83fgR7
+         Sdql0JAXLXxqttciGsnQutWMYho+drshFVooG0sxnOGtMmPtTFSO8hxZLRo5fORdb4r1
+         fKPIyq0ecayZZRnLeA/1FN+Ovuw5Jqy+5h9DQiZxI3XduQ8+2z83RXVQjv4gV2/ZALC2
+         XvgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952838; x=1797557638;
+        d=1e100.net; s=20260707; t=1796952844; x=1797557644;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vB1uA4pD5t3P5CwxusObNzw9SXrNpQBAAxYMRPYsYuw=;
-        b=S7MDgR1Owy1bDDLUxE+FXRlImQNigdJsAUcTDX7oxp4kt0vU8rztF5U5mjTjBvF+Cl
-         6Q1TizJRrOx9R4oX6NPC31iczIwwrOndUOAZwzd+HLDW5xkqoD0odOe+jEox4ol9u+8w
-         PwikAtyj8W/6z8HhpUasOb8d6IZjtC7ABQiMS72u078vMlTLBDF/2G8/KcR3Dp9XGkvZ
-         6ZJGRSRZ8cmdA/8PA94XRFi7GJWnTM38MTiPwZZHOTbUaC0Koi3GDEbVMH5qRlyuni9L
-         Atl2fbx7XhvKBXLn1Ae9jbWiqNW6Tjw62WpwbjAYko/kJ0PFT0P510pj6PZMjpmPnbli
-         p5MA==
-X-Forwarded-Encrypted: i=1; AL+hErG83cHgMF95tY64zC5hC1cGFbNAdyDdKxU3Ys2BbJDr0X0jmLX67+e6es19KrHpe/0O50IA2LpLWuRUJHOJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL5bJAHRBPE8CVBR0UzmWLn+a54dKYePVy/XWM0dbNT0lo8PX3
-	3uMlIZe/tyG0qD32Hvj6nle/PEDKegxciQt3XQtrBtZZ6pD5bKf5uAUnLbJkNZnJmFLpLiyvLeE
-	1NWbjzhNSo0i5Eg==
-X-Received: from dybho47.prod.google.com ([2002:a05:7300:c6af:b0:387:6d09:a4ae])
+        bh=uxOaKsHrkUXb4R5jZSp0IPW1IQm0JP8lN3IumZ/ejeU=;
+        b=tK+0+yaX48d4h72kEVwIRS6y42YuSX20L/HzHg7vdWYQRs6u0ZS9Q6HZq/QIkX+y4c
+         Y7yUrtWkJvWgKizuG76YB7jxj10f8UjAezdGOMZXYyEnXp+jHhOC0lHrB+t7qkrHAOVA
+         /PG36SpoEfF/66UYlPntA1DeJ2zS5LnmMe4stYf3j8fzh4oiy6v7svdBX5niUVtvckyA
+         0uBq61RlER4VPdgryw6ixy+OTebUX0pLPMylXUK8ML6ugQv6vkwg5IN9iZrovXAmwY5C
+         t+As0g1OP59Lmn/ny5YKaFIPKz+tETeu6FUYkYG0VS2XBSkza8PcTIzRSi/OcD/kkjVg
+         PqRA==
+X-Forwarded-Encrypted: i=1; AL+hErHNr1WAUrY7ioiUwovdzp+PfpxiiF5LWDoxYoaVGOqhr/d4hhOkx49u+UGpTntlyfWP7Xx+JACYyzod0Qmd@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAUOHeF07T9ymxuGpAw5KXugcOLLDvY6UkgEK4xp/YZi2uPnII
+	dNjqNT5r14DvYl16oaZzbrcsJ0QVKs3uVmBUxLwZlQtMMmBlPeQ3E7ofAteY5/kHg39aZz0DQip
+	TmjuMeFNneM55Mg==
+X-Received: from dybvk12.prod.google.com ([2002:a05:7301:53cc:b0:387:27c3:7fd9])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:72c8:b0:387:491d:728d with SMTP id 5a478bee46e88-389e34b0aadmr1170849eec.1.1796952837518;
- Thu, 10 Dec 2026 17:33:57 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:16 -0800
+ 2002:a05:7300:6c84:b0:387:db0:ed7d with SMTP id 5a478bee46e88-389e361240amr999650eec.15.1796952843611;
+ Thu, 10 Dec 2026 17:34:03 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:32:17 -0800
 In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-14-wusamuel@google.com>
-Subject: [PATCH v5 4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+Message-ID: <20261211013215.2443888-15-wusamuel@google.com>
+Subject: [PATCH v5 5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
 From: Samuel Wu <wusamuel@google.com>
 To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
@@ -101,96 +101,62 @@ Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-To find a few kernel symbols, users such as libbpf parse all of
-/proc/kallsyms, which is several MB and text based.
+Symbolizers such as Perfetto read all of /proc/kallsyms and keep a
+sorted copy in memory to resolve addresses.
 
-Add the KALLSYMS_QUERY_BY_NAME ioctl. It finds a symbol by exact name or
-by prefix in the entries of /proc/kallsyms, with vmlinux matches first,
-and optionally in a single module with query_module, or all modules by
-default. Each call returns one match and its position; pos + 1 continues
-the search, until -ENOENT. The output returns the address, the size, and
-optional name and module buffers. A buffer that is too small gives
--ENAMETOOLONG and the required size.
+Add the KALLSYMS_QUERY_BY_ADDR ioctl. It returns the symbol that covers
+an address, from the same sources and in the same order as %pS. BPF JIT
+symbols are hidden when /proc/kallsyms hides them. query_flags must be
+0; it is reserved for other modes.
 
-vmlinux symbols are found with a lower-bound binary search on the sorted
-names, module and BPF symbols in one pass, and ftrace and kprobe symbols
-with the per-index getters that read() uses.
-
-For versioning, the struct carries their sizes, so the command does not
-change when the struct grows.
-
-The command uses 'f' 0x30; register 0x30 in ioctl-number.rst.
+The command uses 'f' 0x31; register 0x31 in ioctl-number.rst.
 
 Suggested-by: Andrii Nakryiko <andrii@kernel.org>
 Acked-by: Andrii Nakryiko <andrii@kernel.org>
 Signed-off-by: Samuel Wu <wusamuel@google.com>
 ---
- .../userspace-api/ioctl/ioctl-number.rst      |   1 +
- include/uapi/linux/fs.h                       |  45 +++
- kernel/kallsyms.c                             | 298 ++++++++++++++++++
- 3 files changed, 344 insertions(+)
+ .../userspace-api/ioctl/ioctl-number.rst      |  2 +-
+ include/uapi/linux/fs.h                       | 13 +++++
+ kernel/kallsyms.c                             | 57 +++++++++++++++++++
+ 3 files changed, 71 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index fbc3537fc9ee..f5dbb597257a 100644
+index f5dbb597257a..d9b66e7a29b7 100644
 --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
 +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -250,6 +250,7 @@ Code  Seq#    Include File                                             Comments
+@@ -250,7 +250,7 @@ Code  Seq#    Include File                                             Comments
  'f'   00-0F  fs/ocfs2/ocfs2_fs.h                                       conflict!
  'f'   10-11  linux/fs.h                                                conflict! procfs ioctls (PROCFS_IOCTL_MAGIC)
  'f'   13-27  linux/fscrypt.h
-+'f'   30     linux/fs.h                                                procfs kallsyms ioctls (PROCFS_IOCTL_MAGIC)
+-'f'   30     linux/fs.h                                                procfs kallsyms ioctls (PROCFS_IOCTL_MAGIC)
++'f'   30-31  linux/fs.h                                                procfs kallsyms ioctls (PROCFS_IOCTL_MAGIC)
  'f'   81-8F  linux/fsverity.h
  'g'   00-0F  linux/usb/gadgetfs.h
  'g'   20-2F  linux/usb/g_printer.h
 diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-index a46c33692aa2..19978ee7950b 100644
+index 19978ee7950b..27e43689d206 100644
 --- a/include/uapi/linux/fs.h
 +++ b/include/uapi/linux/fs.h
-@@ -674,6 +674,51 @@ struct procmap_query {
- 	__u64 build_id_addr;		/* in */
+@@ -676,6 +676,7 @@ struct procmap_query {
+ 
+ /* /proc/kallsyms ioctls. -EPERM if the opener cannot see kernel addresses. */
+ #define KALLSYMS_QUERY_BY_NAME	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_MAGIC, 48, 0)
++#define KALLSYMS_QUERY_BY_ADDR	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_MAGIC, 49, 0)
+ 
+ enum kallsyms_query_flags {
+ 	/* Match query_name as a prefix. */
+@@ -719,6 +720,18 @@ struct kallsyms_query_by_name {
+ 	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
  };
  
-+/* /proc/kallsyms ioctls. -EPERM if the opener cannot see kernel addresses. */
-+#define KALLSYMS_QUERY_BY_NAME	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_MAGIC, 48, 0)
-+
-+enum kallsyms_query_flags {
-+	/* Match query_name as a prefix. */
-+	KALLSYMS_QUERY_NAME_PREFIX = 0x01,
-+};
-+
 +/*
-+ * Symbol returned by a query. Each buffer pointer and its *_len must both be
-+ * set or both be 0. When set, the kernel sets *_len to the string size
-+ * including the NUL, even if the buffer is too small and the ioctl fails with
-+ * -ENAMETOOLONG. The module name of a vmlinux symbol is "".
++ * Find the /proc/kallsyms entry that covers query_addr, or return -ENOENT.
++ * ftrace trampolines and kprobe pages are not resolved yet.
 + */
-+struct kallsyms_query_sym {
-+	__u64 sym_addr;		/* out - start address */
-+	__u64 sym_size;		/* out - bytes to next symbol, 0 if unknown */
-+	__u64 sym_name;		/* in - user ptr to name buffer, or 0 */
-+	__u64 sym_name_len;	/* in/out - buffer size / string size */
-+	__u64 sym_module;	/* in - user ptr to module name buffer, or 0 */
-+	__u64 sym_module_len;	/* in/out - buffer size / string size */
-+};
-+
-+/*
-+ * Find a symbol by exact name, or by prefix with KALLSYMS_QUERY_NAME_PREFIX,
-+ * in the entries of /proc/kallsyms, except undefined module symbols. vmlinux
-+ * matches come first. A query_module of "vmlinux" selects the core kernel;
-+ * any other name selects that module's symbol table, excluding freed init
-+ * functions and pseudo-modules ("bpf", "__builtin__*").
-+ *
-+ * Each call returns one match and sets pos to its position, even on
-+ * -ENAMETOOLONG. Start with pos 0 and use pos + 1 for the next match, until
-+ * -ENOENT. Use pos only with the same query. Matches can be skipped or
-+ * repeated if symbols change between calls.
-+ */
-+struct kallsyms_query_by_name {
-+	__u64 size;		/* in - sizeof(struct kallsyms_query_by_name) */
-+	__u64 query_flags;	/* in - enum kallsyms_query_flags */
-+	__u64 query_name;	/* in - user ptr to name or prefix */
-+	__u64 query_module;	/* in - user ptr to "vmlinux", module name, or 0 */
-+	__u64 pos;		/* in/out - start position / match position */
++struct kallsyms_query_by_addr {
++	__u64 size;		/* in - sizeof(struct kallsyms_query_by_addr) */
++	__u64 query_flags;	/* in - must be 0 */
++	__u64 query_addr;	/* in - kernel address */
 +	__u64 sym;		/* in - user ptr to struct kallsyms_query_sym */
 +	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
 +};
@@ -199,327 +165,80 @@ index a46c33692aa2..19978ee7950b 100644
   * Shutdown the filesystem.
   */
 diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
-index 053e99ca1444..b3833babd498 100644
+index b3833babd498..55f443165919 100644
 --- a/kernel/kallsyms.c
 +++ b/kernel/kallsyms.c
-@@ -31,6 +31,8 @@
- #include <linux/kernel.h>
- #include <linux/bsearch.h>
- #include <linux/btf_ids.h>
-+#include <linux/uaccess.h>
-+#include <linux/cleanup.h>
- 
- #include "kallsyms_internal.h"
- 
-@@ -922,12 +924,308 @@ const char *kdb_walk_kallsyms(loff_t *pos)
+@@ -1204,6 +1204,61 @@ static int do_kallsyms_query_by_name(struct kallsyms_query_by_name __user *uarg)
+ 	return kallsyms_copy_sym_to_user(karg.sym, karg.sym_len, &ksym, &bufs->m);
  }
- #endif	/* CONFIG_KGDB_KDB */
  
-+struct kallsyms_sym_match {
-+	unsigned long addr;
-+	unsigned long size;
-+	char name[KSYM_NAME_LEN];
-+	char modname[MODULE_NAME_LEN];
-+};
-+
-+static long kallsyms_copy_str_from_user(char *dst, size_t size, u64 usrc)
-+{
-+	long len = strncpy_from_user(dst, u64_to_user_ptr(usrc), size);
-+
-+	if (len < 0)
-+		return len;
-+	if (len == 0)
-+		return -EINVAL;
-+	if (len == size)
-+		return -ENOENT;
-+	return len;
-+}
-+
-+static int kallsyms_copy_struct_from_user(void *kdst, size_t ksize,
-+					  size_t min_size, const void __user *usrc, u64 usize)
-+{
-+	if (usize > PAGE_SIZE)
-+		return -E2BIG;
-+	if (usize < min_size)
-+		return -EINVAL;
-+	return copy_struct_from_user(kdst, ksize, usrc, usize);
-+}
-+
-+static int kallsyms_copy_query_from_user(void *karg, size_t ksize,
-+					 size_t min_size, const void __user *uarg)
-+{
-+	u64 usize;
-+
-+	if (copy_from_user(&usize, uarg, sizeof(usize)))
-+		return -EFAULT;
-+	return kallsyms_copy_struct_from_user(karg, ksize, min_size, uarg, usize);
-+}
-+
-+static int kallsyms_copy_sym_from_user(struct kallsyms_query_sym *ksym, u64 usym, u64 usym_len)
-+{
-+	size_t min_size = offsetofend(struct kallsyms_query_sym, sym_module_len);
-+	int err = kallsyms_copy_struct_from_user(ksym, sizeof(*ksym), min_size,
-+						 u64_to_user_ptr(usym), usym_len);
-+	if (err)
-+		return err;
-+	if (!!ksym->sym_name != !!ksym->sym_name_len ||
-+	    !!ksym->sym_module != !!ksym->sym_module_len)
-+		return -EINVAL;
-+	return 0;
-+}
-+
-+static int kallsyms_copy_str_to_user(u64 ubuf, u64 *ulen, const char *str)
-+{
-+	u64 buf_len = *ulen;
-+	size_t len;
-+
-+	if (!ubuf)
-+		return 0;
-+
-+	len = strlen(str) + 1;
-+	*ulen = len;
-+	if (buf_len < len)
-+		return -ENAMETOOLONG;
-+	return copy_to_user(u64_to_user_ptr(ubuf), str, len) ? -EFAULT : 0;
-+}
-+
 +/*
-+ * Both strings are always tried and *ksym is always copied back (so
-+ * -ENAMETOOLONG returns the required sizes); the first error is preserved.
++ * Look up symbol from addr. Copy the module name under RCU, and hide BPF JIT
++ * symbols as /proc/kallsyms hides them.
 + */
-+static int kallsyms_copy_sym_to_user(u64 usym, u64 usym_len,
-+				     struct kallsyms_query_sym *ksym,
-+				     const struct kallsyms_sym_match *m)
++static int kallsyms_query_addr(unsigned long addr, struct kallsyms_sym_match *m)
 +{
-+	size_t copy_sz = min_t(size_t, usym_len, sizeof(*ksym));
-+	int err, ret;
++	unsigned long offset;
++	char *modname;
 +
-+	ksym->sym_addr = m->addr;
-+	ksym->sym_size = m->size;
++	guard(rcu)();
++	if (!kallsyms_lookup_buildid(addr, &m->size, &offset, &modname, NULL, m->name))
++		return -ENOENT;
 +
-+	ret = kallsyms_copy_str_to_user(ksym->sym_name, &ksym->sym_name_len, m->name);
-+	err = kallsyms_copy_str_to_user(ksym->sym_module, &ksym->sym_module_len, m->modname);
-+	ret = ret ?: err;
-+
-+	if (copy_to_user(u64_to_user_ptr(usym), ksym, copy_sz))
-+		ret = ret ?: -EFAULT;
-+
-+	return ret;
-+}
-+
-+/* pos = (sec << 32) | idx. Sections start at 1, so pos 0 means start. */
-+enum kallsyms_query_sec {
-+	KSYM_SEC_VMLINUX = 1,
-+	KSYM_SEC_MODULE,
-+	KSYM_SEC_FTRACE,
-+	KSYM_SEC_BPF,
-+	KSYM_SEC_KPROBE,
-+	KSYM_SEC_MAX,
-+};
-+
-+static int kallsyms_query_name_vmlinux(unsigned int *idx,
-+				       const struct kallsyms_name_query *q,
-+				       struct kallsyms_sym_match *m)
-+{
-+	unsigned int high = kallsyms_num_syms;
-+	unsigned int low = *idx;
-+	unsigned int seq;
-+
-+	/* pos + 1 usually points at the next match, so try it first. */
-+	if (low > 0 && low < high) {
-+		int cmp;
-+
-+		seq = get_symbol_seq(low);
-+		kallsyms_expand_symbol(get_symbol_offset(seq), m->name, KSYM_NAME_LEN);
-+		cmp = strncmp(m->name, q->name, q->cmp_len);
-+		if (!cmp)
-+			goto found;
-+		if (cmp > 0)
++	/* Outside vmlinux, only BPF JIT symbols have no module name. */
++	if (!modname && !is_ksym_addr(addr)) {
++		if (!bpf_jit_kallsyms_enabled())
 +			return -ENOENT;
-+		low++;
++		modname = "bpf";
 +	}
 +
-+	while (low < high) {
-+		unsigned int mid = low + (high - low) / 2;
-+
-+		seq = get_symbol_seq(mid);
-+		kallsyms_expand_symbol(get_symbol_offset(seq), m->name, KSYM_NAME_LEN);
-+		if (strncmp(m->name, q->name, q->cmp_len) < 0)
-+			low = mid + 1;
-+		else
-+			high = mid;
-+	}
-+	if (low >= kallsyms_num_syms)
-+		return -ENOENT;
-+
-+	seq = get_symbol_seq(low);
-+	kallsyms_expand_symbol(get_symbol_offset(seq), m->name, KSYM_NAME_LEN);
-+	if (strncmp(m->name, q->name, q->cmp_len))
-+		return -ENOENT;
-+
-+found:
-+	m->addr = kallsyms_sym_address(seq);
-+	m->modname[0] = '\0';
-+	*idx = low;
++	m->addr = addr - offset;
++	strscpy(m->modname, modname ?: "", MODULE_NAME_LEN);
 +	return 0;
 +}
 +
-+static int kallsyms_query_name_other(unsigned int sec, unsigned int *idx,
-+				     const struct kallsyms_name_query *q,
-+				     struct kallsyms_sym_match *m)
++static int do_kallsyms_query_by_addr(struct kallsyms_query_by_addr __user *uarg)
 +{
-+	int exported;
-+	char type;
-+	int err;
-+
-+	if (sec == KSYM_SEC_BPF) {
-+		strscpy(m->modname, "bpf", MODULE_NAME_LEN);
-+		return bpf_kallsyms_query_name(idx, q, &m->addr, m->name);
-+	}
-+	if (sec == KSYM_SEC_KPROBE)
-+		strscpy(m->modname, "__builtin__kprobes", MODULE_NAME_LEN);
-+
-+	do {
-+		if (sec == KSYM_SEC_KPROBE)
-+			err = kprobe_get_kallsym(*idx, &m->addr, &type, m->name);
-+		else
-+			err = ftrace_mod_get_kallsym(*idx, &m->addr, &type, m->name,
-+						     m->modname, &exported);
-+		if (!err && !strncmp(m->name, q->name, q->cmp_len))
-+			return 0;
-+		(*idx)++;
-+		cond_resched();
-+	} while (!err);
-+
-+	return -ENOENT;
-+}
-+
-+/* Find the first match at or after *@pos, and set *@pos to its position. */
-+static int kallsyms_query_name(const struct kallsyms_name_query *q,
-+			       unsigned int first_sec, unsigned int end_sec,
-+			       struct kallsyms_sym_match *m, u64 *pos)
-+{
-+	unsigned int sec = *pos >> 32;
-+	unsigned int idx = (u32)*pos;
-+	unsigned long size;
-+	unsigned long offset;
-+	int err;
-+
-+	if (sec < first_sec) {
-+		sec = first_sec;
-+		idx = 0;
-+	}
-+
-+	for (; sec < end_sec; sec++, idx = 0) {
-+		if (sec == KSYM_SEC_VMLINUX)
-+			err = kallsyms_query_name_vmlinux(&idx, q, m);
-+		else if (sec == KSYM_SEC_MODULE)
-+			err = module_kallsyms_query_name(&idx, q, &m->addr, m->name, m->modname);
-+		else
-+			err = kallsyms_query_name_other(sec, &idx, q, m);
-+		if (!err) {
-+			/* A lookup that lands inside another symbol gives no size */
-+			m->size = 0;
-+			if (kallsyms_lookup_size_offset(m->addr, &size, &offset) && !offset)
-+				m->size = size;
-+			*pos = ((u64)sec << 32) | idx;
-+			return 0;
-+		}
-+	}
-+	return -ENOENT;
-+}
-+
-+struct kallsyms_query_bufs {
-+	char query_name[KSYM_NAME_LEN];
-+	char query_module[MODULE_NAME_LEN];
-+	struct kallsyms_sym_match m;
-+};
-+
-+static int do_kallsyms_query_by_name(struct kallsyms_query_by_name __user *uarg)
-+{
-+	unsigned int first_sec = KSYM_SEC_VMLINUX;
-+	unsigned int end_sec = KSYM_SEC_MAX;
-+	struct kallsyms_query_by_name karg;
-+	struct kallsyms_name_query q = {};
++	struct kallsyms_query_by_addr karg;
 +	struct kallsyms_query_sym ksym;
-+	long len;
++	struct kallsyms_sym_match m;
 +	int err;
 +
 +	err = kallsyms_copy_query_from_user(&karg, sizeof(karg),
-+					    offsetofend(struct kallsyms_query_by_name, sym_len),
++					    offsetofend(struct kallsyms_query_by_addr, sym_len),
 +					    uarg);
 +	if (err)
 +		return err;
 +
-+	if (karg.query_flags & ~KALLSYMS_QUERY_NAME_PREFIX)
++	if (karg.query_flags)
 +		return -EINVAL;
 +
 +	err = kallsyms_copy_sym_from_user(&ksym, karg.sym, karg.sym_len);
 +	if (err)
 +		return err;
 +
-+	struct kallsyms_query_bufs *bufs __free(kfree) = kmalloc_obj(*bufs);
-+	if (!bufs)
-+		return -ENOMEM;
++	if (karg.query_addr > ULONG_MAX)
++		return -ENOENT;
 +
-+	len = kallsyms_copy_str_from_user(bufs->query_name, sizeof(bufs->query_name),
-+					  karg.query_name);
-+	if (len < 0)
-+		return len;
-+
-+	q.name = bufs->query_name;
-+	q.cmp_len = len;
-+	if (!(karg.query_flags & KALLSYMS_QUERY_NAME_PREFIX))
-+		q.cmp_len++;
-+
-+	if (karg.query_module) {
-+		len = kallsyms_copy_str_from_user(bufs->query_module, sizeof(bufs->query_module),
-+						  karg.query_module);
-+		if (len < 0)
-+			return len;
-+		if (!strcmp(bufs->query_module, "vmlinux")) {
-+			end_sec = KSYM_SEC_VMLINUX + 1;
-+		} else {
-+			first_sec = KSYM_SEC_MODULE;
-+			end_sec = KSYM_SEC_MODULE + 1;
-+			q.modname = bufs->query_module;
-+		}
-+	}
-+
-+	err = kallsyms_query_name(&q, first_sec, end_sec, &bufs->m, &karg.pos);
++	err = kallsyms_query_addr(karg.query_addr, &m);
 +	if (err)
 +		return err;
 +
-+	if (copy_to_user(&uarg->pos, &karg.pos, sizeof(karg.pos)))
-+		return -EFAULT;
-+	return kallsyms_copy_sym_to_user(karg.sym, karg.sym_len, &ksym, &bufs->m);
++	return kallsyms_copy_sym_to_user(karg.sym, karg.sym_len, &ksym, &m);
 +}
 +
-+static long kallsyms_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+{
-+	struct seq_file *m = file->private_data;
-+	struct kallsym_iter *iter = m->private;
-+	void __user *uarg = (void __user *)arg;
-+
-+	switch (cmd) {
-+	case KALLSYMS_QUERY_BY_NAME:
-+		return iter->show_value ? do_kallsyms_query_by_name(uarg) : -EPERM;
-+	default:
-+		return -ENOIOCTLCMD;
-+	}
-+}
-+
- static const struct file_operations kallsyms_fops = {
- 	.open		= kallsyms_open,
- 	.read_iter	= seq_read_iter,
- 	.splice_read	= copy_splice_read,
- 	.llseek		= seq_lseek,
- 	.release	= seq_release_private,
-+	.unlocked_ioctl	= kallsyms_ioctl,
-+	.compat_ioctl	= compat_ptr_ioctl,
- };
- 
- static int __init kallsyms_init(void)
+ static long kallsyms_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ {
+ 	struct seq_file *m = file->private_data;
+@@ -1213,6 +1268,8 @@ static long kallsyms_ioctl(struct file *file, unsigned int cmd, unsigned long ar
+ 	switch (cmd) {
+ 	case KALLSYMS_QUERY_BY_NAME:
+ 		return iter->show_value ? do_kallsyms_query_by_name(uarg) : -EPERM;
++	case KALLSYMS_QUERY_BY_ADDR:
++		return iter->show_value ? do_kallsyms_query_by_addr(uarg) : -EPERM;
+ 	default:
+ 		return -ENOIOCTLCMD;
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
