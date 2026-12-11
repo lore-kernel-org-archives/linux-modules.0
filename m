@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954002;
-	b=z406/XahhRMu52m1t0oXyim+BpMHth/8JT402vbEzL1GJ6jCmB+y5VqhQ1F5tQ73oXpt
-	 0ZgQXPY/Vos1f7AtSDtSBiMNiZ1NEzNX0IqAaudGuKqwimkaQLJ1ZHXq4bmIB4uKiwEcB
-	 ezA18IfP+LYPtd3I/Uvpr3S1MIK8oXu+pHHITKpnzVnjgtB9+mtdlcj8DniALjXM5GRoh
-	 SJXBTeZIhQ/n7dOBaciImqnTLhbXlJZPjU13l2OX77Grb3FuS1ninwfRIbFREsi7QcdOZ
-	 xLyskvO6Wl8YZjXXpvkqtQRr4CWCrFjG/ftmL7h/fKGNZrWOFSLJhf3Pfw9+YRqKxjQ==
+	t=1796964008;
+	b=clyuoAz3YGLUmfR8iYEyuZDINUtkP9G85zCd7l2G+R5romY84+B5o7TR0f27kYrR1caY
+	 2se1GuQEPe0mPhSlprS9mgPw1MGi7VgcqWzof6++hJkIZ93cw9U6nmbn3TNMsWZDdj6Nj
+	 Ok8SVv7WFG5x2jaA6LTTfd6OayK8S7V3lSQ2jl2ntGYJdUtD9GfX8miaEnXHDWd0JeGH3
+	 GFB2tTozrQQJWAkiWm5YtL7Yuufnsa8vdA4rjGr2N3TsQvUdNTrC4ZyLt35cZcRMAjlJR
+	 ESxjqntySwdEX4rDTjVl3UV6yh7uHNCp/hkjjXh3uu87Nz4kRdfWOmll2i+jMFlcFww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954002;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e2RhhCPSiTcAjgdf/nCcv9bjGh1ZhHNcOX/xiwWDG5k=;
-	b=3grwAJKwTZmW5/uzhs7ODUysy2nSovNoNazBTM/QNWIBPSJdxlhciT5tNwSLVDrx9NUv
-	 0Zyq1X0RYHlc/Kug55V57DVZa8dui1zUqvLhL9fNQHALO0fVYCZAz9yXsvWBGzv7FLA+d
-	 j1Bc8+vnj+PWsE39noyZaHBu3UtIBiBBA/mPwkdl5swvdh4TSLZD156YLTohhs/CHajMH
-	 olJx/fiYt4aFENkJp/sJMJwT/H3i+gGVNSBP1gh8hQ2h1OTFJ6QniCwizM7atMWiwSuoY
-	 sln2iJbtskOUj+mDp/hhslREOwUX7kUDO1qzrYEyOMIEakRZm5rQNYv+ctLPQXFS/rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964008;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pY3P066I3j04/5ar5xK+MeJYn3/yzMUkvkGi2ixzxoA=;
+	b=VxdTrnPtHjApQOR1jMIrqbLVV20ZK+xvqhhtplW3fdYg/hWGly6AIy7UDa3CoWuydwCf
+	 0ecqovmTRfKIXc62udOROqp98N9rmhrmwldKQNeXUi16EMXfCbrUxOC5U/ejqQDHhc9GA
+	 DgdRvaPWaxySqFiurZ3O6aaazaNdPPqmDh0Z1Hr06IlqRA7tlc4NQ6RqSb/8tBBpQN4P5
+	 AUasJYWnyhkwSj7gmmxwT7i3DEoPcNRoIOQgNpWYF62TNfceHYfHYob6QCXgMT9SVdJtE
+	 wJ9nifnd65htlOZA45ZfiTDdfIXKhmybgP1A8xQKrAA//dj5MAnXkOde7wYN5MDVKoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+KUbJs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3448606A330;
-	Fri, 11 Dec 2026 01:53:22 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=N5DY5CZJ;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB833606A31A;
+	Fri, 11 Dec 2026 04:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB833606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY+KUbJs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AE521F00A04;
-	Fri, 11 Dec 2026 01:53:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796954002;
-	bh=e2RhhCPSiTcAjgdf/nCcv9bjGh1ZhHNcOX/xiwWDG5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mY+KUbJsFjFd+RsiuZ3Jp77bemCsHJNlMTkR5YY/hCKtSxpkDFzJc7sL3JV93Q6AE
-	 F+AG1y9smAHTDt9KNQMv+VZv7KnkBipCInquXEmPtWq4u9Vn2AMPwBbp2RHb6WsIXy
-	 w8bdILP3uR0PpIdvpcj3BiaICt9DYsbWvHrG26PTYvvRvnkHdOefwtHOKkWONUqs5+
-	 BtnAv4agwSTeHc0abE0ygngebrekGGnWXUkLATS3h+IT6Ox6BEU1c5qbAPQn85QMW6
-	 fNfTGOI/+OEi8CHxYsyXG6z9KadaS8dzHJHJZKv6f+JTQTpvc9971IjS9zBc60QtX8
-	 3jH+G1fjqNklw==
-Message-ID: <sashiko-outbox-262325@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to
- /proc/kallsyms
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Samuel Wu" <wusamuel@google.com>
-Cc: bpf@vger.kernel.org, linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261211013215.2443888-15-wusamuel@google.com>
-References: <20261211013215.2443888-10-wusamuel@google.com>
- <20261211013215.2443888-15-wusamuel@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=N5DY5CZJ
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 5512420B7167; Thu, 10 Dec 2026 20:39:57 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5512420B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796963997;
+	bh=pY3P066I3j04/5ar5xK+MeJYn3/yzMUkvkGi2ixzxoA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=N5DY5CZJVlZ8cLYquzhZCbt6M1x3Kc4Db8Qe6b2XjFjpsH71jSSyg4iPMC1gAE4E4
+	 UacwUz4V8OhhuFErFlmJeLcIwJW2nrGj7/dHCF180tfs6A9ev5gH6+iG+cW4ueHLog
+	 FhR7nDvSrttfj/Vb7G2CqMu5KCYIleZb6E85VLIA=
+Date: Thu, 10 Dec 2026 20:39:57 -0800
+From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+	ssengar@microsoft.com, srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
+ SMP bringup on x86
+Message-ID: <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
+ <20261210230426.GB1957487@google.com>
+ <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,106 +74,58 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 01:53:21 +0000
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="QTxElEm7WY4oFjv8"
+Content-Disposition: inline
+In-Reply-To: <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kallsyms: kallsyms_query_addr() returns bogus symbol for
-  gate-area addresses
-- [Low] kallsyms: stale modname on miss breaks BPF check in
-  kallsyms_query_addr()
---
 
-commit 899d830bbf1fb666087313fbc2a808e0f30694ef
-Author: Samuel Wu <wusamuel@google.com>
+--QTxElEm7WY4oFjv8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
+> > Speeding up boot is valuable, even if it's only by a little bit (and
+> > mainly affecting systems with huge number of CPUs).
+>=20
+> I don't mind at all when one is speeding up the boot, as long as it is not
+> a hack.
+>=20
+> --=20
+> Regards/Gruss,
+>     Boris.
+>=20
+> https://people.kernel.org/tglx/notes-about-netiquette
 
-This commit adds the KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms to
-resolve a kernel address to its covering symbol, hiding BPF JIT symbols
-when /proc/kallsyms hides them.
 
-> diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
-> index b3833babd498d..55f4431659193 100644
-> --- a/kernel/kallsyms.c
-> +++ b/kernel/kallsyms.c
-> @@ -1204,6 +1204,61 @@ static int do_kallsyms_query_by_name(struct kallsy=
-ms_query_by_name __user *uarg)
->  	return kallsyms_copy_sym_to_user(karg.sym, karg.sym_len, &ksym, &bufs->=
-m);
->  }
-> =20
-> +/*
-> + * Look up symbol from addr. Copy the module name under RCU, and hide BP=
-F JIT
-> + * symbols as /proc/kallsyms hides them.
-> + */
-> +static int kallsyms_query_addr(unsigned long addr, struct kallsyms_sym_m=
-atch *m)
-> +{
-> +	unsigned long offset;
-> +	char *modname;
-> +
-> +	guard(rcu)();
-> +	if (!kallsyms_lookup_buildid(addr, &m->size, &offset, &modname, NULL, m=
-->name))
-> +		return -ENOENT;
+Thanks everyone for the feedback. I'll drop this approach.
 
-[Severity: Medium]
-Can kallsyms_query_addr() return an unrelated vmlinux symbol for gate-area
-addresses such as the x86_64 vsyscall page?
+Ard, if you post your cpu_features_enabled() work, or convert the
+x86 glue along those lines, I'm happy to test it on a 640-vCPU
+Hyper-V guest and report the boot time impact.
 
-is_ksym_addr() returns true when in_gate_area_no_mm(addr) is true, so
-kallsyms_lookup_buildid() routes VSYSCALL_ADDR into get_symbol_pos().
-Because that address lies above _end with no /proc/kallsyms entry, the
-lookup returns the last vmlinux symbol instead of -ENOENT.
+Separately, as mentioned below the --- in this patch, I've posted a
+patch that batches the static call text patching, which reduces the
+cost of the cross-CPU syncs on systems with many CPUs:
 
-When CONFIG_KALLSYMS_ALL is disabled and the last symbol is in inittext
-after _etext, get_symbol_pos() falls back to symbol_end =3D _etext and
-underflows m->size to near ULONG_MAX.  Rejecting in_gate_area_no_mm(addr)
-before the lookup would avoid both.
+https://lore.kernel.org/all/20261209183846.1067377-2-ssengar@linux.microsof=
+t.com/
 
-> +
-> +	/* Outside vmlinux, only BPF JIT symbols have no module name. */
-> +	if (!modname && !is_ksym_addr(addr)) {
-> +		if (!bpf_jit_kallsyms_enabled())
-> +			return -ENOENT;
-> +		modname =3D "bpf";
-> +	}
+It is independent of this change. Any feedback on it would be great.
 
-[Severity: Low]
-Can a stale modname from module_address_lookup() bypass the
-bpf_jit_kallsyms_enabled() check here?
+- Saurabh
 
-kernel/module/kallsyms.c:module_address_lookup() {
-	...
-	if (mod) {
-		if (modname)
-			*modname =3D mod->name;
-		if (modbuildid)
-			*modbuildid =3D module_buildid(mod);
+--QTxElEm7WY4oFjv8
+Content-Type: application/pgp-signature; name="signature.asc"
 
-		sym =3D find_kallsyms_symbol(mod, addr, size, offset);
+-----BEGIN PGP SIGNATURE-----
 
-		if (sym)
-			ret =3D strscpy(namebuf, sym, KSYM_NAME_LEN);
-	}
-	...
-}
+iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxt+mQAKCRBbHLbp+maJ
+pl3DAQClCkwJb8zyf3NdvvFE1pN0h4AmanxPa/zs0scGo0wxkQEAzfROb46WTKks
+GD4OMESF+RjAe8QD2sTOJKDhH4N90wM=
+=Ke2u
+-----END PGP SIGNATURE-----
 
-kallsyms_lookup_buildid() falls through to bpf_address_lookup() without
-clearing *modname when module_address_lookup() returns 0.  On x86_64 with
-EXECMEM_ROX_CACHE, a BPF prog pack can sit immediately below a module text
-region whose offset 0 has no symbol (for example, call-padding NOPs).
-
-Because bpf_tree_comp() matches addr =3D=3D ksym->end inclusively, querying
-that module base address leaves modname set to the adjacent module while
-matching the trailing BPF ksym.  kallsyms_query_addr() then skips
-bpf_jit_kallsyms_enabled() and reports the BPF symbol under that module.
-
-Assigning *modname only when sym is non-NULL in module_address_lookup()
-(or clearing *modname before bpf_address_lookup()) would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211013215.2443=
-888-10-wusamuel@google.com?part=3D5
+--QTxElEm7WY4oFjv8--
