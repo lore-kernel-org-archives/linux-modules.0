@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973395;
-	b=dh0+rqAt/Jqum6gEmKAMAOTBGuxRJdYXVAR+gnuGa/cnaL3CLgWWyTRyot6rZdgv65El
-	 8dtHjLTxVnnkN+hsjRPVZx6MUxCFa1PzfQFAcD8xva+t540V7xGdrmnJOJ4OpGGGf4re/
-	 s+PywGWDUpl0z8k+WEM53j3jaNIuIdWJ+mhPAE/bm9+k9geuBmSoP9OFmIGAcpfXCpuii
-	 klWV9uZQkVu39sz8Vc0n6GCyVdKeNQgveBRztYyPJCe+1Lg9bM1tCkxEEQJPTFjJPY+W8
-	 BRKl+EoK6Lpo8uyG/+Ic/wIFUUKefsf+Tp4rgoxCnBEmk918q74vfxpRmcZiflkoujA==
+	t=1796973396;
+	b=npqaYy6I5xJhNCDtRfu4U7aBE7Gz447ye1m++mfn/kmSPXrcjYnP20fLxPftJKVbtHuX
+	 PkjQ4JXNjNPJ6IGPZDhIhxUbuWDMVmMwPsXNsJVv2pOu2K8XDx/mxBnk0eEzpbE0eVO7w
+	 omD0GvY56XyDmYvA/NIVp3CktMg4XipbDmi4fYNCqwrPminCC4MxCaWebCO43/y1MLjOA
+	 JEGJXpoQogPnu103t+A6WFRPwQ/x2oD2kXaZxCM79vFDcSZDljguArGHvFo1zmL47uD04
+	 SrVKfvcBdr4ul01lAMCzGteek1mLf8BS1cXdVBrovsMWt5OqBtTLFW4WJuL2HCfltmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973396;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=hM89gvBtu7oDw9rq5e1xay5eEgxOUzjgsQVNjCIIk7w=;
-	b=nKizl4MiF5BfbyFS9+JK/KOhrlmzkdWkqwta73VPI1LOERXhSGCgzOWcKWOk7tM117Bf
-	 2kSBIMnDZUhbaPb+UNk6w68eraVSdtjHqaZrqDqwopdyr+A2xGFI8bc764R8bRWM9rXdV
-	 Rq+0WM4SF4OzcXUPh6UwKavk2LucwAA40097l+tKxtprdUiyQlYK0oEFwXjA214UxIInP
-	 emB1JRi/zWGLN0bMoTl4LPJ9VulfETNVNUXlzzF/hMtuBzplWRk35AO2G3i7OesT/kqxb
-	 PccAA/4qa0eXmTfUw/4Mn8VEXsfwDbsQYVmTbAkbPEu1vaOAsKLDQDtbPIfTDktQsxg==
+	bh=3JDF10FWxQ/p6XzzqX4WFJAGdWGgKHNG7Pe9a/Txj0I=;
+	b=uxhwK0q8dsLlhNgiaA7RsdjCq3qitQLrBjwbscO5NVCMXIdMeoYE432img3I+35mDMFe
+	 NgG2tq6YoFtHKGARNupo71qSlw5XTl41EESIQlurX6vzfvlK+pnYxT0EhbteFRDSegjZC
+	 vFcCGgRc14gGyJX4XTfyOla2FZ6Ue3o8ngPXHsNJKYlMsYYxjyjV3sBzJWYTOqBWwkKe8
+	 z8ky0GjD2t45m04ClYGzwq+R80rk/yjTTrFrqzrg2wQ2wBz2xfpEmIKC8lP8mCbtO7kC2
+	 ZYNKenXbGIKXe47BokEnIh36b4fCXRRw5Ez0Qo1vQCQmQ8f9CPjWDWNSx9doDE2KGzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wp.pl;
 	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=bZMGNUam;
-	arc=none smtp.remote-ip=212.77.101.12
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b="rGwiPR/L";
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE04606A325
-	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 07:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE04606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70AD7606A682
+	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 07:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70AD7606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=bZMGNUam
-Received: (wp-smtpd smtp.wp.pl 16219 invoked from network); 11 Dec 2026 08:16:25 +0100
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=rGwiPR/L
+Received: (wp-smtpd smtp.wp.pl 24470 invoked from network); 11 Dec 2026 08:16:27 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796973385; bh=hM89gvBtu7oDw9rq5e1xay5eEgxOUzjgsQVNjCIIk7w=;
+          t=1796973387; bh=3JDF10FWxQ/p6XzzqX4WFJAGdWGgKHNG7Pe9a/Txj0I=;
           h=From:To:Cc:Subject;
-          b=bZMGNUamQhndOSPNWCoMOZ3Yx1v4hvpaxy5PFdT6MFpHD4JxuTsUFouWQOMKjKiSR
-           bFxu+bCl4nyKfYPlqkwjSI4aY5B8yqNnmwVHf67FKxcoPMcB7n9ysAH6/vTqtgObVl
-           NrLoifydT0wrx2X8QQv28NMI4M+v1+8/QwDnOfhTkK3TAzIJTGget/G04a2ZUw/qa3
-           neai6wOliQnCZgA8k636Nm+S6/PWtFsNUJvPmkrV5WWBHqgo1bOnh46N4HAd8vnp44
-           6I9fBQ2bXXSC0tC/0FfuplggZrY7AO2QX8AeVRpVGq8BmzWZ5nducMVErSZh2wmQWY
-           xTQ2y4uM0kDcQ==
+          b=rGwiPR/LOiExMh+NJfhGiESsriwJmRrFY27kL1isye2nSyoQu/tUsMq5zPiw0N1GT
+           EbAMoU57eXNHT1ZOqG11EsmNlZrWdTMigv1USlNba4GzIkeBYxa8PepBTuhvV28F/B
+           Y9NIX4xeT08RzZPZkRJydjY8ITcpTbi0oxcHqO4C6qz1vsn0WTgppjEF0PpryLzsPq
+           Tp/do5S5J83Ge8Ri9FblWKdaWVF6Gy5hVk7fGSU1ueNK259lkQjXcI8aR+AwY/I7Kc
+           kkhLuXuFSqnG54f7WuVsJFduYKPOV7M1DsZeLU7Hxm//EZEUq/STYil4GxUsToFn2L
+           q6c7tWey4XGxw==
 Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
           (envelope-sender <stf_xl@wp.pl>)
           by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <linux-modules@vger.kernel.org>; 11 Dec 2026 08:16:25 +0100
+          for <linux-modules@vger.kernel.org>; 11 Dec 2026 08:16:27 +0100
 From: Stanislaw Gruszka <stf_xl@wp.pl>
 To: linux-modules@vger.kernel.org,
 	Sami Tolvanen <samitolvanen@google.com>,
@@ -62,9 +62,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Jordan Rome <linux@jordanrome.com>,
 	Viktor Malik <vmalik@redhat.com>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v4 1/3] module/kallsyms: include empty names in is_ignored_kernel_symbol()
-Date: Fri, 11 Dec 2026 08:16:21 +0100
-Message-ID: <20261211071623.20407-2-stf_xl@wp.pl>
+Subject: [PATCH v4 3/3] module/kallsyms: enable indexed text lookup for livepatch modules
+Date: Fri, 11 Dec 2026 08:16:23 +0100
+Message-ID: <20261211071623.20407-4-stf_xl@wp.pl>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261211071623.20407-1-stf_xl@wp.pl>
 References: <20261211071623.20407-1-stf_xl@wp.pl>
@@ -78,75 +78,57 @@ List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-WP-MailID: 5c486111de52420e03278a3b880f814e
+X-WP-MailID: fbb698920641d2fd35cb0dbde3e5d724
 X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [YfME]                               
+X-WP-SPAM: NO 000000A [weP0]                               
 
-Both modpost and find_kallsyms_symbol() reject empty symbol names.
-Handle them in the shared helper to avoid duplicating this check.
+symbol_classify() returns early for livepatch modules, preventing their
+core text symbols from entering the sorted index. Address lookup
+therefore falls back to a linear scan.
 
-This also lets is_core_symbol() reject empty names referenced by a
-nonzero st_name. The reserved ELF null symbol at index 0 is preserved
-before calling the helper.
+Allow eligible core text symbols to be indexed while preserving all
+livepatch symbols, so core text address lookups can use binary search.
 
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
 Signed-off-by: Stanislaw Gruszka <stf_xl@wp.pl>
 ---
- include/linux/module_symbol.h | 6 ++++--
- kernel/module/kallsyms.c      | 7 +------
- scripts/mod/modpost.h         | 2 +-
- 3 files changed, 6 insertions(+), 9 deletions(-)
+ kernel/module/kallsyms.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/module_symbol.h b/include/linux/module_symbol.h
-index 698d3db2b37e..b93ef616a3f1 100644
---- a/include/linux/module_symbol.h
-+++ b/include/linux/module_symbol.h
-@@ -8,11 +8,13 @@ enum ksym_flags {
- };
- 
- /*
-- * Ignore local labels (.L*, L0*) and mapping symbols ($*). These symbols are
-- * not useful for the kernel, for example, they should not appear in kallsyms.
-+ * Ignore empty names, local labels (.L*, L0*) and mapping symbols ($*).
-+ * These symbols are not useful for the kernel and should not appear in kallsyms.
-  */
- static inline bool is_ignored_kernel_symbol(const char *str)
- {
-+	if (!str[0])
-+		return true;
- 	if (str[0] == '.' && str[1] == 'L')
- 		return true;
- 	if (str[0] == 'L' && str[1] == '0')
 diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-index 65537faeb2df..f0808484f8ef 100644
+index 12239bdd519b..ccf71ac44d1c 100644
 --- a/kernel/module/kallsyms.c
 +++ b/kernel/module/kallsyms.c
-@@ -292,12 +292,7 @@ static const char *find_kallsyms_symbol(struct module *mod,
- 		if (sym->st_shndx == SHN_UNDEF)
- 			continue;
- 
--		/*
--		 * We ignore unnamed symbols: they're uninformative
--		 * and inserted at a whim.
--		 */
--		if (*kallsyms_symbol_name(kallsyms, i) == '\0' ||
--		    is_ignored_kernel_symbol(kallsyms_symbol_name(kallsyms, i)))
-+		if (is_ignored_kernel_symbol(kallsyms_symbol_name(kallsyms, i)))
- 			continue;
- 
- 		if (thisval <= addr && thisval > bestval) {
-diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
-index 666beca685e4..eb01108702be 100644
---- a/scripts/mod/modpost.h
-+++ b/scripts/mod/modpost.h
-@@ -196,7 +196,7 @@ static inline bool is_valid_name(struct elf_info *elf, Elf_Sym *sym)
+@@ -89,17 +89,19 @@ static enum symbol_class symbol_classify(struct module *mod,
  {
- 	const char *name = elf->strtab + sym->st_name;
+ 	const Elf_Shdr *sec;
+ 	enum mod_mem_type type;
++	enum symbol_class lp_or_ignored =
++		is_livepatch_module(mod) ? SYM_CORE_OTHER : SYM_IGNORED;
  
--	if (!name || !strlen(name))
-+	if (!name)
- 		return false;
- 	return !is_ignored_kernel_symbol(name);
+-	if (symnum == 0 || is_livepatch_module(mod))
++	if (symnum == 0)
+ 		return SYM_CORE_OTHER;
+ 
+ 	if (src->st_shndx == SHN_UNDEF ||
+ 	    src->st_shndx >= info->hdr->e_shnum ||
+ 	    !src->st_name)
+-		return SYM_IGNORED;
++		return lp_or_ignored;
+ 
+ 	if (is_ignored_kernel_symbol(&info->strtab[src->st_name]))
+-		return SYM_IGNORED;
++		return lp_or_ignored;
+ 
+ #ifdef CONFIG_KALLSYMS_ALL
+ 	if (src->st_shndx == info->index.pcpu)
+@@ -113,7 +115,7 @@ static enum symbol_class symbol_classify(struct module *mod,
+ 	    || !(sec->sh_flags & SHF_EXECINSTR)
+ #endif
+ 	    || mod_mem_type_is_init(type))
+-		return SYM_IGNORED;
++		return lp_or_ignored;
+ 
+ 	return (type == MOD_TEXT) ? SYM_CORE_TEXT : SYM_CORE_OTHER;
  }
 -- 
 2.52.0
