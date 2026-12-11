@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977575;
-	b=riSD7EDGQxWZVWGPC5JG1+lB7IJwSEF1jDuNo6zg6OnRenkX7G1gdVQL3KDdEQdC3lGs
-	 gGhpcAyHzOCzVBvys4NO2pk91jUF8VWVCFMxuLF//MYzBZ1mt15+epXqhUBewe5oDMCkI
-	 XlYim3s+CfrVuuCtgKNpGErOS8YSsyCSKrsPd1624rsc9uwi5MseyjkwWSBmxQNwQI6zN
-	 7UI8B3h0wdKPGKLZhBy+se27MtxJC/EdHOL33WjcAvAH6r0lClWV/XAnWtRo0xBB8KbjA
-	 mdXvl6ztIj7QnoTy0baFskp9WSCGS2QGd14x0C3BshRbXsYX1Rsxv8IvMi2B3DltbVQ==
+	t=1796978078;
+	b=HZlMOZ2CVWvdMWkniV1Qnmmsa6aSfwKrxcZWjvtBrPhxw3dOGyMZBllG07+ATDCu3wOf
+	 d5/Ediow5sUteYY2NvkUq2CykMeFw+PTINi/w9EZu4psCfg9Bve/XHofyqnQoWIf1VPW9
+	 xFpJE+IaaQtsMFs/jQSMgr1gk/Hz3okjop7nI89SgToEcL29nKCubHA7KHnZizfOsP3qN
+	 BgtHnAUVR0bXXocLJycJARtxcyrgSNJ/y7YZFqnxoDGWIm0rTSeJmPRrvy+WNH2Aw0u27
+	 3ybg/Bky+3fQkI5AQfArKmxl/ie/pc079eKoKup0rmg6OEL1wwccdgP4t4j0lyVe6EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978078;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=mcJ8K3Jl+3rZzHahZs4uf9QzAI6NGKNXSbFgQUzXYaE=;
-	b=Ab9b4wI8L7tgs9JK+DHdPFL08WcwqUkpm21uTgf02A4y94h1C1CMz9Wrs/KBl0CK5b3B
-	 USOhn22HXdzL6+WPtFIQk6jHObOv+Uri2bhXCR8UAN934ltLZb46fbTL76KjfFTKF5N20
-	 wE7UflxEbe1WxcopLebbNIjV8wDeqh9ntGhWZDkFiEPBpQc7Rny7vk1crQ1oT85evo/+h
-	 xEyRDayRhYmClsm4ma1b2FC3Qi805YcCLAGBqtO487yXywLKxmSjC6yYfUwsZgHfEGTCm
-	 WlF17oVVfZmw9An9sYl/ceOfJTc0w7R10G8jNNzDyHuQ1IEZT9KBLIUz/MmehuykSTg==
+	bh=BsnR3kfEzRbB3mwx2MySyYP3sWdqdHMR8+bS08Fq2G8=;
+	b=aotUgcMutfafp0MwrHyzbRroy6megkG0k/k3h9Po5iNWuxAfTZ/MPve10pBFfeltZy46
+	 63SUkEoQnlCBaegBlH17k1cuOY7C3nyxBjMc2uDJWEHf9L2zPM3Y6sV7k5Dfuo+dZQVip
+	 ILFdD+7liG/EiWcimGQKf3itW3ACbbOTKiMkMQaEaEfomuTEKmPkjsFbTQh27UBjiwJA1
+	 gqyB7FBmXXMZ5Q++fFpRzWY6VqueN2L1MpoFV1A/m9Zvynl9VTJxvH6VoTWbPMky8gmxs
+	 QdW10QdqSPkFQqPjtK+hvZ6k7X5klG7Tp9EWK95EJGkojemvve+QpNMjyGhdtKXcAgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wp.pl;
 	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=OBXyPqeM;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b="py/ZPp+7";
+	arc=none smtp.remote-ip=212.77.101.12
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9F6606A32E
-	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 08:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9F6606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F1560A5BC4
+	for <linux-modules@vger.kernel.org>; Fri, 11 Dec 2026 08:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F1560A5BC4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=OBXyPqeM
-Received: (wp-smtpd smtp.wp.pl 2875 invoked from network); 11 Dec 2026 09:26:05 +0100
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=py/ZPp+7
+Received: (wp-smtpd smtp.wp.pl 22691 invoked from network); 11 Dec 2026 09:34:34 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796977566; bh=mcJ8K3Jl+3rZzHahZs4uf9QzAI6NGKNXSbFgQUzXYaE=;
+          t=1796978074; bh=BsnR3kfEzRbB3mwx2MySyYP3sWdqdHMR8+bS08Fq2G8=;
           h=From:To:Cc:Subject;
-          b=OBXyPqeMuSTIMDqBTKFCZ+e+oJWR0tj6eWYRPV0GndkP3v7y1aRHMGc1Mu2ARGOZc
-           NldcGL9VwSxBqE7io2b8XYOoQwJEG81XPhPHnzQ8UpGQ7kdKnqH8+Pn+7H3PiMEZ/W
-           FgIVGJDn+NzxM5Z0NWmP6U3td9v2cBuyIdWl3P8rV1vWR4ABTo5AAe1G4vPisqWZND
-           BaF20ADbFm1EWAxIN3uU4JYU+wLS6y8NBvGCBlLvaR9/YsSEl8gRpsVYD4KTDHc/gA
-           COt6kLNJ2KR1gFxwRr/9Q62u7GCvO4yzv7UjAU22xlgTfA8EXs/szp3aYQkWXNKz43
-           gffqXgqkjxKKQ==
+          b=py/ZPp+7/uMZHnEKSOJKby+b/wZ+l8upgAZTLHwWaFLvA215+pv8+Ym8HjGzwXFuS
+           KNxp/yHFMwYdLhnK8FU9Aqei+eKmsXvTLTbp48pjQw2eRQTo7IbdLNZOGkyaO5rs0v
+           T+xlDqb8EuL2oeverOw4GSJlAf4Aa/ZA5YbANH8S9XyX5/MvV/vPxfQNuw6zDqsUBC
+           punpCmWTd66MDgXy7UZgudPoD+mZhtpaN7UpUy+xgnBxPTO5qbUHlBIIvGbcxp+dhx
+           4081hlYXDUOFtcvMuiOouEB0pKE+NK3TEsxJ6C5/0bcAqI/lViBvTE/+hTYOsS9mv8
+           D3t1xm11mEixg==
 Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
           (envelope-sender <stf_xl@wp.pl>)
           by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <sashiko-reviews@lists.linux.dev>; 11 Dec 2026 09:26:05 +0100
-Date: Fri, 11 Dec 2026 09:26:05 +0100
+          for <sashiko-reviews@lists.linux.dev>; 11 Dec 2026 09:34:34 +0100
+Date: Fri, 11 Dec 2026 09:34:33 +0100
 From: Stanislaw Gruszka <stf_xl@wp.pl>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-modules@vger.kernel.org, Sami Tolvanen <samitolvanen@google.com>,
@@ -60,12 +60,12 @@ Cc: linux-modules@vger.kernel.org, Sami Tolvanen <samitolvanen@google.com>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
 	Jordan Rome <linux@jordanrome.com>,
 	Viktor Malik <vmalik@redhat.com>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v4 3/3] module/kallsyms: enable indexed text lookup for
- livepatch modules
-Message-ID: <axuznT22qi2Ls16y@wp.pl>
+Subject: Re: [PATCH v4 1/3] module/kallsyms: include empty names in
+ is_ignored_kernel_symbol()
+Message-ID: <axu1mRJGQ0SiqziZ@wp.pl>
 References: <20261211071623.20407-1-stf_xl@wp.pl>
- <20261211071623.20407-4-stf_xl@wp.pl>
- <sashiko-outbox-262792@kernel.org>
+ <20261211071623.20407-2-stf_xl@wp.pl>
+ <sashiko-outbox-262774@kernel.org>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -77,57 +77,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-262792@kernel.org>
-X-WP-MailID: f1bddf4f1d5a7235a4fba95c60eb6ad5
+In-Reply-To: <sashiko-outbox-262774@kernel.org>
+X-WP-MailID: 4189f79a30ccd6849811028a7fc4c101
 X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [wYOE]                               
+X-WP-SPAM: NO 000000A [EfMU]                               
 
-On Fri, Dec 11, 2026 at 07:33:28AM +0000, sashiko-bot@kernel.org wrote:
+On Fri, Dec 11, 2026 at 07:25:55AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] module/kallsyms: symbol_classify() missing SHN_LORESERVE check
+> - [Low] module/kallsyms: is_ignored_kernel_symbol() mirrors miss
+>   empty-name check
 > --
 > 
-> commit a54c2f6783ec451facedb2b5ac1eadc2f95f887d
+> commit 1c13071e120d48eb5e64f820fbce5eba3c560e72
 > Author: Stanislaw Gruszka <stf_xl@wp.pl>
 > 
-> module/kallsyms: enable indexed text lookup for livepatch modules
+> module/kallsyms: include empty names in is_ignored_kernel_symbol()
 > 
-> This commit removes the early livepatch return from symbol_classify() so
-> that eligible livepatch core text symbols are indexed for binary search
-> while preserving all other livepatch symbols.
+> This commit moves the empty symbol name check into
+> is_ignored_kernel_symbol() and removes the duplicate checks in
+> find_kallsyms_symbol() and modpost's is_valid_name().
 > 
-> > diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
-> > index 12239bdd519b2..ccf71ac44d1c8 100644
-> > --- a/kernel/module/kallsyms.c
-> > +++ b/kernel/module/kallsyms.c
-> > @@ -89,17 +89,19 @@ static enum symbol_class symbol_classify(struct module *mod,
+> > diff --git a/include/linux/module_symbol.h b/include/linux/module_symbol.h
+> > index 698d3db2b37e1..b93ef616a3f14 100644
+> > --- a/include/linux/module_symbol.h
+> > +++ b/include/linux/module_symbol.h
+> > @@ -8,11 +8,13 @@ enum ksym_flags {
+> >  };
+> >  
+> >  /*
+> > - * Ignore local labels (.L*, L0*) and mapping symbols ($*). These symbols are
+> > - * not useful for the kernel, for example, they should not appear in kallsyms.
+> > + * Ignore empty names, local labels (.L*, L0*) and mapping symbols ($*).
+> > + * These symbols are not useful for the kernel and should not appear in kallsyms.
+> >   */
+> >  static inline bool is_ignored_kernel_symbol(const char *str)
 > >  {
-> >  	const Elf_Shdr *sec;
-> >  	enum mod_mem_type type;
-> > +	enum symbol_class lp_or_ignored =
-> > +		is_livepatch_module(mod) ? SYM_CORE_OTHER : SYM_IGNORED;
-> >  
-> > -	if (symnum == 0 || is_livepatch_module(mod))
-> > +	if (symnum == 0)
-> >  		return SYM_CORE_OTHER;
-> >  
-> >  	if (src->st_shndx == SHN_UNDEF ||
-> >  	    src->st_shndx >= info->hdr->e_shnum ||
-> >  	    !src->st_name)
-> > -		return SYM_IGNORED;
-> > +		return lp_or_ignored;
+> > +	if (!str[0])
+> > +		return true;
+> >  	if (str[0] == '.' && str[1] == 'L')
+> >  		return true;
+> >  	if (str[0] == 'L' && str[1] == '0')
 > 
 > [Severity: Low]
-> Should symbol_classify() also exclude reserved ELF section indices
-> (src->st_shndx >= SHN_LORESERVE), as elf_type() does?
-> 
-> elf_validity_cache_sechdrs() does not reject e_shnum >= SHN_LORESERVE.
+> Should the two in-tree mirrors of is_ignored_kernel_symbol() in
+> scripts/faddr2line and tools/perf/util/symbol.h also be updated to reject
+> empty names?
 
-I don't think this is an issue specific to symbol_classify().
-e_shnum >= SHN_LORESERVE is invalid according to the ELF specification.
+It makes sense to me to make them consistent. I'll post separate
+patches for those once this series is merged.
 
-We could add a defensive check in elf_validity_cache_sechdrs().
-We already rely on the validity of ELF metadata in many other
-places, but I guess it wouldn't hurt? That would be a separate
-patch, though.
