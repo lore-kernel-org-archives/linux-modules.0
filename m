@@ -1,85 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096681;
-	b=r3ndWH7NH0KyXPVr7NdXqYSYeoGqcsAaTaX5zlLKEDAuZIJ45FJSGDVYyU1boshY2c/g
-	 hVp6itvq15hoHuVXPTUNnT9oVBdOoVAiIyzHw3bUPfHH7cJLKqAeTBcKsCdv+BHh696V2
-	 vJULsBdebH73p/UawzwSAhf/4pNDnZLXzVAwR/d98KZdNuZjqmY6iCq4Fnv6aqVxS6sOS
-	 VF7UwpcxMidQvqpMZDQGrs/O5e0wjssqE9YG+iQzHhr21oeQhf2oEHTPzfuYyi0J1Reff
-	 gx7+9ooVJjva+s6+jhZOl7XJDMIR4X3YiZGMcEgn93IvEvk6xyivTMe3po5ID10W02w==
+	t=1797099111;
+	b=HKaZlgjVuu/dOeWFp6+e4Sd70ELXLPC/7K23epRG0gEF2QzSm7eJ9wSDL7j/001dcR6r
+	 De7Dd6daF16QsjgK/QNU5NdvBf+SczpO02j3sICKP+yv54sUe1ZjYmeh4LIO1OzWa917c
+	 VsATlrhi1JGlqclT2En0Kv9+hG2uddIu0oRxaMDc0DhQrfihVzenruuvkdMqSAUX33Zoa
+	 8U6NILCM9Op9SMqlXdV++G8MxAmERWMq1pXKwmDzDPWDOZOU6Y7Lyzr7579Oiala3gS/I
+	 0xGB5Ivsvxd2nZzNyueuZTRhobL6YCD968IkyZlxSlXVW3Dqgf7d3hvBEMbf3xskWpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-	b=YWgQhqJlrcS5yyg2HhHIXbU1ZmBYxvkzfJdsCimLo653saA9b3pyjrxAPyN/LSMcb2py
-	 +43HhE+ZE7kBCMmCR+sWdQOujIo4wSaOa5d6n7wDY+2LyTHGbEd6PLMAVGsEJrypW/lUU
-	 1L6/KrxcWQGKvS0Z2v+SyR+00ZivOhaxPR6HElz17gUXk8lgg1pbMIxnN9833yqaSs8Tq
-	 rRSNz1gxRbtSLIOYbb+svgudqor6ebJvDy8fSctkVzv8GWEyfV+qeMb1A/dtgZEwCk/+o
-	 jcHrYrHzSYsxvYhnS1kRIcFPv35ka6274a+y/mROIDMaJJBozmKnG6jmgdIcbTzfcwg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pycId9wKiLDqStLy6OhieyNbJIqEf42KX0WsOWJ2x0s=;
+	b=alYG+WqVE+d+lfhJ7/j/u2h+dyLY1017Y7bbzHftfysX0darKwXp6lM9o+YVDSWcfvB8
+	 HrpUxYR61Bjqxkv6mnV5gkADbvVHQFZ0TgpTgoIec3RW8oGW4CbJ3/lSwgVBIQfvWFDfY
+	 jy7EU5Gw0FUIiAaJZyYQGE6kYvvuVasQbRQd+cXUKqDSf/FMkgjjnj/xKVm+vowJU2rzK
+	 Yy7msvhDxkgv7tYTT9R13c91lqTyZ/xDkyWvSmWIln7UyTDX1nzGVWa45C23C2F6xrKra
+	 3U98+UDeu6BBptRRe/b93MjxOs1OpvsefCD+N5eMfSXAz91KGrUsM0t1ny62gJCuluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9+XyOOV;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NRKAW6Cm;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77E7606A31D
-	for <linux-modules@vger.kernel.org>; Sat, 12 Dec 2026 17:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A77E7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEBE606A31A
+	for <linux-modules@vger.kernel.org>; Sat, 12 Dec 2026 18:11:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEBE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9+XyOOV
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f01145a64bso825504e0c.2
-        for <linux-modules@vger.kernel.org>; Sat, 12 Dec 2026 09:31:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NRKAW6Cm
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-702fd86d674so2590142eaf.2
+        for <linux-modules@vger.kernel.org>; Sat, 12 Dec 2026 10:11:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797096679; x=1797701479; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-        b=i9+XyOOVDqg3mnsFCfk91MIRSWk8wIOry8KKkgWNwYq6onmOtv33L+ABN7oydCr0cD
-         6tFZEO6jkjwHg4kd/1JeoqnodmLPgfzzQ623gDKoV0qxbIAQyysPZFEncwpI9ykXao6w
-         5wDYi9yH8aiWtZV1JAsT/FYRTQuKKKtzJEBsurx4/WNYJY86DB7FmU4dV32rPke8mRJI
-         5+vbIRfE30Fd3V6cYXz8CpFq2EXkIc2hhdyi/l7/Sh+O1HSWDRSfPQ2IyJwDO2KW45PH
-         bvTsbkQWIgCDQrWnTb0uouiLzoeJDswCpGanIvhq8YM9nm13L8tmO6buPPIoDy7+TRTs
-         kljQ==
+        d=gmail.com; s=20260707; t=1797099110; x=1797703910; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pycId9wKiLDqStLy6OhieyNbJIqEf42KX0WsOWJ2x0s=;
+        b=NRKAW6CmwOuL84xvEN59VCYKpMvmqBa3imAAFW9t0W7RGXYvK1ndUX6o2HVjtwxsDi
+         GnaN0zmKCV4JKvSQHsTSmgxDo6gduwMJtFRDeYgbmkHjrcMUe4JRZ05+ISemTa3rQ+ns
+         JZOfsqG2Zo+6RUgFc7kFEbdWA6ZY6CuNvSwHh0ofxw2jwxsgNfXeQmdEMmle0mY+zSWb
+         LM+kwo7Qz2j/pdLFri8rR7B1aYNnEKz0xPRDpK6B39cR4sF4lAv527BG7W0MUziaORuj
+         EQC20FDgwS/J/3LKocktLrraaDk1qEd7JR96lM7hS8MolFS1WhllNg9/qlOVFvZ6Sxue
+         E1Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797096679; x=1797701479;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797099110; x=1797703910;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5t93I2uN3C0PF2zyi4Nb6pF4F+i5c7KvwaEMYVSm6aQ=;
-        b=aPtanyQHRtD1Ri7nyBiuj5eq6zbYfEfAjEX3Gseqo2hLpPZIVqvuvdLqAmb3b+K21l
-         ewec6XwIs7guqiaYRGi/yxBb2XwRizG65Z+c/IZgAeJ9iUittd5kYidkEC2raSfjVBDX
-         RAPZDyS6lR15Ws/uxqcsYVjsDB0AqDgM/1annJ7WDf78peVNoF92TuRPpGzGm45kGUpc
-         fqdzPbIyj0mG4f8Croo/9UGl5jRkmDhk+XezpV9vsOg5HPDOtN7XSCmfDSmvCTlVuhiE
-         8Npwo0ziPLx0HOtGhckDVHsXUszYKbGUG2p2bIeZ3pk6PaBWdQEK6LGGLaDFblT8sk3h
-         Xl6A==
-X-Forwarded-Encrypted: i=1; AL+hErHKATROsbY7OFtPm74lscWTSGNHwahUpXAt/jh+PDQQWm9X+opFMPTppzc7imME3S9wERA4uQhhxauXm/oQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEWn0k9BkhFUyAWKXTEefqj91x5DivUHe4OB9dRb4b01SVhMzV
-	TDF3SW3U1xVcw/x2A/pKgwDaYQEjNKFL1vb9bVECAZo7r9RWmhEC8zQN
-X-Gm-Gg: AZFdTZeHBRJ++BcewZoYST/zhdaaGXnnBk+NtZf/cYiaMQdlSj8dMRT6mLSCoB7OhD6
-	1/B9W7PQd3YhfW3KDesBDeJv5OEOuJH/1g4IaOTeDTrPDW/sEA/mlu5L6PfxjnWWSEj2chRMpaa
-	HYpM+QC1GzaOM9i95V9yeTuIAZ9h1WiayD+8Zxpq4Exau2hZl4enks8tZ9JCZ32FbrNoSD5pIAy
-	CpjM+S0btmj4JEGOXz/jMl+AXI44O4H+xXMsAmUsLjDSaNka13NccdOUFRqMGxd9/4JYzwXNIvn
-	Wm9fwt1w92tGVG21NEFCGqzTNopHG4c6WZFgBRGUUS1bsL4C5FnM6xuzl1LiyxlFhQACMBcQwNP
-	5JISaSe7slkH/XjSS+j7gs+8Sdsny+SRBQpoQAQQHmxQnvAHSy3u02TYA/UdgkZqPxL+y1LSbm6
-	8OSikBSp1g8ZljTYIV7zICCoRno0tecb2HWgdgL5hJ4hVrebv3f+JtX517SbCrqgxRKtx57jbRw
-	v7LQboXUysX2/bHqgqyOIlNY3P5KYE+VsL8a3Uh1w0UguY1HvZkMhKB/NhgtQZRYjBMgGD3SCur
-	lQt/puiHPtRuVekbJn3MiupxOZOCtl5HsTSvluLWA3kMKhnRQxOwmiO+z2/6jwsxgYbrmSeGDMX
-	EEI6MCbJoxAZsUjRX6Og0KuWI2rXCZ20K+WKEEpp7wxiT40VKk2RJc3E=
-X-Received: by 2002:a05:6122:4b1a:b0:5f0:5058:ec76 with SMTP id 71dfb90a1353d-5f17ea9c7ccmr1723625e0c.13.1797096679239;
-        Sat, 12 Dec 2026 09:31:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1479b3f25sm409435241.6.2026.12.12.09.31.18
+        bh=pycId9wKiLDqStLy6OhieyNbJIqEf42KX0WsOWJ2x0s=;
+        b=IvMkAfG+KKjKisGFNW7UO014b6kPZjQebmwka8zAFmz0tVaznAlg8ctX7mcqQaC48w
+         jo9ZGkQRFsWhjB7QhOxSpPC4XGQPDitosWReuf8RvKTBw627FYde22YTRA3H/sMCE8sz
+         EGrJyYgt/7klYb8tH6lSJX4FOZGgfY8Iu/B1OxlPmEVi+wvYb1qWe1uiS5FNVb3/tvcR
+         fIcHft6gPh4PobY2ynMJFfQprrbOJUUJQGgcSr8GmOm8SXxy2hgJvv/2oQP/zPc5dvaj
+         PpHazp6ojEUafTRAocVlDRd0UBZ23h/rFTXWDAZLbm6C8VqAAvLTThr1MRwpYGECJkHS
+         t/tw==
+X-Forwarded-Encrypted: i=1; AL+hErE4vJixqZjejn4055y39HiTD789s5EO652DNxLKCtG8ADuucYywZup70N36o7Ay6Nirx3BzgUJcMEeEL68L@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NVSLhUvoFGT2LZupHu5O1TyFMgq22n6eDWWQ2dyBwwQPlHuus
+	x+Q53K+TI9Gj3DEz6GPSN8ifFcOpXsgpDAEu1tSIaz2mA8FBSauNqO06
+X-Gm-Gg: AZFdTZch+wUaBC0AJ49iZfuO26dXuyXCA9mpGxQaD9zGh3HKzzC/75s9kpoS/teYmDA
+	+k9s0h0unKYZN3XCW4GcyaZw8yL+UhwJkFvLyCxbMZnirftGaq4jjqnoAslHaUmlFX7YrfCzroW
+	krEPk9Gz+t/stnZbzOehY+pRq3Nrad82MR4OALZlbqF2rIqfeV6Hwum5L+IjDSkjYvlnw+kyxSf
+	klAlLOtWfubzeoiTgeV7mNg6nEHJqocLXFxBAFAFtKdkXorUyKIpEkvO0ynBFfJ3uktNRH1KhPS
+	oEu77A18c9otkOlBVADk6XuIw2ib1MkcO+/HjNrNfTU8W/D7ErBM4AhzS+Z6tcB+Iy31PcGso+i
+	/U8V0V3i/LewjLcYPzfoXjMEIhjqMyPWuZFUlfjVqPrvMamiTaKGsipcMykWgqy9MblHJwql3CO
+	jbihbN9NyjlEeBD/Z7YV7O6/mC6MdvGUWkWvvjjpTkTFr9ZM2iehLffubcFuPZnnHYO7DG2ANFO
+	ov/BpybldKxwVHy62vRpCZGikgcspsMM9SqiEmbYXD8XG/Z0UMWXqPOKGuJIST2+fQr5rZJ1sQ4
+	0SUjuTshx3vxh8W5q2FAAeHgR20qbSSEbTB6mMry/F02iIhBQiWAI+ZjFqa39H4X2k8yRMo0nbd
+	t6y2boB4Hd+D2+ZRTHaJczDPkmwisD43OTGYt2fo4
+X-Received: by 2002:a05:6820:3109:b0:71a:df61:2f5 with SMTP id 006d021491bc7-71c62390711mr1610218eaf.20.1797099109781;
+        Sat, 12 Dec 2026 10:11:49 -0800 (PST)
+Received: from starship.unifi.local (107-216-42-6.lightspeed.austtx.sbcglobal.net. [107.216.42.6])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5b79c428sm808862fac.12.2026.12.12.10.11.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:31:18 -0800 (PST)
+        Sat, 12 Dec 2026 10:11:49 -0800 (PST)
+From: Lawrence Lin <deduce@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Lawrence Lin <deduce@gmail.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Stanislaw Gruszka <stf_xl@wp.pl>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	=?UTF-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules when loading them
+Date: Sat, 12 Dec 2026 12:11:38 -0600
+Message-ID: <20261212181138.596259-1-deduce@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261212091029.71b89c3f@robin>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com> <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com> <axbZLf14HnDcko0K@wp.pl> <20261207181941.3384cac2@pumpkin> <20261207133246.566a3ae9@gandalf.local.home> <20261210170918.983659-1-deduce@gmail.com> <20261211093604.7a207671@pumpkin> <20261211170315.3a0fc351@gandalf.local.home> <20261212090645.7087d6d2@pumpkin> <20261212091029.71b89c3f@robin>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -88,197 +114,48 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 09:31:08 -0800
-Message-Id: <DNIXLO8CIVT4.L5B850PGN8PR@gmail.com>
-Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alexei Starovoitov"
- <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Daniel Gomez" <da.gomez@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Emil Tsalapatis"
- <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Omar Sandoval" <osandov@osandov.com>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Sami Tolvanen" <samitolvanen@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Alan Maguire" <almagui@kernel.org>, "Stephen Brennan"
- <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
- <linux-arch@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-modules@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
- <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
- <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
-In-Reply-To: <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat Dec 12, 2026 at 3:32 AM PST, Alan Maguire wrote:
-> On 12/11/26 11:48 PM, Alexei Starovoitov wrote:
->> On Fri Dec 11, 2026 at 10:46 AM PST, Stephen Brennan wrote:
->>> The ".inline" BTF may soon contain more data than just inline function
->>> call sites. To reflect this, adjust the component naming to use "extra"
->>> rather than "inline". This means:
->>>
->>>  * The ELF section becomes .BTF.extra
->>>  * The kernel module name becomes btf_vmlinux_extra
->>>  * The sysfs file suffix becomes .extra
->>>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->>>
->
-> Thanks for doing this Stephen!
->
->>> In addition to these global renames, adjust local variable names and
->>> comments to refer to "extra" BTF rather than "inline" where appropriate=
-.
->>> There are no intended changes to the BTF itself. This is just a rename.
->>>
->>> Note that the config name is changed without a transitional step to
->>> migrate old configurations. Users who built a config on the old
->>> BTF_INLINE name will need to update it.
->>>
->>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->>> ---
->>>
->>> Hi Alexei, Andri, Alan,
->>>
->>> Although the discussion on the BTF global variable approach [1] is
->>> ongoing, it seems like there is concensus that .BTF.inline should have =
-a
->>> more broad name like ".BTF.extras", and that this should happen soon --
->>> before tools begin consuming it. This patch does that rename.
->>>
->>> It is based on Linus's master (applies on bpf tree master as well), as
->>> my understanding is that we'd want the rename to occur before v7.4 is
->>> released. It does unfortunately conflict with commit 6a82d647cfdd9
->>> ("resolve_btfids: Exclude the code of kernel/bpf and of the JIT")
->>> currently in bpf-next. Thankfully the conflict is minor, just context
->>> lines changing.
->>>
->>> I've compile tested y/m/n on Fedora-based configs, booted all of them,
->>> and am working on running BPF selftests now.
->>>
->>> [1]: https://lore.kernel.org/bpf/20261208010400.2462647-1-stephen.s.bre=
-nnan@oracle.com/
->>>
->>> Stephen
->>>
->>>  .gitignore                                    |   2 +-
->>>  Makefile                                      |   2 +-
->>>  include/asm-generic/vmlinux.lds.h             |  26 +--
->>>  include/linux/btf.h                           |   2 +-
->>>  include/linux/module.h                        |   6 +-
->>>  kernel/bpf/Makefile                           |   2 +-
->>>  kernel/bpf/btf.c                              | 174 +++++++++---------
->>>  kernel/bpf/btf_vmlinux_extra.c                |  29 +++
->>>  kernel/bpf/btf_vmlinux_inline.c               |  29 ---
->>>  kernel/module/main.c                          |  10 +-
->>>  lib/Kconfig.debug                             |  14 +-
->>>  scripts/Makefile.btf                          |  10 +-
->>>  scripts/gen-btf.sh                            |  36 ++--
->>>  scripts/link-vmlinux.sh                       |   4 +-
->>>  scripts/package/kernel.spec                   |   4 +-
->>>  tools/bpf/resolve_btfids/btf_colors.c         |  22 +--
->>>  tools/bpf/resolve_btfids/btf_colors.h         |   2 +-
->>>  tools/bpf/resolve_btfids/main.c               |  38 ++--
->>>  tools/testing/selftests/bpf/config            |   2 +-
->>>  .../selftests/bpf/prog_tests/btf_inline.c     |   2 +-
->>>  .../selftests/bpf/prog_tests/btf_sysfs.c      |   2 +-
->>>  21 files changed, 209 insertions(+), 209 deletions(-)
->>=20
->> This is huge. All that is not necessary to do in bpf tree.
->>=20
->>> diff --git a/.gitignore b/.gitignore
->>> index f3efefe2db77a..0f76aae80596e 100644
->>> --- a/.gitignore
->>> +++ b/.gitignore
->>> @@ -73,7 +73,7 @@ modules.order
->>>  /vmlinux.symvers
->>>  /vmlinux.thinlto-index
->>>  /vmlinux.unstripped
->>> -/vmlinux.BTF.inline
->>> +/vmlinux.BTF.extra
->>>  /vmlinux-gdb.py
->>>  /vmlinuz
->>>  /System.map
->>> diff --git a/Makefile b/Makefile
->>> index f60562fdd64b3..50653a3655bd9 100644
->>> --- a/Makefile
->>> +++ b/Makefile
->>> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->>>  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->>>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->>>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
->>> -	       vmlinux.BTF.inline \
->>> +	       vmlinux.BTF.extra \
->>=20
->> this can stay.
->>=20
->>> -#ifdef CONFIG_DEBUG_INFO_BTF_INLINE
->>> -#define BTF_INLINE							\
->>> +#ifdef CONFIG_DEBUG_INFO_BTF_EXTRA
->>=20
->> rename can be done in bpf-next.
->>=20
->>> -	vmlinux_inline_attr =3D sysfs_btf_add("vmlinux.inline", NULL,
->>> -					    vmlinux_inline_link->btf_size, true,
->>> -					    vmlinux_inline_link->module_name);
->>> -	if (IS_ERR(vmlinux_inline_attr)) {
->>> -		pr_warn("failed to register vmlinux inline BTF in sysfs: %ld\n",
->>> -			PTR_ERR(vmlinux_inline_attr));
->>> -		vmlinux_inline_attr =3D NULL;
->>> +	vmlinux_extra_attr =3D sysfs_btf_add("vmlinux.extra", NULL,
->>=20
->> only this one is needed.
->>=20
->>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tool=
-s/testing/selftests/bpf/prog_tests/btf_inline.c
->>> index e630e5f0f5fa5..aa274fe3a7dcb 100644
->>> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->>> @@ -6,7 +6,7 @@
->>>  #include <bpf/libbpf.h>
->>> =20
->>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->>> -#define BTF_INLINE_SUFFIX	".inline"
->>> +#define BTF_INLINE_SUFFIX	".extra"
->>> =20
->>>  /*
->>>   * For a specific inline site, verify we have the right function,
->>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools=
-/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> index 3fde8598189f4..76834fa31e188 100644
->>> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->>> @@ -11,7 +11,7 @@
->>>  #include <unistd.h>
->>> =20
->>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->>> -#define BTF_INLINE_SUFFIX	".inline"
->>> +#define BTF_INLINE_SUFFIX	".extra"
->>=20
->> and selftest changes.
->>=20
->> pw-bot: cr
->
-> I think we should rename the ELF sections to .BTF.extra too as in Stephen=
-'s
-> patch; it is likely tools will want to read a .BTF.extra section in modul=
-es/vmlinux
-> files at some point so keeping name consistent there too has value IMO. S=
-o concretely
-> that would require the vmlinux.lds.h change, the kernel/module/main.c cha=
-nge, the
-> kernel.spec change preserving the section and the few related changes in =
-gen-btf.sh.
+On Sat, 12 Dec 2026 09:10:29 -0500, Steven Rostedt wrote:
+> Do we do that? That is, do we strip out symbols for functions that do
+> get called?
 
-rc7 is tomorrow. 200 line diff is not something I can PR at this point.
+Not by default, but it can be asked for. INSTALL_MOD_STRIP=1 runs
+"strip --strip-debug", which keeps them. Any other value is passed to
+strip as its options, and --strip-unneeded removes the symbols of the
+static functions: kvm.ko goes from 3878 function symbols in .text to
+1720. I don't know how many people install modules that way.
 
-user space would have to deal with it then.
+I loaded kvm.ko stripped like that and read its call sites from
+/proc/kcore again. Of its 1507 sites in .text, 18 are the weak ones,
+629 are in functions that lost their symbol, 860 in functions that
+kept it:
 
+              weak (18)          stripped (629)     kept (860)
+  for-next    nop                nop                nop
+  v3          call __fentry__    call __fentry__    nop
+  build time  call __fentry__    nop                nop
+
+Records listed in available_filter_functions for the module:
+
+  for-next    1507, of which 647 as __ftrace_invalid_address___
+  v3           860
+  build time  1489, of which 629 as __ftrace_invalid_address___
+
+So what David describes happens with v3: it cannot tell the 629 from
+the 18, drops them all, and those functions then run with the call
+left in. With the weak ones removed at build time the 629 keep their
+record and get their nop, and only the 18 that are never run keep the
+call.
+
+The build-time prototype still has the problem from my earlier mail
+with those 629: it took out the check in ftrace_module_enable(), so
+they are not disabled, and reading available_filter_functions hits the
+WARN_ON_ONCE() in t_show() when it finds no name for them. That part
+would need the check kept in some form for records without a symbol.
+
+x86_64 only, as before.
+
+Lawrence
