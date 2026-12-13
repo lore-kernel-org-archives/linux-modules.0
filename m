@@ -1,74 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127579;
-	b=GnOFNRV5NgVTyvM1OYnFK6+E4CG3wbrQeSyE2iZT0t8ggE7U0GeF0kT0sA/E8Jeq28uW
-	 3jR3F6Jnpdxd9TS1Dix6jejxdB96m7CAUPAqPHifBGZJfhspSwbyedS30SM+Su6zQY0M/
-	 6qqRobc6CqnZkH+PlaLiNFjhWobMRqU7Tos7vV/AGdJ+OYMEU9oufhmn3Jrdd6fqd3tyA
-	 eYp0/MD2v9TlNtqVdcvP7cmeDxkDIlaSR24uMf1/tpDMDjpcrgljHH0No6Z8oAq3MnWwS
-	 a4+3TyEe6laeWwgnF5SvBX+0il89bQnkXwyZADGh9wlx752/Q+B6BdQs5ZUYnJ1P0Ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127579;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=kinG3oRRrOliVlyBkcvD1uhTH8dF0yD52HbR8H09TMM=;
-	b=B+rmpte9YB34A77UMM2r317NR2UOd7Y1Ulh6T2jpHkITsy8kFgqlzBED6N6cQp8W0YmC
-	 o+zMVbTBqib45KvY9Duygx9AQ4qgOB0ougUSmLI8xRQJoLhud6UwRFK9V4kh9anR4H3eA
-	 is2+Yg8n0woeLeq0XySfKyvvqF+ps8/CzbwjT8gutgaexssXh+IVsMKV8xfjS+zQJzs1R
-	 c/h4Mq2TSjx1V2jE/dDZ1vNGTzv+uzCs5YPkHphQaPQb7vG//x10+aoJuRyvWESViuT9d
-	 UEX4dSHmGaKengyks4lzgLYY+Z5NJbjFWKDbILpvmWLrBvK8+b1ymeF+VfZwg620g7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vnp07yGQ;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797136554;
+	b=1guNnVYcg26iGGn2qksqO84rmokRaDkXL98g1gQ+IyA77Fr2WgyfSLZpm1UHg5+yL9SW
+	 jpmuCdTMcnwFjigmt1dbKBO6AWbv+Tw8Fi6Tl2ZwP8TrGpUAmOKWSA4Kdh+UpQKxQPr9i
+	 sudvnLpjjwLZPl3UErKvFLnWgBYj5y1sKRTAPPQFZF4pcnw53ddEBX79IBsbBvSmCVXdE
+	 cVQDX6Kn8h3hH6y2EWwQLFlxsszHBGX69DHkxyqq5g8E66M6O2js9BY2z2JvmZqFak/Og
+	 PimlP/Vmb4at3ZkbHejdyBaZmS73z1l2iGhU5h39EH4MPCyVFpZzsFE8V7DoqAJFReA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136554;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	b=12Sq9k8dQNziYVnoLuFendVmN+4xU695Xmh5YxdSx63uFj9/wT7eizCai0NdVfmaWuFe
+	 yuE+cuf3TCJ3zVdGpBvDMhEVeYmG6ULxEbttareoxMLMFlMZ/yS3E8jUdKZ6cZR2UeWXs
+	 CzmEMBCjoR1dqJPgI5zfyK0rRnf5qy20crqm9qmIGLxD/K60mMJrITAORZMlnZyErs00O
+	 aAhUGBi9hRQNg8ScU+xH/ZcgaarFpVvBepIhVp8rqxPelw/E7kNsjcGliSOO8+T7MYEXf
+	 v3cHuaS4+LVJPwByvGDDXKS5aJc84rm4Xu5HqoIWzSnz0dI8Kcc+ypQn1zf//ELZpsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRCzcm9K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1340B606A31D;
+	Sun, 13 Dec 2026 04:35:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRCzcm9K
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797136553;
+	b=RqLbpufy7H4uUHfo7CLNv3YPrBD/FhCHUie1nkfk2GZJ01hBGgfHwi0JBjVUb3ggnI5l
+	 W4hS49f87jzFq0H2agDChc1zil9yGxVAhdkXDbFRsQ5uJ9puOgsIzzSOISU6P0Id3lSRO
+	 vP/Yh0xPVkP7E+bMiTzdSr+kLHSM2GPQpz0cmqSf16w7VzQIPiklqk1V7np4KdDGdY5Jr
+	 vtkIP+a5hocYJrAqtq1feAuAPHIPQ15NczCAmY5v0wDJFEVlGo7k8WIxvfTdswZFRQ+kl
+	 MxOhlD1zun/PWj+QH06b0W1PBn5wMbW6P3Yg4GXaDVrmt7z2pH2wxGXTUq/1F+YeKeQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797136553;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	b=0RJ3NLiyPZfBhyeQ4ux4RYpI4x8/DtcZ/gPJS8TFXIRelTvDBh0aanXc7hAfx3Rv32H8
+	 ntrqY1sqCzG5SVoR5qz4NiwJjS7rxF5J0sVCHqLDRCiWiz5IctxFkKtCqndLwlMJEDJf0
+	 fgNOUUm8slbU9LrMOW6VIRPa4v3qi4G8XZRPct2y92qad7XzpJpjhbjYXdEiAbi/ixv8c
+	 OYffWsLCGOC0S0YL2vdeamVXhOqmKmaSLNxaNUrjbOg97OZhlnUVVYvghpzJ3G10TAPgY
+	 fofSAuUPkPgw3u/IcxOm1gq5O68vGHSP14ycWutlHhKoUq9kGIvpak0tNApi2Dlw3Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DAD606A31A;
-	Sun, 13 Dec 2026 02:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vnp07yGQ
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3449F1C4831;
-	Sun, 13 Dec 2026 02:06:10 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 3274317;
-	Sun, 13 Dec 2026 02:06:06 +0000 (UTC)
-Date: Sat, 12 Dec 2026 21:06:01 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Lawrence Lin <deduce@gmail.com>
-Cc: David Laight <david.laight.linux@gmail.com>, Petr Pavlu
- <petr.pavlu@suse.com>, Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
- =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
- <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
- Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261212210601.6f28eb62@robin>
-In-Reply-To: <20261212181138.596259-1-deduce@gmail.com>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<20261210170918.983659-1-deduce@gmail.com>
-	<20261211093604.7a207671@pumpkin>
-	<20261211170315.3a0fc351@gandalf.local.home>
-	<20261212090645.7087d6d2@pumpkin>
-	<20261212091029.71b89c3f@robin>
-	<20261212181138.596259-1-deduce@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF0471F00936;
+	Sun, 13 Dec 2026 04:35:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797136553;
+	bh=LbFS/X/cIrxVESOWZSeykU7oyPdgMqc4ubExA8/a9xs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IRCzcm9KWZ8DZQAGJ2ZFrSlbHi/7kohopIg/zv2w/FUEHWHbaSECarnKpYHO56aQx
+	 D9lzvadqqzNaoV2CFGQXZpdrfhxyMl3bBtfeEEoGlQsT8DZ5JAl4LRVMRGeWMPivvU
+	 uJkFF2N6EdVV7kyPrtFkjhc40px083XUNdfL10vZ5+60IVImqh5yBG9I8Xwi8FaBzu
+	 UHZ6O6ME1x3G8SwM8VGWfBzwhMOrDY9FDShOLbLnKfeB3RLlza6We59D5SMVEj00vQ
+	 erst4ZqGOLkDnd8q1+TKtkw7D5EdqTUy5L3DyBOjgik67n2x5+4SeUayOUmyQz0QsQ
+	 p6bV1SdhP6Ypg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F3CD531F7;
+	Sun, 13 Dec 2026 04:35:52 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules at
+ build time
+Date: Sat, 12 Dec 2026 22:35:43 -0600
+Message-Id: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -78,27 +84,128 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 3274317
-X-Stat-Signature: mipy4xogyuypdzr17j8mu7zfyyerdek1
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+nxQhCRGn9uIydhS5N1xkcECWfoupqZqY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=kinG3oRRrOliVlyBkcvD1uhTH8dF0yD52HbR8H09TMM=; b=vnp07yGQtWRBDXHkW36IcMAhjg4Bt9za3T/5EzMy+PEyBK/pTf8mQotq4X6zepxrrGci3xROQb88/PmfS+qsrdvgjVHUR9mPir00u/WBQs65bzszQsK2d5V0rDBww9wM9GSBGi8krCgVKTxM+9zPjkQLFNT9bEQeVk2kX2ey0H0=
-X-HE-Tag: 1797127566-493282
-X-HE-Meta: U2FsdGVkX19e7DYAE0SCcGDjTFZ1sNXBu9EIqRZPkIX+wbJTAmMMq39yhEMFZXdzpgF067PHdCBRXDed7VBS6JGl1kM8bYiXDy/zTKBHnxdCLTrAdLDfwUNju6yIMRRp0DrovBNa5s9emsNdHrHjFgTqYp4FAN0XsZzBiQ7Kt+sswLELcmnvY/TH5u4R2Bfy2WJv2PXRZa3ra5OaHnuav/5GIjxjOn9i1ZuSvgwea86FFrP5gXbpG4r6x+sz5zAQopEjnnUJuooR2p5y/Rb8yvD6iUyKogexI5HMr8or3gyTF1hsjPf5GdfR10+1s2JBm6czQ2sD9ZFOh91ZoAnUoWFtt87DiDtR
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBQFf6XctReaUCq6FfwAt+IijxO9ah8ka
+ RVK/92oyxmYWSghChLtq4UiZkky9AXUpiJ3M/0VLL4w6Vq3SivNIUfjwN3g+QXzYDvJ02fpwFv
+ rQ1sbONXsqPRjRJD3732m0/FAl79Mk73D5e+V1vUD3CUU54IAAAA=
+X-Change-ID: 20261212-ftrace-mod-weak-buildtime-7bdf60aec149
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>, 
+ Nicolas Schier <nsc@kernel.org>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, Stanislaw Gruszka <stf_xl@wp.pl>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, 
+ Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kbuild@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797136551; l=4002;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=kmw1hP6+lrqjmLp16Zd56pjrO0A5m92pRctXImuoh1k=;
+ b=95sD/8SfO5Y5QVtIz/dxvtvJRIminXsWJO/96o/UlKfLoBSYYpQI9Tak09lxTpQRejbATcrQN
+ H8A9JSBhP2jBMH6vkcrtWCo6i0ZD9petppOnmyyxLzRjvdM6X05mAAA
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
 
-On Sat, 12 Dec 2026 12:11:38 -0600
-Lawrence Lin <deduce@gmail.com> wrote:
+This is the build-time prototype from the discussion of v3 of "ftrace:
+Drop weak function locations of modules when loading them" [1], which
+Steve asked to see [2]. It is not meant for merging as it is.
 
-> The build-time prototype still has the problem from my earlier mail
-> with those 629: it took out the check in ftrace_module_enable(), so
-> they are not disabled, and reading available_filter_functions hits the
-> WARN_ON_ONCE() in t_show() when it finds no name for them. That part
-> would need the check kept in some form for records without a symbol.
+Patch 1 adds a host tool that is run on each module after it is linked.
+It drops the __mcount_loc entries that are in no function symbol, which
+are those of weak functions that were overridden inside the module, as
+commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+mcount_loc table") does for vmlinux. Patch 2 then skips the check in
+ftrace_module_enable() that exists to find them.
 
-I'd be interested in seeing what you have and perhaps I could help
-figure out a solution here.
+Measured on x86_64, on top of ftrace/for-next at 976c208caaf2, in a
+virtme-ng guest on a Ryzen 7 8745HS, one .config for all kernels, median
+of 10 loads.
 
--- Steve
+Time in ftrace_module_enable():
+
+            for-next    patch 1     patch 1+2
+  amdgpu    11.07 ms    10.73 ms    0.06 ms
+  xfs        4.58 ms     4.52 ms    0.02 ms
+  i915       3.82 ms     3.69 ms    0.02 ms
+  kvm        1.44 ms     1.44 ms    0.01 ms
+
+Time in ftrace_module_init() and ftrace_module_enable() together:
+
+  amdgpu    16.93 ms    16.44 ms    5.78 ms
+
+Time for insmod to return:
+
+  amdgpu    150.4 ms    148.9 ms    137.4 ms
+
+Of the 49899 __mcount_loc entries in the 52 modules of that build, 18 are
+dropped, all in kvm.ko. available_filter_functions has 88628 lines with
+for-next and 88610 with either patch applied: the 18
+__ftrace_invalid_address___ lines of kvm are gone and the other lines are
+the same. A module built with M= that has an overridden weak function
+loses its one such line too. The ftrace selftests give the same result
+for every test with for-next and with both patches (89 pass, 8
+unresolved, 82 unsupported in this config, none fail).
+
+What is not solved:
+
+- Patch 2 breaks modules whose local symbols were removed, as with
+  INSTALL_MOD_STRIP=--strip-unneeded. kvm.ko stripped that way has no
+  symbol for 629 of its functions. for-next and patch 1 disable those
+  records. With patch 2 they are no longer disabled, and reading
+  available_filter_functions hits the WARN_ON_ONCE() in t_show(). The
+  build step cannot help here, as the symbols are removed after it. If
+  ftrace_module_enable() has to keep a check for records without a
+  symbol, it is back to what it costs in for-next, and patch 1 only
+  removes the placeholder lines.
+
+- As in vmlinux, the call to __fentry__ in a dropped weak function is
+  no longer turned into a nop, as there is no record for it. Nothing can
+  reach that code [3].
+
+- x86_64 only. The tool reads ELF64 files of the byte order of the host
+  with RELA relocations, and does not handle entries that are in front
+  of the function, as on arm64 and riscv. Petr suggested to do this in
+  scripts/sorttable.c, next to the code for vmlinux [4]; this is a
+  separate tool only because that was the quickest way to try it.
+
+- Not tested: the livepatch selftests, other architectures, clang.
+
+The patches were written with an AI assistant.
+
+[1] https://lore.kernel.org/all/20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com/
+[2] https://lore.kernel.org/all/20261212210601.6f28eb62@robin/
+[3] https://lore.kernel.org/all/20261211213410.3283730-1-deduce@gmail.com/
+[4] https://lore.kernel.org/all/48dcc9e2-74a7-46a8-8701-6233d251c0ea@suse.com/
+
+---
+Lawrence Lin (2):
+      ftrace: Drop weak function entries of modules at build time
+      ftrace: Skip the weak function check when enabling a module
+
+ kernel/trace/Kconfig      |   9 +++
+ kernel/trace/ftrace.c     |   6 +-
+ scripts/.gitignore        |   1 +
+ scripts/Makefile          |   1 +
+ scripts/Makefile.modfinal |   7 +-
+ scripts/mod-weak-mcount.c | 196 ++++++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 217 insertions(+), 3 deletions(-)
+---
+base-commit: 976c208caaf22187bb19c0efbccc73da86961584
+change-id: 20261212-ftrace-mod-weak-buildtime-7bdf60aec149
+
+Best regards,
+--  
+Lawrence Lin <deduce@gmail.com>
+
+
