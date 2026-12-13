@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108119;
-	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
-	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
-	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
-	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
-	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
+	t=1797127579;
+	b=GnOFNRV5NgVTyvM1OYnFK6+E4CG3wbrQeSyE2iZT0t8ggE7U0GeF0kT0sA/E8Jeq28uW
+	 3jR3F6Jnpdxd9TS1Dix6jejxdB96m7CAUPAqPHifBGZJfhspSwbyedS30SM+Su6zQY0M/
+	 6qqRobc6CqnZkH+PlaLiNFjhWobMRqU7Tos7vV/AGdJ+OYMEU9oufhmn3Jrdd6fqd3tyA
+	 eYp0/MD2v9TlNtqVdcvP7cmeDxkDIlaSR24uMf1/tpDMDjpcrgljHH0No6Z8oAq3MnWwS
+	 a4+3TyEe6laeWwgnF5SvBX+0il89bQnkXwyZADGh9wlx752/Q+B6BdQs5ZUYnJ1P0Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
-	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
-	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
-	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
-	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127579;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=kinG3oRRrOliVlyBkcvD1uhTH8dF0yD52HbR8H09TMM=;
+	b=B+rmpte9YB34A77UMM2r317NR2UOd7Y1Ulh6T2jpHkITsy8kFgqlzBED6N6cQp8W0YmC
+	 o+zMVbTBqib45KvY9Duygx9AQ4qgOB0ougUSmLI8xRQJoLhud6UwRFK9V4kh9anR4H3eA
+	 is2+Yg8n0woeLeq0XySfKyvvqF+ps8/CzbwjT8gutgaexssXh+IVsMKV8xfjS+zQJzs1R
+	 c/h4Mq2TSjx1V2jE/dDZ1vNGTzv+uzCs5YPkHphQaPQb7vG//x10+aoJuRyvWESViuT9d
+	 UEX4dSHmGaKengyks4lzgLYY+Z5NJbjFWKDbILpvmWLrBvK8+b1ymeF+VfZwg620g7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vnp07yGQ;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DAD606A31A;
+	Sun, 13 Dec 2026 02:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108118;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
-	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
-	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
-	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
-	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
-	 guWefd991fm7g==
-Date: Sat, 12 Dec 2026 21:41:21 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-Message-ID: <ax2xcUEG8504_-T1@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=vnp07yGQ
+Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3449F1C4831;
+	Sun, 13 Dec 2026 02:06:10 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 3274317;
+	Sun, 13 Dec 2026 02:06:06 +0000 (UTC)
+Date: Sat, 12 Dec 2026 21:06:01 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lawrence Lin <deduce@gmail.com>
+Cc: David Laight <david.laight.linux@gmail.com>, Petr Pavlu
+ <petr.pavlu@suse.com>, Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
+ =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
+ <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
+ Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261212210601.6f28eb62@robin>
+In-Reply-To: <20261212181138.596259-1-deduce@gmail.com>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<20261210170918.983659-1-deduce@gmail.com>
+	<20261211093604.7a207671@pumpkin>
+	<20261211170315.3a0fc351@gandalf.local.home>
+	<20261212090645.7087d6d2@pumpkin>
+	<20261212091029.71b89c3f@robin>
+	<20261212181138.596259-1-deduce@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -102,98 +78,27 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
-Content-Disposition: inline
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 3274317
+X-Stat-Signature: mipy4xogyuypdzr17j8mu7zfyyerdek1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+nxQhCRGn9uIydhS5N1xkcECWfoupqZqY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=kinG3oRRrOliVlyBkcvD1uhTH8dF0yD52HbR8H09TMM=; b=vnp07yGQtWRBDXHkW36IcMAhjg4Bt9za3T/5EzMy+PEyBK/pTf8mQotq4X6zepxrrGci3xROQb88/PmfS+qsrdvgjVHUR9mPir00u/WBQs65bzszQsK2d5V0rDBww9wM9GSBGi8krCgVKTxM+9zPjkQLFNT9bEQeVk2kX2ey0H0=
+X-HE-Tag: 1797127566-493282
+X-HE-Meta: U2FsdGVkX19e7DYAE0SCcGDjTFZ1sNXBu9EIqRZPkIX+wbJTAmMMq39yhEMFZXdzpgF067PHdCBRXDed7VBS6JGl1kM8bYiXDy/zTKBHnxdCLTrAdLDfwUNju6yIMRRp0DrovBNa5s9emsNdHrHjFgTqYp4FAN0XsZzBiQ7Kt+sswLELcmnvY/TH5u4R2Bfy2WJv2PXRZa3ra5OaHnuav/5GIjxjOn9i1ZuSvgwea86FFrP5gXbpG4r6x+sz5zAQopEjnnUJuooR2p5y/Rb8yvD6iUyKogexI5HMr8or3gyTF1hsjPf5GdfR10+1s2JBm6czQ2sD9ZFOh91ZoAnUoWFtt87DiDtR
 
+On Sat, 12 Dec 2026 12:11:38 -0600
+Lawrence Lin <deduce@gmail.com> wrote:
 
---jhL2h6T8ts/zYF9n
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> The build-time prototype still has the problem from my earlier mail
+> with those 629: it took out the check in ftrace_module_enable(), so
+> they are not disabled, and reading available_filter_functions hits the
+> WARN_ON_ONCE() in t_show() when it finds no name for them. That part
+> would need the check kept in some form for records without a symbol.
 
-On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
-> The ".inline" BTF may soon contain more data than just inline function
-> call sites. To reflect this, adjust the component naming to use "extra"
-> rather than "inline". This means:
->=20
->  * The ELF section becomes .BTF.extra
->  * The kernel module name becomes btf_vmlinux_extra
->  * The sysfs file suffix becomes .extra
->  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->=20
-> In addition to these global renames, adjust local variable names and
-> comments to refer to "extra" BTF rather than "inline" where appropriate.
-> There are no intended changes to the BTF itself. This is just a rename.
->=20
-> Note that the config name is changed without a transitional step to
-> migrate old configurations. Users who built a config on the old
-> BTF_INLINE name will need to update it.
->=20
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
-> ---
->=20
-> Hi Alexei, Andri, Alan,
->=20
-> Although the discussion on the BTF global variable approach [1] is
-> ongoing, it seems like there is concensus that .BTF.inline should have a
-> more broad name like ".BTF.extras", and that this should happen soon --
-> before tools begin consuming it. This patch does that rename.
->=20
+I'd be interested in seeing what you have and perhaps I could help
+figure out a solution here.
 
-[...]
-> diff --git a/.gitignore b/.gitignore
-> index f3efefe2db77a..0f76aae80596e 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -73,7 +73,7 @@ modules.order
->  /vmlinux.symvers
->  /vmlinux.thinlto-index
->  /vmlinux.unstripped
-> -/vmlinux.BTF.inline
-> +/vmlinux.BTF.extra
->  /vmlinux-gdb.py
->  /vmlinuz
->  /System.map
-> diff --git a/Makefile b/Makefile
-> index f60562fdd64b3..50653a3655bd9 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
-> -	       vmlinux.BTF.inline \
-> +	       vmlinux.BTF.extra \
-
-iff this renaming will take place after v7.4, please keep the old entry
-in .gitignore and add a line for vmlinux.BTF.inline to
-scripts/remove-stale-files.
-
-Thanks.
-
---=20
-Nicolas
-
---jhL2h6T8ts/zYF9n
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
-EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
-eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
-TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
-056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
-PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
-LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
-7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
-wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
-bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
-t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
-m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
-=DP83
------END PGP SIGNATURE-----
-
---jhL2h6T8ts/zYF9n--
+-- Steve
