@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797166639;
-	b=naAWhMz8n7qj40joWkmzLewtxU4IkkXIVh4Yj3WeSs/O0l6L8Pw2jAQv1qPxpIfmbvOQ
-	 e0KkxGclgZRsvxRdXKlDOCzqIsuvEUUh4phhc6vKqaOltxs02sAaLAGuCsaQl9AUqijw1
-	 9Xk8O3RHTj3tAq/FIIQXHqfH7uzzpc1wfyWBvKh4REaZBPqzGYgVCuHoU3VVly5IniJH1
-	 D8rxOMZyyCyDyinmfjH3uaX4Ee8kU+SRWFyPhjGHpYGJh+uUFkeoo7fU+4DCc0SpV0mF5
-	 BmZPxRgIZ86bmcER8ykVJ+C8/vUGey9/rLdWTPGmK7i2BSa+H9WINbaf6Tb+rc73lRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1ChbQ+gGram2ZukWLs4OqlH8iHPkdJNeGpBSfmLzIsY=;
-	b=wFosq+RSS/j/O26EIGQmkV1dYylzT8UBl/X/zR1A+w/qV/ekFzExfRVMJXAaKYbt9mWA
-	 UqfgSM7U6hqubVx1ThBtfhID+ZiyswkPfSQl96N3Tjro5izlVV1KYOrO2A3sTRWqJExFn
-	 2zbiCgUuMTtKbqYjv9yocy/lbJTnNMvOO6tzkum2sJorDlgnMPUPBMt/iAfeoQmxh3ld4
-	 JnfQdRO84077/kHA4ldEAZrRu9kWhCtHojSm03Jyg4ZybcCku0mmm2iuzrRgcFWQ6Va1M
-	 0R3LNO7kQ+Yv5k7GhJHpG3laaNvt047CU4Yodvl+lzwgXbRKVGuAxHqy27Oi5/HSQzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ie08sid3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797222972;
+	b=bvweeII34o2WCuklwJhINyj/ls7HmPk5nPkf93tlvUTUfNuk23fNq9AcprrQg186lZf0
+	 XJMrFDBMIhvX2nT/TBzYTKJG3AmtM5RDwINEAX+zzC+mU0hjabcM+UyrJRk1z/4nXy+Pl
+	 EKg+P8GzX83NzAZTm/FV+B5wXTJDsVf+ZznB0Z2RnWT6L5d6zjDn3Aw55h1VAT4+7qdBC
+	 LL+BFI5r7xFJMBcEkfLe0yy2CPzdPGXzg3OdC6AA1fwHU4hVIIG5SFrv9Hz/vZudg3mCg
+	 Q1D5drD8OkBhOdWBGnDq7271z3i6EZzHfEg4Ov52fMS0itlPDXgiANfOHYLJh2zzXSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797222972;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2ZDFLBicU1XRmvi/u/z1EvbDuQgQaNLLHYL1u4dezHo=;
+	b=Wu7sM/4RFTZ8kxQ314xJNW7+EtcuzxwUQqP+xp5g6R8ODMirEopz/seoPDKNhhW380+W
+	 A6c0+naeO53bLwdtpo3o9f1TyjxiHXIHLRIpnk3wFey2bMNuul/vlTcL6I8DgE54OmB8j
+	 w5I8hlD4YGEEwU6OVmu6VQNtFzJfjE/7PItyFWYKSq9hfXrLt7CCIRYo1pGrMxQjHd1K4
+	 edh6bYD+WKcDD3Yuc+8tCusA2vVeCkQq4JmJOqdgbHrVdo/koCGqyAoV48809t8jNNkFz
+	 pwQ8K/rmLPrxyFN+h7vALAbohbRoTKskGTm0hNURGIvkZIQcO0anMSUi0RnfgBMW+xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YodZpx3C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2338606A31D
-	for <linux-modules@vger.kernel.org>; Sun, 13 Dec 2026 12:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2338606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607C6606A31D;
+	Mon, 14 Dec 2026 04:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ie08sid3
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f47a869962so9652045ad.3
-        for <linux-modules@vger.kernel.org>; Sun, 13 Dec 2026 04:57:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797166638; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ffzim1tHzn72b3+Jcg8WEFU67/p1dGyxucSM43P+rkK7M1sN65uvfdOAxOVtEQ7HEA
-         oxYPIbmoA/cSyjeyBwbCqnvXCZqtKcPNY6BrDxP9rBaN0T7CIc8icV1tux2eSln8hgig
-         yVm2I/HvVpnXq5zrKfI5tn+PlIIRRy3xCYJPQHHVKn0ecrZT6JaYSBfwgEBmUbIDrzyW
-         Y4sQTluJv86TkJDD8O1NN1C5mhCciNXS7tXjv33O/a+n0aE/dzjdvUcEwgQXXcuifTlA
-         xztO39h12Nllr8jtJIixX2n+G9PYBTrEx+9+Xpku+qwwk8I/uZ9ughwa2IxnCPX1SPcb
-         T55A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1ChbQ+gGram2ZukWLs4OqlH8iHPkdJNeGpBSfmLzIsY=;
-        fh=wfSMOc6C8ULIbzz0iO4DNjcy/xwFzUjkZpPgUPIxXto=;
-        b=bPjpf4BA4j/3+13cOfHbxRav75m8mnSDAXGRMqYxSHyZN+fWozALWkVtiRHikVsH1g
-         yaXvS+WxcGud60cSk/eS71fVhyPA5TKRObO+yEL6xNuZljHzu54SVRzEGdSHA7iBO3RG
-         ni1w9oGFRBuh5Jg1n6ckDTHPGQd5WyQU9LkYF/cfVXcti1nD0yp+hfNUs+SiQKQKITlQ
-         WgwBzPUgfB/B+34o63Yo9ecqch0lMSvJXweco/QIBPKDnIpFvtUGbDxs5xGdKAFzZem9
-         K+d0WnlAOD/Sm9p7vOdbTNogXsE757XB/cU+t1SlNISm7LgBv+JLc7DJeiM0H3kb5SyC
-         Y/Pw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797166638; x=1797771438; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1ChbQ+gGram2ZukWLs4OqlH8iHPkdJNeGpBSfmLzIsY=;
-        b=Ie08sid3+TIo85xTCr9hlxmNjX0yQFq3gqHerEIDW3QBcD83M9BNDtAOAIZXlsfv4f
-         54kNcrk2h5tal3PUsnxG/m/GZcXgBlvFPlQMFP5jTyjDlxbnTJHMUHFbeJbt/yPZ5JZl
-         PQVYFNWh+GaM2xsN4dBstyQ4cjsivGN7FtHMvgeN/n7La297Tw10sqC3KrhJuP4UxAkE
-         49/UCnvT1pO1xMexK3TvkMFFw7/3rzET0KsRHSTCHDT2wKkDUFY7LbNWoky40EwyXysd
-         mSn8CYM+L6nDXYEx7hAj22hnyRRaNfB0H8jwaaqR6o2znXf/FBm8+TuF331SbCmCsZB7
-         EDYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797166638; x=1797771438;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1ChbQ+gGram2ZukWLs4OqlH8iHPkdJNeGpBSfmLzIsY=;
-        b=n01GzhrUU+hXAU3Maoa0QiL5aJgfItYDQ+34VF4gT5Ep2ULbEGQN0qTxw0gyBfUYMt
-         FmNa4qEASe2yj7Td7AItkUlBX+TQkyoOF/88AnBMd0DIJZBVV++MNmEZICIPIeTtQWlk
-         /28vUNkxO1f4L56pG4CKL6SpA/8uN2hFOJ5/nTDLkS6Diw8KKhriLsnFD8DZaCtvUvD8
-         ajRfu+Vnx9am964URDGRcPTfxw1h7u4ppJbPIAOf5Y9oWiVBBmj9AQgbPtntUHWfaiRJ
-         jY3spmEeYmplNywQ+7A0MpZAjMenJdJ6PwpLwpQhVJhwZnAQhGPXyK3X5lIsDmLsMbkh
-         CnGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEflgfdcdb6+CzjdDH5Q9ZuwdqgOFsJ359fL4iiygArJ67Ac21mBU061VTpdS1WFN244jgunVdBop7fcvS@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9UnSyTYtM4zqNf8GLifpX1miAx1vwaI+WpPUEQvz7EDXQJNFb
-	J2GEoMurKB75Oe4RibB12EwizbrnttHkCPBMN+vvhTnIxFNNrPapKT1le2XySFlydN2WuOTwD4i
-	gt+mmQ3czsX3K9CEOpMjmpWArGtANGXLoiGBC
-X-Gm-Gg: AZFdTZdtNIWoHMG41rluxdPx05tlf6aIptEj4G5XBx5npYI2AU2P3MohvJr4j0Be6Rg
-	QyO3fRD83Awb9LdpOdMKYA8EBCH3voh2QeocYcOraZAyeSdiC/RskMji8U9ClxUW9B/A7e8jmxE
-	Y0xGEkW0LoPaMeg2hZHIXSzZwOshsq9NpoDCe8rRTtqtWAB5K0Z5wreonJGXTjPQlvaOKt3fgV2
-	B/tU96RmG6J/HTAwjzlHhjMf/xWQgaMUaSFIv+h1rrXIVzBB9e2mne4fMulfCMaxOzcvi9s5igU
-	TTvedwCwe1Lg/Uq5OOiYFpVTYwyKp9gjkI36CoyXKw9JvTurwGZHwMzZidN56ms0IkhYnGI8uKI
-	8oeFhZzYZJzIIwEE8W1AQ9Yd0bkBwtsXoeg24BjAWgVJ2Vs82fhlIRdekybbks7f9O6Dkp7eyVW
-	dLxBt5WwaAekgJBnQlithZ7xMW0L4=
-X-Received: by 2002:a17:903:2ac3:b0:2ed:101c:480a with SMTP id
- d9443c01a7336-2f4a92d96f0mr26731205ad.37.1797166637894; Sun, 13 Dec 2026
- 04:57:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YodZpx3C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1811F01563;
+	Mon, 14 Dec 2026 04:36:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797222972;
+	bh=2ZDFLBicU1XRmvi/u/z1EvbDuQgQaNLLHYL1u4dezHo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YodZpx3CReuPQCwOm59VmIsktDR2bXZyu8fvYkaUUObP3kldoaWl4R2yRmZilXnDB
+	 7t3Miw8tUP8ILfdJl3xcmy0gAIdTs2lvPrL6tg8lXIzoEFyUc0nBc2lwdjAE4nhz7N
+	 IaupfMRJyAUVsqvHwRw+OSDt0FDX12LS6+ejFLJfhqz5zuMeOWTaEc4GlusnGtMkLH
+	 tC5FXkXp1miXmMWjguNLwje10gyoNBH+QBTvvaasOqAsY3MoXv9t2EANKtX3uPJYaF
+	 Hu6Dmu10U4kGyQimd0/e89/MxIIUxEQ73rN7iCfKXFs4hWGKXG9Id4Sqa20SrqWfyD
+	 fLk3FL+8zUing==
+Message-ID: <sashiko-outbox-267804@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 1/2] ftrace: Drop weak function entries of modules
+ at build time
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Mathieu
+ Desnoyers" <mathieu.desnoyers@efficios.com>, "Petr Pavlu" <petr.pavlu@suse.com>, "Nathan
+ Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>
+Cc: "Luis Chamberlain" <mcgrof@kernel.org>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
+ Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>, "Stanislaw
+ Gruszka" <stf_xl@wp.pl>, "David Laight" <david.laight.linux@gmail.com>,
+ =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Yaxiong
+ Tian" <tianyaxiong@kylinos.cn>, "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Mitch
+ Hen Chez" <mitch9654@gmail.com>, linux-modules@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+In-Reply-To: <20261212-ftrace-mod-weak-buildtime-v1-1-65531f7459df@gmail.com>
+References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+ <20261212-ftrace-mod-weak-buildtime-v1-1-65531f7459df@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -104,32 +69,108 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260521133326.2465264-1-kees@kernel.org> <20261004104741.51238-1-anshumantewari123@gmail.com>
- <20261203031550.49186-1-pengpeng@iscas.ac.cn>
-In-Reply-To: <20261203031550.49186-1-pengpeng@iscas.ac.cn>
-From: Anshuman Tewari <anshumantewari123@gmail.com>
-Date: Sun, 13 Dec 2026 18:27:06 +0530
-X-Gm-Features: Aa3M54pktytbKaelisr0gjqy8HmAB57ugthCvBNEiywvld5pvE9fQtyRHmVNCgw
-Message-ID: <CAJqi8k+Ab0ipxtBxL5e9K+MFqMzF_16tvtvuUA-gQAvMsAdKhw@mail.gmail.com>
-Subject: Re: [PATCH 01/11] params: bound array element output to the caller's
- page buffer
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: kees@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-modules@vger.kernel.org, petr.pavlu@suse.com
-Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 04:36:10 +0000
 
-Thanks for the explanation, Pengpeng, that makes sense.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ftrace: mod-weak-mcount breaks x86_64 cross-builds on
+  big-endian hosts
+- [Low] kbuild: missing mod-weak-mcount prerequisite for %.ko in
+  Makefile.modfinal
+- [Low] ftrace: unhandled ELF64 extended section numbering in
+  mod-weak-mcount
+--
 
-On Thu, 3 Dec 2026 at 08:45, Pengpeng Hou <pengpeng@iscas.ac.cn> wrote:
->
-> Hi Anshuman and Kees,
->
-> I'd prefer not to publish a partial element as if it were a complete
-> one. Staging each element first lets us check that the separator and
-> the whole element fit before changing the output. I'd coordinate that
-> choice with Kees's series rather than submit a second version of the
-> same bounds fix independently.
->
-> Thanks,
-> Pengpeng
->
+commit cbe2f283f7957a896757be69f5e56f3e82ca6f35
+Author: Lawrence Lin <deduce@gmail.com>
+
+ftrace: Drop weak function entries of modules at build time
+
+This commit adds the scripts/mod-weak-mcount host tool and runs it during
+module linking on x86_64 to zero out __mcount_loc entries and their
+relocations for overridden weak functions.
+
+> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+> index 01a37ec872b90..732b63a8b4dc8 100644
+> --- a/scripts/Makefile.modfinal
+> +++ b/scripts/Makefile.modfinal
+> @@ -32,11 +32,16 @@ ifneq ($(WARN_ON_UNUSED_TRACEPOINTS),)
+>  cmd_check_tracepoint =3D $(objtree)/scripts/tracepoint-update --module $=
+<;
+>  endif
+> =20
+> +ifdef CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK
+> +cmd_weak_mcount =3D ; $(objtree)/scripts/mod-weak-mcount $@
+> +endif
+> +
+>  quiet_cmd_ld_ko_o =3D LD [M]  $@
+>        cmd_ld_ko_o =3D							\
+>  	$(LD) -r $(KBUILD_LDFLAGS)					\
+>  		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
+> -		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
+> +		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)	\
+> +	$(cmd_weak_mcount)
+
+[Severity: Low]
+Does the %.ko rule in scripts/Makefile.modfinal also need
+$(objtree)/scripts/mod-weak-mcount as a prerequisite when
+CONFIG_BUILDTIME_MCOUNT_MODULE_WEAK is enabled?
+
+Without it, rebuilding scripts/mod-weak-mcount after modifying
+scripts/mod-weak-mcount.c leaves newer-prereqs empty for existing .ko
+targets, so if_changed skips re-running cmd_ld_ko_o on incremental builds.
+
+> diff --git a/scripts/mod-weak-mcount.c b/scripts/mod-weak-mcount.c
+> new file mode 100644
+> index 0000000000000..196eb799184c8
+> --- /dev/null
+> +++ b/scripts/mod-weak-mcount.c
+
+[ ... ]
+
+> +	eh =3D map;
+> +	if ((size_t)st.st_size < sizeof(*eh) ||
+> +	    memcmp(eh->e_ident, ELFMAG, SELFMAG) ||
+> +	    eh->e_ident[EI_CLASS] !=3D ELFCLASS64 ||
+> +	    eh->e_ident[EI_DATA] !=3D host_data() || eh->e_type !=3D ET_REL) {
+> +		fprintf(stderr, "%s: not an ELF64 relocatable file in host byte order\=
+n",
+> +			path);
+> +		return 1;
+> +	}
+
+[Severity: Medium]
+Does rejecting non-host byte order break x86_64 cross-builds on big-endian
+hosts?
+
+BUILDTIME_MCOUNT_MODULE_WEAK is a promptless default-y option enabled for a=
+ll
+x86_64 builds with DYNAMIC_FTRACE and MODULES, so cross-compiling on a
+big-endian host such as s390x will fail linking the first module with no way
+to disable it.  Linking with scripts/elf-parse.o, like kallsyms, sorttable,
+and tracepoint-update do, would handle target endianness cleanly.
+
+> +	sh =3D map + eh->e_shoff;
+> +	shstr =3D map + sh[eh->e_shstrndx].sh_offset;
+> +
+> +	for (i =3D 1; i < eh->e_shnum; i++) {
+
+[Severity: Low]
+Can sh[eh->e_shstrndx] read out of bounds on ELF64 objects with 65280 or mo=
+re
+sections?
+
+When an ELF64 object uses extended section numbering, eh->e_shstrndx is
+SHN_XINDEX (65535) with the real index in sh[0].sh_link, and eh->e_shnum is=
+ 0
+with the real section count in sh[0].sh_size.  Indexing sh[65535] directly
+reads past the section header table when there are 65280..65535 sections, a=
+nd
+looping up to eh->e_shnum silently skips __mcount_loc processing.
+
+The symbol and relocation loops below also skip st_shndx >=3D SHN_LORESERVE
+instead of resolving SHN_XINDEX entries through SHT_SYMTAB_SHNDX.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-ftrace-mod=
+-weak-buildtime-v1-0-65531f7459df@gmail.com?part=3D1
