@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345920;
-	b=QiR2EifkN9oJCrsctEYIvihhOILk+SuxWzFfa4a9cKPiP0GJ/u5MJ+mB8HSld/R3WQNw
-	 LxYh4oHVHb6btAWa9H8ZUlLruUaYCMEfHD07CSmGNh7jKUfFlrTBLFTGl6DqOSsMPUDYm
-	 OQyp+WoaSQw+zfeH4YJ2l9KGpJNfcRNu6u6PEGv5byjE91HeZkuXqmo2T2BYc5juZKV+/
-	 BXxjdKApb8c06jkWqucamS70IhSmeTzVVlDXYAHtQATRZwdOAi4rFCOmojGwdigWtYFGu
-	 MtlDUNBe8E6LXlkcMbM4vNQwJZ0uwtHdItka4/5Cus6jolilfzmMFp/CTMLF5/0yP5w==
+	t=1797345922;
+	b=Gn/Nq/k4wJk1MMADb7hvnjBK4u5mmw5wCdOcSTsjxH5hvGw91+SHaxciaapSjVpHBgxV
+	 prMMqA/rBsoA0bmlfiaDqsRg6MbjDR3Htgr0IERElgr4ha/u5OO4o8LErDvQV/00VArNt
+	 tP7P/S8d6MVQTdSD4wXl2KOoCz6xuBVv8MNElW3xBQQL/ZmLJ7sO1b0l9pumw7iIfShep
+	 NfLrFOzqW1W1mKmd/1nJRAn1Tl8jKigcHX09IrvkicLMZrgPmiZL1zdMxCE7jIty0onAC
+	 lr2UdD8Nwd6TwbkkDXEzNDp222OL1QAd7c9f9leFDDoDwYubFOw6Mtz1309UedT+bBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345922;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
-	b=L4qswhWnPwdn2CnQ1je/Bufq5ggwyE0Ym3RILmpSopjwB9gy4c0GVDiWiN3cGHlKoksm
-	 cdxW0MKL0k6rf2izbQg1d/DuAmpzEUR/Oxotbdz1NNdhzxuzyvZdsaABrNdAgQ33HXKGN
-	 bSBbp8aqx4XRnxKpo+jsASb6SOGJ7CsArmPc7twb38EFLTBBa8QkuaBQdmYDLgFFzVCxU
-	 ECjo+dEzPqnXLakvIy/FEhBh1Ugnr+4m+7dB9FZHzo+6sYS0Ad5TRymA9PPjzsOKf2Z3L
-	 RyBjfSu1VQLKUbyglc2gDaLYAw6XRya9284zinJ3cjW+nBHWJMUHCu7Sekw0BimlR+A==
+	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
+	b=3WD8nQkCu/nmPeC7oIASnjz7h4UzmC2zDWbqXL9dOfZtYXS1owFoyId73oKc3zah6ZeU
+	 w1Go5BDDmtLlJfxHg2IjuCsAUnXY+R0qTxToSWrzLnFTY6XcDm9Cier7QreTRASm2LF/P
+	 Tt7p/kUhQMAJg0BUaiTNw0vaanaL+fQUq0W6p3f6imL0j0afx3Ry39p6IXpQVc+wSGTc2
+	 GyqmUTNLElZwrom5rHaV7rZKpMWdpOmyBSeddlBSktIzDU8r2pi9PibwZ13z9TCKBXJZI
+	 DjQg8UKSu0X6UF63ZIC8PQ1RvawdmQx+DK1+PDSyBK7UYD6V174OGTVHzinu2vfdYUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D219606A322;
-	Tue, 15 Dec 2026 14:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A862606A31F;
+	Tue, 15 Dec 2026 14:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SARgmWHN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4181F01564;
-	Tue, 15 Dec 2026 14:45:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vq476Vxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFDD1F01564;
+	Tue, 15 Dec 2026 14:45:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345920;
-	bh=fyjYdqOiWCadCz54VvFK69yvE0StRbOho3MRJy4kTys=;
+	s=k20260515; t=1797345921;
+	bh=7Tb+J2JyrzYiPq6q/xKRY8DUzw5AyZArBiXzccEzU7s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SARgmWHNWDLQfogFpHMKEl6XTDWMH7nID13R+aajPi4u1rKXgKb09W3xbWtDB/4QA
-	 VHizppSa0KVZ7MSgVRCkY8epauyYl7OcvYB78yY+seAEsEMWcVHSivRhurS2E5ySrr
-	 eiO2DtMmFEpqGBtBak15BtdnZpQqU5pZz+EydYp2hBnlWR0MZJrbJlBy7vnTRf5wdc
-	 9fiACh2h8yzhJkh483IKqVgCB+IGg3A9cPvyPMhnL4RKvRudO8UzvPey6c0apvLSo7
-	 UHRx3ps8A/lrgekJFC/QB8LC6PColsHaRatx0c4ORY/UAzY/d0iZrS/iEk/6YUppje
-	 9XUSdXokrMNxw==
-Message-ID: <sashiko-outbox-270866@kernel.org>
+	b=Vq476VxdrC1Y+cBwFXfUAzSUGqSOe9RYFMAi+Zeq9gm+mo33NbHgnLSuEfODPjM5g
+	 cvL/1TaovK04dslpp/+QhXbG8jN36gHDNRRK1ojDnSa+zvUCuNgylv6WfGDnFPgQYl
+	 8FJrlKkMrnXWc9oHzL5r2XxOF8I5HfV4RLJZmKH51ddnJZMCbgjG8v7D//m48fnPaf
+	 UN3vQdO7Weh7ywznZ7Q22QWK0kkejVglD6JxA9arPMO3xVyUGLADpz3Eu9cPeT53QR
+	 cU7dcLlmS1z8YH4g8tFjwkNRa93IKVv3Z//BGgQt9u1XmJjuduiekregQbPPhjDjM0
+	 JR+16j/vSJ4KQ==
+Message-ID: <sashiko-outbox-270868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/7] kbuild: batch module finalisation
+Subject: Re: [PATCH v8 7/7] kbuild: build rust crates in parallel with the
+ rest of the build
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
@@ -62,9 +63,9 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Linus
  Cook" <kees@kernel.org>, "Thomas Renninger" <trenn@suse.com>, "Shuah Khan" <shuah@kernel.org>, "John
  B. Wyatt IV" <jwyatt@redhat.com>, "John Kacur" <jkacur@redhat.com>
 Cc: linux-kbuild@vger.kernel.org, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261214-build-speedup-v8-5-166975741d62@kernel.org>
+In-Reply-To: <20261214-build-speedup-v8-7-166975741d62@kernel.org>
 References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <20261214-build-speedup-v8-5-166975741d62@kernel.org>
+ <20261214-build-speedup-v8-7-166975741d62@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-modules@vger.kernel.org
@@ -76,74 +77,105 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:45:18 +0000
+Date: Tue, 15 Dec 2026 14:45:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kbuild: unconditional seq fork and sub-make for small or serial
-  module builds
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] kbuild: KBUILD_RUST_DIRS dependency serializes on rust
+  built-in targets
+- [Low] kbuild: rust-dir-ok first-component match breaks multi-component
+  subdirs
+- [Low] kbuild: KBUILD_RUST_DIRS check missing from .rsi, .s, and .ll
+  Rust rules
 --
 
-commit d3f632fccd3e2114376472a1fc1277dc4233ece6
+commit 39f680694b229cddda4527362df34f775a71fb52
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-kbuild: batch module finalisation
+kbuild: build rust crates in parallel with the rest of the build
 
-This commit splits module finalisation in scripts/Makefile.modfinal into
-chunks of 128 modules, dispatching each chunk via a recursive make
-invocation while building .module-common.o only in the top-level instance.
+This commit removes the rust/ build from the prepare target so rust crates
+can be built in parallel with C code, adds an order-only dependency from
+KBUILD_RUST_DIRS to rust in Kbuild, and checks in scripts/Makefile.build
+that in-tree Rust sources reside in listed directories.
 
-> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-> index 75e9effdf02ce..a02c317e06453 100644
-> --- a/scripts/Makefile.modfinal
-> +++ b/scripts/Makefile.modfinal
-> @@ -13,9 +13,30 @@ include $(srctree)/scripts/Makefile.lib
->  # find all modules listed in modules.order
->  modules :=3D $(call read-file, modules.order)
-> =20
-> +modfinal-chunk-size :=3D 128
+> diff --git a/Kbuild b/Kbuild
+> index a6a0192dea08a..9670556059dd1 100644
+> --- a/Kbuild
+> +++ b/Kbuild
+> @@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+=3D net/
+>  obj-y			+=3D virt/
+>  obj-y			+=3D $(ARCH_DRIVERS)
+>  obj-$(CONFIG_DRM_HEADER_TEST)	+=3D include/
 > +
-> +ifdef modfinal-first
-> +
-> +# this instance handles the chunk of modules.order starting at $(modfina=
-l-first)
-> +modules :=3D $(wordlist $(modfinal-first), $(words $(modules)), $(module=
-s))
-> +modules :=3D $(wordlist 1, $(modfinal-chunk-size), $(modules))
-> +
->  __modfinal: $(modules:%.o=3D%.ko)
->  	@:
-> =20
-> +else
-> +
-> +modfinal-chunks :=3D $(addprefix chunk-, $(shell seq 1 $(modfinal-chunk-=
-size) $(words $(modules))))
-> +
-> +PHONY +=3D $(modfinal-chunks)
-> +$(modfinal-chunks): chunk-%: .module-common.o
-> +	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modfinal modfinal-first=3D$*
-> +
-> +__modfinal: $(modfinal-chunks)
-> +	@:
-> +
+> +# Rust code elsewhere in the tree depends upon rust/.
+> +ifdef CONFIG_RUST
+> +$(KBUILD_RUST_DIRS): | rust
 > +endif
 
+[Severity: Medium]
+Does ordering KBUILD_RUST_DIRS behind the rust subdir-ym target now seriali=
+ze
+drivers/, lib/, mm/, and samples/ on rust/built-in.a and its obj-y targets?
+
+Previously, prepare ran $(MAKE) $(build)=3Drust without need-builtin=3D1, b=
+uilding
+only always-y targets first.  Descending via Kbuild passes need-builtin=3D1=
+, so
+rust/exports.o, rust/doctests_kernel_generated.o, and rust/built-in.a must
+finish before entering KBUILD_RUST_DIRS, even though nothing else needs the=
+m.
+
+With CONFIG_RUST_KERNEL_DOCTESTS=3Dy, an incremental rebuild after editing
+rust/kernel/ now stalls waiting for rust/doctests_kernel_generated.o before
+traversing drivers/, and single-target builds under KBUILD_RUST_DIRS now
+build those obj-y targets unnecessarily.
+
+[ ... ]
+
+> diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+> index 696b86d764a25..626dee6862071 100644
+> --- a/scripts/Makefile.build
+> +++ b/scripts/Makefile.build
+> @@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs =3D $(RUSTC_OR_CLIPPY_QUIET) $(=
+quiet_modtag) $@
+>  		$(cmd_ld_single)) \
+>  	$(cmd_objtool)
+> =20
+> +rust-dir-ok =3D $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),=
+$(firstword $(subst /, ,$@))))
+
 [Severity: Low]
-Does this unconditionally fork seq and spawn a recursive sub-make even when
-modules.order fits in a single chunk?
+Will extracting only the first path component break if Rust code is added
+under a multi-component Kbuild subdirectory such as arch/$(SRCARCH)?
 
-For single-target .ko builds (and small configs or M=3D builds with at most
-128 modules), the top-level instance still runs $(shell seq ...) and spawns
-a child make that re-parses auto.conf, Kbuild.include, Makefile.lib, and
-modules.order with no parallelism benefit.
+Kbuild's subdir-ym entries use multi-component names like arch/$(SRCARCH),
+so listing arch/$(SRCARCH) in KBUILD_RUST_DIRS for the order-only dependency
+fails rust-dir-ok (firstword yields arch), while listing arch passes the
+check without ordering arch/$(SRCARCH) after rust.
 
-Non-parallel builds (make -j1) of large configs also run every chunk's
-sub-make serially, repeating that startup and parse work for each chunk.
+Matching full directory prefixes with
+$(filter $(addsuffix /%,rust $(KBUILD_RUST_DIRS)),$@) would align
+rust-dir-ok with Kbuild's subdir-ym target names.
 
-Checking in pure Make whether modules exceeds modfinal-chunk-size (for
-example with $(word ...)) and handling small lists directly in the
-top-level instance would avoid the extra seq fork and sub-make.
+> +
+> +# Ensure that any rust code located elsewhere from rust/ is listed in KB=
+UILD_RUST_DIRS.
+>  define rule_rustc_o_rs
+> -	$(call cmd_and_fixdep,rustc_o_rs)
+> +	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in=
+ KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
+>  	$(call cmd,gen_objtooldep)
+>  endef
+
+[Severity: Low]
+Should the rust-dir-ok check also cover the .rsi, .s, and .ll Rust rules?
+
+Those single-target rules also invoke rust_common_cmd and depend on the
+crates in rust/, so placing the check only in rule_rustc_o_rs lets them
+bypass KBUILD_RUST_DIRS validation.  Moving the check into rust_common_cmd
+would enforce it across all four rules.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-build-spee=
-dup-v8-0-166975741d62@kernel.org?part=3D5
+dup-v8-0-166975741d62@kernel.org?part=3D7
