@@ -1,73 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289003;
-	b=NPdCGv5bekBHDV3b8zdhTtUklowjW7VS68d4NTeXzhwMM9cYL+irDqRGj8a4r01Q0yFC
-	 MXx9GMUfuw4XDtPmnhfyFDQcKo6dPID1OZM+hNkUWskFtFBbRzxd1+Yc8sL99iELCN4w3
-	 wKIWmTR5+ARBD3QJ4d/G8C2RpgE+zRRBoicAZM+EN10OLkcHj0O+qZiSxah8/+gTDRTw3
-	 oWqoE8Vh14KaFyEizohCUsI6gDbwWumkbQm7nErb07n0LzVCaWIg+Rj48oysQpR7DR6RQ
-	 KCBYjst3kLb+ObxNX9o4TzHfr85kWgv8fTlIo2s7dhC7dzWUqlA94K4IHJyWeNY6WQQ==
+	t=1797301767;
+	b=AaD8LQsi7fPdoPZpBl1au1oZ+505qWyEZcQrzxQ/LUq6jh+TYzj8ptZm9UK9RHINRtT3
+	 9p946Emxu4js4enoq02Q5OT/OM67RePen5dh8guu5OxB5oZno9yvIVjW2p17DRkxPxAMi
+	 2pCcvOektt6DePpWwSASWyNeugGozQaP3vz+xL4YulyeeURpdaWJtIBUDGgr80+KL2iKS
+	 oxuVX/HbUYOV8M/deMk87GUc92AbkiR62/zjY6mAYFQhWtFSblLbQhOqWP6XpY+TzUb+O
+	 gy6mG3RVcZ8v7pith1muV3yQWK0MPrHHplgoGn2NmCH9XYW3M5t+DY//Elgvr1O3CUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301767;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
-	b=hDPM9sALvJMdzEwLbh8BE4bY1e7MWYIAmUDxI+wGZBWWWEoE/srCWE1X9fG7qEw6g2oG
-	 aRaR1le6tPKYB8mn4Y6MK3NxgCe53xpdE0JHL2mkyHKbWkbiM6nod4TwD+q8a10uRajeX
-	 qJ0ycbdcJ6+LoEfLK2AHXR+UiizJggHEPGDH3XFC8zB4D93xJQHAbYUbbaujVHabfcs5l
-	 EdRXf4VHxquMXrZ1weVJNiCOvb5WhFquetcDgLI1SH83kkiN+SgxHuUtmetuHQINPpZX0
-	 ixmV/q4nDe4xYKDxajWF18ttl7E5fzB98wq/N5D/nVq6UqPfGZBTwuyCMfGbCX8MfZg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ODzmS7L2eo6bF3gIMcILpHQmThPnQqxiBOSWuDrqsTE=;
+	b=T8K7YoTAMrhSfYHQ+m3vPm0pmtvjEDPIM3K3/nC3U6b3wFn4CV3asC5Zm1fwy7xYtsKT
+	 ufEzWpBJNl3UTmnDlepDrB3NKnPUxOo5A8Pmy///wuP1BzTPW0TgT+pd9lp2x+34NVj6x
+	 RlUdct9zblKdGm+srlJKw4lud+bwGHvWdEglkkFLb4D8iUOKkx7WoRBVpkw3sNajc33cm
+	 kuYQtX3fYvVshc8+WcRnuI2L3E2/FCEsdtPLLEwG0H8nkpi2446w22ChSzXMg5X2wpkPt
+	 qiRbkq0s7HUqO0VDT6n6hlJlafEm+HqW4mzGFwpyb23R1wz6pqmMIsxWJfHFphPZ7kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvixg9cx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4359F606A33C;
-	Mon, 14 Dec 2026 22:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A870B606A31D
+	for <linux-modules@vger.kernel.org>; Tue, 15 Dec 2026 02:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNuZuKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898F11F01564;
-	Mon, 14 Dec 2026 22:56:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvixg9cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11D021F00936;
+	Tue, 15 Dec 2026 02:29:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289003;
-	bh=heBuVpuMrKUtxDrlVtvEPGjvVu58JxDGmyFxXw42k2c=;
+	s=k20260515; t=1797301767;
+	bh=ODzmS7L2eo6bF3gIMcILpHQmThPnQqxiBOSWuDrqsTE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UKNuZuKQ0m+4RfSTK5Q68cTZnneeEwnO2s8JH1Q0fdezEFt9pDpPPm2SU5tNYB1Ai
-	 x7y2LzpYc9TBRS3jqDNQyZ9kspiWEU9zYo3g5l0QCprG+VCj5xhTqoL7MxUm1mB6Ka
-	 PgRa2FrH5C63h/ABeeazAsyQ7ACzgV6FoJ+gmOtWrBYKp54HtKE+g6nrmjoNvTNiUq
-	 DpktH7GK++4bn0mtx5BlhasZ/lBuiD6g8/at3Qpe43trspl2kfzNdOAC9+0iiAxvjk
-	 txub7VrbnPDQZxXGR/rDEPmUH+s6oYbYlxBEFwWdCwm00RDOrMm1XudL80IO+BNjPc
-	 pOsrgqlVYiysw==
-Date: Mon, 14 Dec 2026 15:56:36 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Giuliano Procida <gprocida@google.com>, Nicolas Schier <nsc@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org,
-	Alice Ryhl <aliceryhl@google.com>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-modules@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>
-Subject: Re: [PATCH v5 1/4] kbuild: respect skip_gendwarfksyms in
- cmd_gensymtypes_S
-Message-ID: <20261214225636.GB1245957@ax162>
-References: <20261112121512.1670347-1-gprocida@google.com>
- <20261112121512.1670347-2-gprocida@google.com>
- <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
+	b=Mvixg9cxKPsCFAchzE+eL6N/CbWeRU17XPGQBsjZxcO95NHmdQJE0vv8qCUdq8sVc
+	 TgQKxeILFHRsiaTt5mAKzT1agkbXbinpLTWNBwFStOqD9T7GJKQz6boKhrOUleK4xG
+	 Pf873mww7VGZ/Y9mwjKIWcPeX2p6p3bJ4vz1jEaL7EOXrXVgKExYMgK+kf3tS+3n3t
+	 P0pEaEhWYTUOXotvgiHmmizbtRbOhuejShAeZcCvha7tC9dNEqShuviTfXGXGwdPo1
+	 GZ0Yn1Pwd1EJRCZe6T7pZExYgdai9udFb5tG33bsDuZbTxXxouQpKfo8kg4wNrPI4p
+	 Q0JpJcchTglwQ==
+Date: Mon, 14 Dec 2026 20:29:26 -0600
+From: Lucas De Marchi <demarchi@kernel.org>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: linux-modules@vger.kernel.org
+Subject: Re: [PATCH] libkmod: elf: Support extended modversions
+Message-ID: <ayCgsqwlwwQKqiDJ@rpl>
+References: <20261127165012.87004-1-tiwai@suse.de>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -77,36 +55,168 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72n7=R6Lto5v7beUr5Np+qOpW1jajebRSKHCrRhyDvPfZA@mail.gmail.com>
+In-Reply-To: <20261127165012.87004-1-tiwai@suse.de>
 
-On Mon, Dec 14, 2026 at 03:49:17PM +0100, Miguel Ojeda wrote:
-> On Thu, Nov 12, 2026 at 1:15 PM Giuliano Procida <gprocida@google.com> wrote:
-> >
-> > Commit 9c3681f9b9fd ("kbuild: Add gendwarfksyms as an alternative to
-> > genksyms") added `skip_gendwarfksyms` handling to `cmd_gensymtypes_c` so
-> > that `rust/exports.o` could skip symbol version generation, as CRCs are
-> > computed directly from the defining Rust and helper object files.
-> >
-> > `cmd_gensymtypes_S` is meant to mirror `cmd_gensymtypes_c`, as noted in
-> > the comments above both definitions, but omitted the
-> > `skip_gendwarfksyms` check. Respect `skip_gendwarfksyms` in
-> > `cmd_gensymtypes_S` as well so that `rust/exports.c` can be converted to
-> > assembly without `getasmexports` attempting to compile undeclared Rust
-> > and helper symbols against `<asm/asm-prototypes.h>` when
-> > `CONFIG_MODVERSIONS` is enabled.
-> >
-> > Signed-off-by: Giuliano Procida <gprocida@google.com>
-> 
-> Cc'ing the Kbuild folks, since this one touches `scripts/Makefile.build`.
+On Fri, Nov 27, 2026 at 05:50:03PM +0100, Takashi Iwai wrote:
+>Kernels with CONFIG_EXTENDED_MODVERSIONS (which Rust support selects)
+>put the CRCs of all undefined symbols into the __version_ext_crcs and
+>__version_ext_names sections.  Symbols whose names don't fit into the
+>fixed size __versions entries (MODULE_NAME_LEN) appear only there,
+>hence most Rust of symbols are gone there.
+>
+>Currently libkmod looked only at __versions, so it reported CRC 0 for
+>such symbols, and "depmod -e -E Module.symvers" printed false warnings
+>like:
+>  depmod: WARNING: .../rnull_mod.ko.zst disagrees about version of symbol _RNvXs0_NtCs8SrOILYbo5E_6kernel5errorNtB5_5ErrorNtNtCs7o82oapQthI_4core3fmt5Debug3fmt
+>
+>Look up the extended tables when a symbol is not found in __versions.
+>Also clear SHF_ALLOC on the extended sections when the user forces
+>modversions, since the kernel prefers them over __versions when they
+>are present.
+>
+>Link: https://bugzilla.suse.com/show_bug.cgi?id=1290766
+>Signed-off-by: Takashi Iwai <tiwai@suse.de>
+>---
+> libkmod/libkmod-elf.c | 81 +++++++++++++++++++++++++++++++++++++++++--
+> 1 file changed, 79 insertions(+), 2 deletions(-)
+>
+>diff --git a/libkmod/libkmod-elf.c b/libkmod/libkmod-elf.c
+>index c13e11430d17..a56469c3dd74 100644
+>--- a/libkmod/libkmod-elf.c
+>+++ b/libkmod/libkmod-elf.c
+>@@ -33,6 +33,8 @@ enum kmod_elf_section {
+> 	KMOD_ELF_SECTION_SYMTAB,
+> 	KMOD_ELF_SECTION_VERSIONS,
+> 	KMOD_ELF_SECTION_BUILD_ID,
+>+	KMOD_ELF_SECTION_VERSION_EXT_CRCS,
+>+	KMOD_ELF_SECTION_VERSION_EXT_NAMES,
+> 	KMOD_ELF_SECTION_MAX,
+> };
+>
+>@@ -43,6 +45,8 @@ static const char *const section_name_map[] = {
+> 	[KMOD_ELF_SECTION_SYMTAB] = ".symtab",
+> 	[KMOD_ELF_SECTION_VERSIONS] = "__versions",
+> 	[KMOD_ELF_SECTION_BUILD_ID] = ".note.gnu.build-id",
+>+	[KMOD_ELF_SECTION_VERSION_EXT_CRCS] = "__version_ext_crcs",
+>+	[KMOD_ELF_SECTION_VERSION_EXT_NAMES] = "__version_ext_names",
+> };
+>
+> struct kmod_elf {
+>@@ -581,12 +585,13 @@ int kmod_elf_get_modversions(const struct kmod_elf *elf, struct kmod_modversion
+> 	return count;
+> }
+>
+>-static int elf_strip_versions_section(const struct kmod_elf *elf, uint8_t *changed)
+>+static int elf_strip_section(const struct kmod_elf *elf, const char *section,
+>+			     uint8_t *changed)
+> {
+> 	uint64_t off, size;
+> 	const void *buf;
+> 	/* the off and size values are not used, supply them as dummies */
+>-	int idx = kmod_elf_get_section(elf, "__versions", &off, &size);
+>+	int idx = kmod_elf_get_section(elf, section, &off, &size);
+> 	uint64_t val;
+>
+> 	if (idx < 0)
+>@@ -608,6 +613,25 @@ static int elf_strip_versions_section(const struct kmod_elf *elf, uint8_t *chang
+> 	return elf_set_uint(elf, off, size, val, changed);
+> }
+>
+>+static int elf_strip_versions_section(const struct kmod_elf *elf, uint8_t *changed)
+>+{
+>+	static const char *const sections[] = {
+>+		"__versions",
+>+		"__version_ext_crcs",
+>+		"__version_ext_names",
+>+	};
+>+	size_t i;
+>+	int err;
+>+
+>+	for (i = 0; i < ARRAY_SIZE(sections); i++) {
+>+		err = elf_strip_section(elf, sections[i], changed);
+>+		if (err < 0)
+>+			return err;
+>+	}
+>+
+>+	return 0;
+>+}
+>+
+> static int elf_strip_vermagic(const struct kmod_elf *elf, uint8_t *changed)
+> {
+> 	uint64_t i, sec_off, size;
+>@@ -955,6 +979,57 @@ static int kmod_elf_crc_find(const struct kmod_elf *elf, uint64_t off,
+> 	return -1;
+> }
+>
+>+/*
+>+ * Look up the CRC of a symbol in the extended modversions tables
+>+ * (__version_ext_crcs / __version_ext_names). Kernels built with
+>+ * CONFIG_EXTENDED_MODVERSIONS record all symbol CRCs there, including
+>+ * those whose names are too long for __versions, e.g. Rust symbols.
+>+ */
+>+static int kmod_elf_ext_crc_find(const struct kmod_elf *elf, const char *name,
+>+				 uint64_t *crc)
+>+{
+>+	uint64_t crc_off, crc_size, name_off, name_size, i, count;
+>+	const char *names;
+>+
+>+	crc_off = elf->sections[KMOD_ELF_SECTION_VERSION_EXT_CRCS].offset;
+>+	crc_size = elf->sections[KMOD_ELF_SECTION_VERSION_EXT_CRCS].size;
+>+	name_off = elf->sections[KMOD_ELF_SECTION_VERSION_EXT_NAMES].offset;
+>+	name_size = elf->sections[KMOD_ELF_SECTION_VERSION_EXT_NAMES].size;
+>+	if (crc_off == 0 || name_off == 0)
+>+		return -1;
+>+
+>+	if (crc_size % sizeof(uint32_t) != 0) {
+>+		ELFDBG(elf,
+>+		       "unexpected __version_ext_crcs of length %" PRIu64
+>+		       ", not multiple of %zu as expected.\n",
+>+		       crc_size, sizeof(uint32_t));
+>+		return -1;
+>+	}
+>+
+>+	count = crc_size / sizeof(uint32_t);
+>+	names = elf_get_mem(elf, name_off);
+>+
+>+	for (i = 0; i < count; i++) {
+>+		size_t len = strnlen(names, name_size);
+>+
+>+		if (len == name_size) {
+>+			ELFDBG(elf, "more extended version crcs than names\n");
+>+			return -1;
+>+		}
+>+
+>+		if (streq(name, names)) {
+>+			*crc = elf_get_uint(elf, crc_off + i * sizeof(uint32_t),
+>+					    sizeof(uint32_t));
+>+			return i;
+>+		}
+>+
+>+		names += len + 1;
+>+		name_size -= len + 1;
+>+	}
+>+
+>+	return -1;
+>+}
+>+
+> /* from module-init-tools:elfops_core.c */
+> #ifndef STT_REGISTER
+> #define STT_REGISTER 13 /* Global register reserved to app. */
+>@@ -1107,6 +1182,8 @@ int kmod_elf_get_dependency_symbols(const struct kmod_elf *elf,
+> 		idx = kmod_elf_crc_find(elf, ver_off, versionslen, name, &crc);
+> 		if (idx >= 0 && visited_versions != NULL)
+> 			visited_versions[idx] = 1;
+>+		else if (idx < 0 && kmod_elf_ext_crc_find(elf, name, &crc) < 0)
+>+			crc = 0;
 
-Thanks, patch seems fine to me, so I assume it will go with the rest of
-the series.
+why do we do this in the opposite order that the kernel does?
+I think we should follow the kernel here and prefer the extended table
+if we have one.
 
-Acked-by: Nathan Chancellor <nathan@kernel.org>
+Also, can you create a test module in the testsuite and build it with
+the additional CONFIG_EXTENDED_MODVERSIONS so we have coverage?
 
--- 
-Cheers,
-Nathan
+thanks
+Lucas De Marchi
