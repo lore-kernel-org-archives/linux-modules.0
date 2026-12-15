@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302240;
-	b=BCv0lTC+cAatm1D2mXLcGgJf+K4E9d+DHrko7rtBh5+Ju3rxHkuH3Ve0z7BE0hfdDaG6
-	 iXwbjn8yyTifrK9+5KGCUgyUv3dgo6lejOla5oPMbWUINpYOYJwHuxhx3NDhcZGIRf3Ge
-	 K1lwvznaabqR4oyuI/Fo+XfvnjQuHqjXs5SvfS4cR9Fg4fZY+mOv41w0OClFUUOgbnL+/
-	 XuIZZtMCKSRoX/qHEyUUk0lnuFTtd2fF3lJ4ndXtK6UoVpim/9oEoZz8mTazN6nBqtfiU
-	 cQC4OPON5STJPeWELZ547iiKWMUeAEBEYx31r76eJELGBX4gLmmV6usHwSzO4ehAGXg==
+	t=1797302242;
+	b=gP1XIURcK5ifLTQV4hULRk0q4c5eUKr2YBGKykOtGmksRKGykhDezREysKfueHFKuoZs
+	 dNSs9S3FekF8qIjYyV0zi1+TSiLTOtLLTWv92hJtFcj0IQ1smpci3CgqDiNbIaruxF2eC
+	 RtrKCrPziJ5K4nAKe0XctO5RvRKt7OCub7pfTHeaGhW8A1x8kLDb6AbDJlqi29Z1Pb/9w
+	 h70zPb4zLnKNzLoVPtLNyEosKJr/kMtarAQRwWzB+X8n4Ao/wjSUiSkzANTO3Exuy7JVn
+	 e1soO9jzn36skQqDXc0bnHmZ6SG1vNNRxBfmHgfwPLPv0XLasfnlnffDqLW1L7KKNzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=a8C86+Ms9zXJq8hkmem4hC1Y5ALjGfm/d+6GfUt6Jz8=;
-	b=4BivUHmeYb8vnmH3alM9RdCBPKk22s2RxG112oN+qJ0q/i8S0TksQ0zqGEf5LNBG+PSC
-	 D85l6sd892qmxjDLGKVL9fLJWVtAuAq9CrRJff3+cKOXixdjFQC1s9l6Am63ql/WNu34k
-	 5ihPNaCa6MBrRgaX+n1bWdbRiK3+k5DsOBrDnNh7RSp/ALdHuDhsC+JO0j6bv33+v+wNh
-	 wCVN0Kc1lm97onWyPT1GTUCuiNlyihL4rSF8PN+JLNLiNc9R+hMhsIIlwdlvHrJEyM0lb
-	 C72myqH0Dt3g0IxVlZozP0fkS0uF/LNzZYiCvPXqaKMvTY+0gi/464F8p6doj5YW5gg==
+	bh=aDZ3R7QRSsAvNJL1JUsc9k7fkBayARCy91RCfAErjY4=;
+	b=p5AUiPsr8lfzxhcrkeJPxbKmpVYsdaHix2WkjTZ05b6ccl2S4Pr5G7+q4W+A2xITfuLs
+	 tZCGi/p9bczzXh0yxJeRw0gruuNelMZB5+vVcL8pCa2n8KTQqJB6Io9wYF9hErxIt5aNO
+	 LGCbCSzjjdSjoyjf82GTma1uIepehHUfPoHOMGSOPhI+oOC8gx5CMn1ytHr+qemAargXH
+	 ztnrzpXdAQQ3r2F47mlGh76tpgkzZ/TmuTb/HOwQh7zXm/JXnwZ4BtlptH+iwuEncoPX3
+	 NwHDSpE2eU9d6vRuGai8/KlPLcwxwy2lQAxtkew5QRPg8MO6vpNK7y4xm0+uJXqpCNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olN+SRdi;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhieP4Iz;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E25606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A23606A339
 	for <linux-modules@vger.kernel.org>; Tue, 15 Dec 2026 02:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E25606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A23606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olN+SRdi
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so2537045e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhieP4Iz
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e47347279so154640f8f.1
         for <linux-modules@vger.kernel.org>; Mon, 14 Dec 2026 18:37:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797302239; x=1797907039; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=a8C86+Ms9zXJq8hkmem4hC1Y5ALjGfm/d+6GfUt6Jz8=;
-        b=olN+SRdinG+7m/T+T7oqJDvPUF+XUpLMy+L//9bbBEjSrtULKfh5QlixdrjEAao5zA
-         xJ38yblDqAqoHKd4lygIYUF1rDNIqfJ/Bpn+Xv/++Gkyl7nlmJWgaTGRII6+JoFMoiRZ
-         M0K+kGkuopjX53iYeqZEKWhudKlQdC1y8vpO7b9rzEp5fkB5R7UhHf5Xk8TG2ZnBSn7c
-         43dKRw/IOqtsk2BJEH4g0pGhWTBV+e1Fuy3TmfPx7kGQz5JMmiMwK7FnZJW8DZNcfrW5
-         KVv/eJcwjEowXypsBu31vFcB76rHPaWIK1vhjtJv8LLZDqWFFZJmX0sWYRl73wiZVtxb
-         54UA==
+        bh=aDZ3R7QRSsAvNJL1JUsc9k7fkBayARCy91RCfAErjY4=;
+        b=uhieP4Izpx6kEwupxB3/p5fXbnMi5zNOrZPNqP4z3B7q6CbRog4VaXaa0vdBVqCWoH
+         ZpXSaUZOeXpe/jbiTg4l5utYEVkSIIB5rwFlg+3Yokyp44jx06PdUmbfla4p4Oe5xl3p
+         vUKYMP+CQJNUKFc7ctBD76BxIqcwnMxKsEqIk6BLiHQBKaRTen54+U8A8Cz6bWz+ByOR
+         z7nGqwToMg45iPLf5E4CSXROzBI0hm6VifmvuPzKiRr3sGfukT+DCqFYw1cGfBQDsvcV
+         oS5zmc2fNUFwVhEeTbiTp4AlJT9u6GfzryKcfiGS57ZJ2jg+qmJK0HnNHZVLt5VEP+sv
+         opvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797302239; x=1797907039;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a8C86+Ms9zXJq8hkmem4hC1Y5ALjGfm/d+6GfUt6Jz8=;
-        b=t8fFkVZgd7Bgb/nbN6WGuJqOuDyLCTbR9C2yB3La9fPMqvk0IjbSKB4XmOm46IpaK4
-         fTeVRRSh9JIlrcc2qtubs/DGKr6FWkQQejbwvS1taVd5FzWimi8AD0dY2HvllirZPmHj
-         BmK14nuj0PBQxGEuoiSy2Xfhi01MWrd1grBf1gEGKt4p1tvtLJWSgiZnE+IaEONCSHzr
-         X5kkrhfJ6MkbPjNjc47vKfDuiaEzckM4zDU1fRuWMZo71I3eQNjJb7cVoO9NYCXVjzTQ
-         8VF/Qgf1lChoQowdEPQVeX6+M8SPxMRuQFw0jF1PZiuBqc93z9BR3WtYAAG0uins1TE0
-         NedQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2XIZQixcMesTTf1RSqOPkJVLFEAP/3WQCk86VbLxWh6Ael166dnplK+IfUsnLvc7ixmDE5tpjEqtveoI0@vger.kernel.org
-X-Gm-Message-State: APuU4Z8T/ocZOr7+QZhze/Uw3lqvX70+IHKx7oDXfbBnNbHfbur3hU8L
-	+QTtWz/Qquyh8DqzDOtVeCejPiBH82Eh64hpsn+fkujs5WPInGLKyoel
-X-Gm-Gg: AZFdTZc4/rqYUc9sBDiMtqdzyZv5DDQ7JfynDsDGaKaZeK85/hVJFKjG21SRS+XOPAu
-	TA+0bf8StI8DMuAbBtemm65R/uu6qqK0cIakQx6xHpe0M+yR5gN82ilIP8YghDs+LZrdrUI/pta
-	nv/EdR4B3CyY5zM1AzEmb+cracrhPo4ewEp/ycCnWLNPaW7Z2FxQhlu7Kx4oEN8A5f5V8ApRRhv
-	9ZhfgYClfS3MaYQ9tZkgME/If07P2MhNrNP1VL6O52KluB2/13B0UOJ1fcUbgp+L0LuoPx1Sfh7
-	+UJtUyTjJIhLkaw9yEoqrW722tVwf41h/F746O6jvXB7x4LDFjIDwagBCk+ABG3VhAJytkHalxS
-	7a8maENjD6dhP/DRk3vJ4WcS6vHOKYtD2OYaqPMPtjpbUyy7+g9L2to740WrwsfsT/QzWPUX0uL
-	3WceaU9gZ1v8eOEdO2Expt80/02fUqQ4FQC/UaxBO9GBJAfft6Rj7wzJ+jeaWntLCIyOyY4J136
-	+aUrIywKIuusuxvsSzNLESuPNx1w8mrwOIGbhCsfTexWAtWRsbdjp9q6LtYAAp7leHyikQwnDS1
-	PZAO7w0F07tmrkReOhyOW2yogqpPCjovF34noK3LF54RQgRNmNGFoIZ+mxGscD0JL5RYFFKLJ/0
-	oaNJbjHGZYZxwqj06nq3L0OxW+opUEinn8V1SO74=
-X-Received: by 2002:a05:600c:5395:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8b919cc2mr15489505e9.9.1797302238623;
-        Mon, 14 Dec 2026 18:37:18 -0800 (PST)
+        bh=aDZ3R7QRSsAvNJL1JUsc9k7fkBayARCy91RCfAErjY4=;
+        b=SLmyMDbZqYpsFoWIiabv2wTpOnX1rP8qHbsSm4qHqJ8OoNX62/1P75b/foxyuYvIuu
+         tiCivvNRkIsc3ORhyIFUn3dRuM0wZoJb8Q2rCxsn5yFsHZD2TPMkpesncfZnkZUoQnV4
+         vHcZqg+t6WzFkE4L62EUDNJ9yd0xogoEsexNDDvS5pRwXSLfpo6WHZLbjMl+IHMhH6Gg
+         ji2fIFuN1Jp3HN+kG6YVtIsDbVfPAZpZoXfbLXeHiH4CZew06eXKg9myhZ9ddpnyCXjE
+         0Sq4fdAFONWfDXlzarPjz1WpX7NEyllAlLdHwrIk9PoAN+HboorFceIkS963QV70xNQp
+         SAAA==
+X-Forwarded-Encrypted: i=1; AL+hErG5DTf49GsrsSTSyihYPXQa1ttPjlWtgPxvsJwraUw4w3GZ9Q8wN1TZ8s6x54RtAsXsNrxKFDWvpzTsszWG@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iHm/R7gNaWcbMsY2OEqnJtKj6IGH1FDO8C1OKFDBDrm3DSemt
+	b6mTyjz8MU80dCLAftMgQyocnrmqIHm0F4yDbCGFkdcovowQymuiJyrN
+X-Gm-Gg: AZFdTZeruwi1Fm0AQ3Q2aOab9Qh2AarUZ/ZVyTQXG2Kv/Z5VWBpRs2R4vZVukQAEkYm
+	fpLcxWpeO+M8PLBmKruX4MwAIugIwd9DOhmastPmB9YLiWJxGSAYQ/d3BP/FlNssz+PT0HYHByG
+	AGHaPDYSjRq6FQ2FjSYUpYmbf11cK0/6IjZGur8w7ZLbi1V2h0+pzS0syVGuhcn5Az5vTqoa3n0
+	HTiNKYtI+13A4q6RWvJlVfykHKkpBT3h8cmxRIsw4CoLCqWUMQAipzTk6U2DgudjKrg9vlFuO90
+	OesTX81QbbZqYoKziydmwULwqEjg4w4AXX3jd/HsHOO2mrYBV3PEVDicLqU7B4IgYmspV/rppoP
+	IlJUat67G1HAiI2+sRBmgTqiof4ictrC4Ta8ykgfFts3XQaU1MrakAIp5RUzJNpb1KrJVIzuNrB
+	jtzz03Ak8wY1eafFamG9cKOkk0OKB5kMlmPKViYUChHkdIp/lb+lNGcWmedFHPE5wC7CCL5WEv7
+	Tw3gPhPlG05iAxuULDKwTYpm6uqBc37nSaAk9fRrYgaVujIqWm/4f2tR6qf3zs4l4Xi/OXYHVJg
+	orcfrLTnYgVZ+xAaZznJLumm4fV6BZxvxfNfBEPSLnEVbyTacJ2s6wehv0nq6AccKbUWlGL9ZuC
+	NwtqqdLKkILcLnvWF
+X-Received: by 2002:a05:600c:1d23:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bc368cc6a6mr139273285e9.29.1797302239474;
+        Mon, 14 Dec 2026 18:37:19 -0800 (PST)
 Received: from [127.0.0.2] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm17394385e9.1.2026.12.14.18.37.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm17394385e9.1.2026.12.14.18.37.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:37:18 -0800 (PST)
+        Mon, 14 Dec 2026 18:37:19 -0800 (PST)
 Sender: Julian Braha <julian.braha@gmail.com>
 From: Julian Braha <julianbraha@gmail.com>
-Date: Tue, 15 Dec 2026 02:37:12 +0000
-Subject: [PATCH v2 1/3] scripts: add bit count parameter back to the host
- hash table functions
+Date: Tue, 15 Dec 2026 02:37:13 +0000
+Subject: [PATCH v2 2/3] scripts: use the high hash bits to select host hash
+ table buckets
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-hashtable-fix-v2-1-36e49820a90e@gmail.com>
+Message-Id: <20261215-b4-hashtable-fix-v2-2-36e49820a90e@gmail.com>
 References: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
 In-Reply-To: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
 To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
@@ -107,237 +107,135 @@ Cc: Sasha Levin <sashal@kernel.org>,
  linux-modules@vger.kernel.org, linux-kbuild@vger.kernel.org, 
  torvalds@linux-foundation.org, ljs@kernel.org, david.laight.linux@gmail.com
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8144; i=julianbraha@gmail.com;
- h=from:subject:message-id; bh=3LmLdtVrZUwf8jvFSf9O41jyVF9JBAkZqQheCx7fZxw=;
- b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNkKy+/Mvp5TvfXI0++FH96dftez5deqNQFJJey3Qzl/n
- WdYaXx1f0cpC4MYF4OsmCLLr1WWqb9fe4gL1vg6w8xhZQIZwsDFKQATmZ3CyHBKx4MzULfozIop
- bp0qB6K1N9Qsdn4Q58nwnGN16ZYfcTsY/hec4GBYxukZ5n/1+6Ic1ddRqe/FiplOHdX+OfXb69z
- wIE4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4976; i=julianbraha@gmail.com;
+ h=from:subject:message-id; bh=3ZoBptsI8sYcqyfmhKFp+QoTt4JorV+5x3pAqdRvn6Q=;
+ b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNkKy++cfiHAbn9JtDFsskZuCJ/t+pm1n7/HrBFTW/FjR
+ 0r2B4UfHaUsDGJcDLJiiiy/Vlmm/n7tIS5Y4+sMM4eVCWQIAxenAEzkXCHD/+qEgy4GcilbE5J/
+ 9Re/2inhOWln8qo5z7k50n81ZnOZsTEyXD+QuMwihMmx4TMfgybPnFf3H95UfT21/taWlWV+AjG
+ 1HAA=
 X-Developer-Key: i=julianbraha@gmail.com; a=openpgp;
  fpr=DEF5E89D3A6C6B7C39450AA90664101D2FC252D1
 
-This partially reverts commit 0a3128e75108 ("kconfig: add macros useful
-for hashtable").
-
 As Linus noted when reporting the 'make oldconfig' performance issue,
 when the kernel's internal hash table implementation was copied over for
-Kconfig to use, it also improperly simplified the parameters of
-DECLARE_HASHTABLE() and DEFINE_HASHTABLE() to take "sizes" instead of the
-actual number of bits.
+Kconfig to use, it also passed '(key) % HASH_SIZE(table)' to hash_head()
+causing it to use the low hash bits to select the bucket.
 
-Revert this simplification and update the callers of HASHTABLE_DECLARE()
-and HASHTABLE_DEFINE() accordingly.
+To keep the hash table interface simplified (since all of the host hash
+tables have constant sizes), let's keep track of the size within the
+implementation. To do this efficiently, we make the hash table a union and
+track the hash table size in the array length of its 'hash_bits' field.
 
+Add HASHTABLE_DEFINE_EXTERN() so Kconfig can define its two tables
+with the same types as their extern declarations.
+
+With this change, the longest bucket chain is shortened from an average of
+631 entries to 35, and the number of occupied buckets also increases from
+an average of 6,316 to 16,382 out of 16,384. Benchmarks used across 100
+runs of 'make oldconfig' on x86-64.
+
+Reported-by: Linus Torvalds <torvalds@linux-foundation.org>
+Closes: https://lore.kernel.org/all/CAHk-=wi_GuySe0L-uCAM2+nScCLYGBp5BLi6UUPR1gALmNM_3w@mail.gmail.com/
 Suggested-by: Linus Torvalds <torvalds@linux-foundation.org>
 Acked-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
- scripts/gen_lineinfo.c                | 2 +-
- scripts/gendwarfksyms/die.c           | 2 +-
- scripts/gendwarfksyms/gendwarfksyms.h | 2 +-
- scripts/gendwarfksyms/kabi.c          | 2 +-
- scripts/gendwarfksyms/symbols.c       | 4 ++--
- scripts/gendwarfksyms/types.c         | 2 +-
- scripts/genksyms/genksyms.c           | 2 +-
- scripts/include/hashtable.h           | 8 ++++----
- scripts/kconfig/expr.c                | 2 +-
- scripts/kconfig/internal.h            | 8 ++++----
- scripts/kconfig/symbol.c              | 2 +-
- scripts/kconfig/util.c                | 2 +-
- scripts/mod/modpost.c                 | 2 +-
- 13 files changed, 20 insertions(+), 20 deletions(-)
+ scripts/include/hashtable.h | 29 +++++++++++++++++------------
+ scripts/kconfig/expr.c      |  2 +-
+ scripts/kconfig/symbol.c    |  2 +-
+ 3 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/scripts/gen_lineinfo.c b/scripts/gen_lineinfo.c
-index 38bacbd11538..653c6772fb52 100644
---- a/scripts/gen_lineinfo.c
-+++ b/scripts/gen_lineinfo.c
-@@ -146,7 +146,7 @@ static struct file_entry **files;
- static unsigned int num_files;
- static unsigned int files_capacity;
- 
--static HASHTABLE_DEFINE(file_hashtable, 1U << 13);
-+static HASHTABLE_DEFINE(file_hashtable, 13);
- 
- /* Monotonic row counter; see the seq tie-break in compare_entries(). */
- static unsigned int next_seq;
-diff --git a/scripts/gendwarfksyms/die.c b/scripts/gendwarfksyms/die.c
-index 052f7a3f975a..d475f4a71207 100644
---- a/scripts/gendwarfksyms/die.c
-+++ b/scripts/gendwarfksyms/die.c
-@@ -9,7 +9,7 @@
- #define DIE_HASH_BITS 16
- 
- /* {die->addr, state} -> struct die * */
--static HASHTABLE_DEFINE(die_map, 1 << DIE_HASH_BITS);
-+static HASHTABLE_DEFINE(die_map, DIE_HASH_BITS);
- 
- static unsigned int map_hits;
- static unsigned int map_misses;
-diff --git a/scripts/gendwarfksyms/gendwarfksyms.h b/scripts/gendwarfksyms/gendwarfksyms.h
-index 32cec8f7695a..ad6ff6b8a5c3 100644
---- a/scripts/gendwarfksyms/gendwarfksyms.h
-+++ b/scripts/gendwarfksyms/gendwarfksyms.h
-@@ -208,7 +208,7 @@ void die_map_free(void);
- 
- /* A cache for addresses we've already seen. */
- struct cache {
--	HASHTABLE_DECLARE(cache, 1 << CACHE_HASH_BITS);
-+	HASHTABLE_DECLARE(cache, CACHE_HASH_BITS);
- };
- 
- void cache_set(struct cache *cache, unsigned long key, int value);
-diff --git a/scripts/gendwarfksyms/kabi.c b/scripts/gendwarfksyms/kabi.c
-index e3c2a3ccf51a..61b68a6d13a5 100644
---- a/scripts/gendwarfksyms/kabi.c
-+++ b/scripts/gendwarfksyms/kabi.c
-@@ -87,7 +87,7 @@ struct rule {
- };
- 
- /* { type, target } -> struct rule */
--static HASHTABLE_DEFINE(rules, 1 << RULE_HASH_BITS);
-+static HASHTABLE_DEFINE(rules, RULE_HASH_BITS);
- 
- static inline unsigned int rule_values_hash(enum kabi_rule_type type,
- 					    const char *target)
-diff --git a/scripts/gendwarfksyms/symbols.c b/scripts/gendwarfksyms/symbols.c
-index 42cd27c9cec4..1f302c993a84 100644
---- a/scripts/gendwarfksyms/symbols.c
-+++ b/scripts/gendwarfksyms/symbols.c
-@@ -9,9 +9,9 @@
- #define SYMBOL_HASH_BITS 12
- 
- /* struct symbol_addr -> struct symbol */
--static HASHTABLE_DEFINE(symbol_addrs, 1 << SYMBOL_HASH_BITS);
-+static HASHTABLE_DEFINE(symbol_addrs, SYMBOL_HASH_BITS);
- /* name -> struct symbol */
--static HASHTABLE_DEFINE(symbol_names, 1 << SYMBOL_HASH_BITS);
-+static HASHTABLE_DEFINE(symbol_names, SYMBOL_HASH_BITS);
- 
- static inline unsigned int symbol_addr_hash(const struct symbol_addr *addr)
- {
-diff --git a/scripts/gendwarfksyms/types.c b/scripts/gendwarfksyms/types.c
-index 9c3b053bf061..adf2e82410bb 100644
---- a/scripts/gendwarfksyms/types.c
-+++ b/scripts/gendwarfksyms/types.c
-@@ -100,7 +100,7 @@ static void type_expansion_append(struct type_expansion *type, const char *s,
-  * const char *name -> struct type_expansion *
-  */
- #define TYPE_HASH_BITS 12
--static HASHTABLE_DEFINE(type_map, 1 << TYPE_HASH_BITS);
-+static HASHTABLE_DEFINE(type_map, TYPE_HASH_BITS);
- 
- static int __type_map_get(const char *name, struct type_expansion **res)
- {
-diff --git a/scripts/genksyms/genksyms.c b/scripts/genksyms/genksyms.c
-index 83e48670c2fc..d1b8f36d63c7 100644
---- a/scripts/genksyms/genksyms.c
-+++ b/scripts/genksyms/genksyms.c
-@@ -24,7 +24,7 @@
- #include "genksyms.h"
- /*----------------------------------------------------------------------*/
- 
--static HASHTABLE_DEFINE(symbol_hashtable, 1U << 12);
-+static HASHTABLE_DEFINE(symbol_hashtable, 12);
- static FILE *debugfile;
- 
- int cur_line = 1;
 diff --git a/scripts/include/hashtable.h b/scripts/include/hashtable.h
-index 45abcb12bfce..c529caa83775 100644
+index c529caa83775..78d63eb96fc4 100644
 --- a/scripts/include/hashtable.h
 +++ b/scripts/include/hashtable.h
-@@ -7,11 +7,11 @@
+@@ -5,15 +5,23 @@
+ #include "array_size.h"
+ #include "list.h"
  
- #define HASH_SIZE(name) (ARRAY_SIZE(name))
+-#define HASH_SIZE(name) (ARRAY_SIZE(name))
++#define HASHTABLE_DECLARE(name, bits)			\
++	union {						\
++		struct hlist_head hlist[1 << (bits)];	\
++		char hash_bits[bits];			\
++	} name
  
--#define HASHTABLE_DECLARE(name, size)		struct hlist_head name[size]
-+#define HASHTABLE_DECLARE(name, bits)		struct hlist_head name[1 << (bits)]
+-#define HASHTABLE_DECLARE(name, bits)		struct hlist_head name[1 << (bits)]
++#define HASHTABLE_DEFINE(name, bits) \
++	HASHTABLE_DECLARE(name, bits) = { { [0 ... ((1 << (bits)) - 1)] = HLIST_HEAD_INIT } }
  
--#define HASHTABLE_DEFINE(name, size)						\
--	HASHTABLE_DECLARE(name, size) =						\
--			{ [0 ... ((size) - 1)] = HLIST_HEAD_INIT }
-+#define HASHTABLE_DEFINE(name, bits)						\
-+	HASHTABLE_DECLARE(name, bits) =						\
-+			{ [0 ... ((1 << (bits)) - 1)] = HLIST_HEAD_INIT }
+-#define HASHTABLE_DEFINE(name, bits)						\
+-	HASHTABLE_DECLARE(name, bits) =						\
+-			{ [0 ... ((1 << (bits)) - 1)] = HLIST_HEAD_INIT }
++/* Define a table already declared extern with HASHTABLE_DECLARE() */
++#define HASHTABLE_DEFINE_EXTERN(name) \
++	typeof(name) name = { { [0 ... HASH_SIZE(name) - 1] = HLIST_HEAD_INIT } }
  
- #define hash_head(table, key)		(&(table)[(key) % HASH_SIZE(table)])
+-#define hash_head(table, key)		(&(table)[(key) % HASH_SIZE(table)])
++#define HASH_BITS(name) (sizeof((name).hash_bits))
++#define HASH_SIZE(name) ARRAY_SIZE((name).hlist)
++
++#define hash_head(table, key)	(&(table).hlist[(unsigned)(key) >> (32-HASH_BITS(table))])
  
+ static inline void __hash_init(struct hlist_head *ht, unsigned int sz)
+ {
+@@ -26,11 +34,8 @@ static inline void __hash_init(struct hlist_head *ht, unsigned int sz)
+ /**
+  * hash_init - initialize a hash table
+  * @table: hashtable to be initialized
+- *
+- * This has to be a macro since HASH_SIZE() will not work on pointers since
+- * it calculates the size during preprocessing.
+  */
+-#define hash_init(table) __hash_init(table, HASH_SIZE(table))
++#define hash_init(table) __hash_init((table).hlist, HASH_SIZE(table))
+ 
+ /**
+  * hash_add - add an object to a hashtable
+@@ -58,7 +63,7 @@ static inline void hash_del(struct hlist_node *node)
+  */
+ #define hash_for_each(table, obj, member)				\
+ 	for (int _bkt = 0; _bkt < HASH_SIZE(table); _bkt++)		\
+-		hlist_for_each_entry(obj, &table[_bkt], member)
++		hlist_for_each_entry(obj, &(table).hlist[_bkt], member)
+ 
+ /**
+  * hash_for_each_safe - iterate over a hashtable safe against removal of
+@@ -70,7 +75,7 @@ static inline void hash_del(struct hlist_node *node)
+  */
+ #define hash_for_each_safe(table, obj, tmp, member)			\
+ 	for (int _bkt = 0; _bkt < HASH_SIZE(table); _bkt++)		\
+-		hlist_for_each_entry_safe(obj, tmp, &table[_bkt], member)
++		hlist_for_each_entry_safe(obj, tmp, &(table).hlist[_bkt], member)
+ 
+ /**
+  * hash_for_each_possible - iterate over all possible objects hashing to the
 diff --git a/scripts/kconfig/expr.c b/scripts/kconfig/expr.c
-index 2b91d16bf14f..27278830de98 100644
+index 27278830de98..26b0a64b5cb5 100644
 --- a/scripts/kconfig/expr.c
 +++ b/scripts/kconfig/expr.c
 @@ -16,7 +16,7 @@
  
  #define DEBUG_EXPR	0
  
--HASHTABLE_DEFINE(expr_hashtable, EXPR_HASHSIZE);
-+HASHTABLE_DEFINE(expr_hashtable, EXPR_HASH_BITS);
+-HASHTABLE_DEFINE(expr_hashtable, EXPR_HASH_BITS);
++HASHTABLE_DEFINE_EXTERN(expr_hashtable);
  
  static struct expr *expr_eliminate_yn(struct expr *e);
  
-diff --git a/scripts/kconfig/internal.h b/scripts/kconfig/internal.h
-index d0ffce2dfbba..dc571d54c18e 100644
---- a/scripts/kconfig/internal.h
-+++ b/scripts/kconfig/internal.h
-@@ -4,16 +4,16 @@
- 
- #include <hashtable.h>
- 
--#define SYMBOL_HASHSIZE		(1U << 14)
-+#define SYMBOL_HASH_BITS	(14)
- 
--extern HASHTABLE_DECLARE(sym_hashtable, SYMBOL_HASHSIZE);
-+extern HASHTABLE_DECLARE(sym_hashtable, SYMBOL_HASH_BITS);
- 
- #define for_all_symbols(sym) \
- 	hash_for_each(sym_hashtable, sym, node)
- 
--#define EXPR_HASHSIZE		(1U << 14)
-+#define EXPR_HASH_BITS		(14)
- 
--extern HASHTABLE_DECLARE(expr_hashtable, EXPR_HASHSIZE);
-+extern HASHTABLE_DECLARE(expr_hashtable, EXPR_HASH_BITS);
- 
- void expr_invalidate_all(void);
- 
 diff --git a/scripts/kconfig/symbol.c b/scripts/kconfig/symbol.c
-index 27138252c667..87b88b6feeaa 100644
+index 87b88b6feeaa..c20cd000c273 100644
 --- a/scripts/kconfig/symbol.c
 +++ b/scripts/kconfig/symbol.c
 @@ -971,7 +971,7 @@ bool sym_is_choice_value(const struct symbol *sym)
  	return !list_empty(&sym->choice_link);
  }
  
--HASHTABLE_DEFINE(sym_hashtable, SYMBOL_HASHSIZE);
-+HASHTABLE_DEFINE(sym_hashtable, SYMBOL_HASH_BITS);
+-HASHTABLE_DEFINE(sym_hashtable, SYMBOL_HASH_BITS);
++HASHTABLE_DEFINE_EXTERN(sym_hashtable);
  
  struct symbol *sym_lookup(const char *name, int flags)
  {
-diff --git a/scripts/kconfig/util.c b/scripts/kconfig/util.c
-index 0809aa061b6a..80969620d24b 100644
---- a/scripts/kconfig/util.c
-+++ b/scripts/kconfig/util.c
-@@ -14,7 +14,7 @@
- #include "lkc.h"
- 
- /* hash table of all parsed Kconfig files */
--static HASHTABLE_DEFINE(file_hashtable, 1U << 11);
-+static HASHTABLE_DEFINE(file_hashtable, 11);
- 
- struct file {
- 	struct hlist_node node;
-diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 811a45b6e627..350df4c00ef8 100644
---- a/scripts/mod/modpost.c
-+++ b/scripts/mod/modpost.c
-@@ -235,7 +235,7 @@ struct symbol {
- 	char name[];
- };
- 
--static HASHTABLE_DEFINE(symbol_hashtable, 1U << 10);
-+static HASHTABLE_DEFINE(symbol_hashtable, 10);
- 
- /**
-  * Allocate a new symbols for use in the hash of exported symbols or
 
 -- 
 2.56.1
