@@ -1,68 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430900;
-	b=viVIw4DDWK4ZQubyFPzYkhFLxG5T3GGzHCTjRseDUgcf3sUyXikWYz1xvsgkVqcdvhfS
-	 O2G+BzNWg8+LSD1sC88HFYtkufXfMp9LpNtOMps7FxGFzay2Kxak1kXe19LQUU9MnIG11
-	 MaEmUucQpF9MzShNfg4TIi6J575/stmPDxyu7FqOypQQWnj+6PhCdzIZO8TUkjVUJr/x/
-	 Foks/wpS8aR8JOV+zuI8+NlclHv/TefgVDhyfykLjFopvasgq0ycBC4hEWXyBvd+8TaBY
-	 s7wB+P2sTxkBnwX0UmGthpEnEujxs/VKTRwjcJd7WijhZEHIS4wivNS7dxh91SLnfYA==
+	t=1797433211;
+	b=g44Dobi79UejM9+hlU7ac0v1ejjqlWO520LHSzOiaqJ48gTe6dGUUk45VVYBZcUky0lw
+	 1UiH4Q4GG00Oy6dK2/rAGSh5bOiaWWUSDU5wq0Btqbb5hXRT+a/AnDf/NLGFnns/0h60B
+	 J8TAG1AV72ApCRu9fbbmetojgOnLjHepTheMJ/7ybstDNYOLgcsqQQ1QBE+gG+zu+fjrv
+	 9glY1NjiJb64tNlIT8PsfJnrqONlDUPgLpfkocIELWg/pkoYCQTIXSF/GAnjd4f/5RJ/L
+	 96POFOAM2mi/Z1SG3o176I+X1GFZvlEa7tvovPKJ6iMr9lbgBLjToZYIdJQrt649NRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430900;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=;
-	b=nfpvoijWAHFvlGEM4TFiPdWdr6Y/uZwUMrGtBU18R8tc917WKOvzJJXVBzk4X7K8WZmb
-	 dmviufWq2BWvohy9om7Q5Sf1si/tzTD7AJhaJJym0OUmm1UO4BJ+45kxg5viaB0qtqd2R
-	 PW+p/qao110VT90OMme6VKuV4mmC+VVQSf8zmMR4ZJseDjGgxFsLatWfUccvGppRY3L2m
-	 tVp1gu51IEq7v+SBQDG34f2vzJd6OstRVVsKFK2F49DQZuDupl5QmQ8+Io2UDFNhYWG4f
-	 1arcKHS/3n0DPoAY3Eq7T5ZnvRlquvOh0GvwJXFeB27sZ5bNEcSNqOznxdVV9UMdZtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iEV9D39PYRUjegU96obxjMRd09e0yASKk9Mj/wo3EoA=;
+	b=b9fmknAmRxHjfNOj7znnUcVjdku9y+9I6ekgz6xYDK5XAGKxxKaMN/qjkeaPC4wwQlxU
+	 dNPwALx6YQUp9ViLJYmo5FPs3rE0UGBh+JWNsdD85mZGiizhHDRGVO4+psuN2Z/c6sVqD
+	 5W9xsD9/BTUOB1FcZbBxCm/n0+ESW72Ef4C9WCVpOjgVVHRCqZUFVFd8Lb2fauAYG5dwK
+	 1w9A9deMNBf+sve4fy7ZeaK8sLliOxzckvg3rlZ+nIu0myxwWnyiI9MsoYgrg2CnzsB3Y
+	 TJQTWkELnWbC1Jvvv5F7E2uKdFYYgb1FXBNUR2yGF/jFVEFjgv9yYUhy3ifRQ/ueAAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ea9zN3Cq;
+	arc=none smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B135606A31D;
-	Wed, 16 Dec 2026 14:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B135606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA8606A33A
+	for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 15:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1AA8606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=WaNmfgaX
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3D91F14057D;
-	Wed, 16 Dec 2026 14:21:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 10A6D2000F;
-	Wed, 16 Dec 2026 14:21:31 +0000 (UTC)
-Date: Wed, 16 Dec 2026 09:21:30 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
- deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
- Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
- at build time
-Message-ID: <20261216092130.58e4b857@gandalf.local.home>
-In-Reply-To: <20261215222547.2715a8a8@pumpkin>
-References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
-	<20261215155952.40471032@gandalf.local.home>
-	<20261215222547.2715a8a8@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ea9zN3Cq
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b22635df33so20357211fa.1
+        for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 07:00:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797433209; x=1798038009; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iEV9D39PYRUjegU96obxjMRd09e0yASKk9Mj/wo3EoA=;
+        b=Ea9zN3Cq/63ypbzOudrsImtw/YWHaPZ5LKzVlijjb8S90/6InGsVZhFqpsmYhFxp34
+         YFIYi9soDElt12ODdi8xvJCbJo8SbXwnALK44B1Jg2Br28YvFrBEo5wNiyKdLON6l0Kx
+         xWAF7Mu5S/szw2JPrEKloXXFG16MAvX+8tAlRXagvBi3gt1A8lhLCRR5FzIoKBUO3Tn2
+         HCfLNOu/yNjoZtXGLnw/XSGBSGctrzOr9M8p3FZaGEHV1RaraZpKQcvaFEQe5Jp+ifXE
+         +Qy5cau+fY9Yavxb7X4hnl/5vjN/0tmRIvrl5MgceXwH774nd8O1SeF3EI3cDrrblMZP
+         D7qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797433209; x=1798038009;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iEV9D39PYRUjegU96obxjMRd09e0yASKk9Mj/wo3EoA=;
+        b=AP8CfkvjLAxrBJUScnynFMqtQIGgMDWy280pNCuZU12nazYIzykpoi8GWfcvdGyuBB
+         Oo7A2kbGyP7d69fL9RpVA5OFX1eherX7/lU3Gq1lOD7gxNwwwI0pzMiJw3A22OR0GJxj
+         99nRvkxiEwSR0w7fsqmPBJf8gt5+fntCHD4iWQjmXVUqR7kktxFKjxbqaGahUrzPYMrz
+         5oevgd3auj0Ma6J94/YvTX0P4X0P0UHCz0A8JSdbkuqmvYmYW63PWxOQWza2TILripAD
+         TAkJ7FpPXNoxhfuCvamEcfUB54lcZy5ML7UwVzgwz3YAl15++odjmESHVK/fhGrMGsdx
+         JaeA==
+X-Forwarded-Encrypted: i=1; AL+hErElBbevggLzvknAFWIypv1YeUs3yt9aG761siGMnyLK41YsLo5bVRkITM5Y7sawV/PermhabxZAxAodaqd1@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcWBZ9O7mN5B+lBQn+JaR35OQ6D79O/IauQenjawGdeKvBs5mS
+	ZaLxijDKTqUKWx1IGtHh7kWr8d4yYIP08Va0znSmxNMWzuPbWNyxgj4kUqDgZScW1fA=
+X-Gm-Gg: AZFdTZdej5mJJVXhcWpEok7KFncrm482D2Jop57Jx8CRHYJ/dirpbvApKbwc3b8vL5l
+	JFkIuEVhybFFaujQmC6h1feX3dAOwPoYE5ys8vLHSjUpbnoknrUwSWpvxjN89cZK23hGsLnZyq2
+	XyUq7S2eeOmbMKkrifSsaCP3JF72Lo72mLdEYwu1aEPext5bVwm6bC6A630K6eLrvjpMouCKArW
+	yzfDmfONdiL9o4Nn3p9DsyUX4nuVuQEfYASb3vn2v9YASOoE1BvTIRQYab1S4eVSUBJbsyrew62
+	6GxVpWaUPLTLTXEEb0XDTK5Xxf7HynzZRRUsYiXdQCBkW4yjo4sISiYGFvc2VKhV0zsJU3odGB4
+	mT9qtsiyjIfSaNhHNVVbBQVuwhtwO+mZjGEkNIYVdE4vezlcJ6NHoby5CooB0jpTzTQ0qPUaA4K
+	Axnjnt1M3/diH2CMQ92S8yODThJTdFjKQKaffsOGn53Ps9dUgLHIIhSEJVNPm2IWFeSgO0rIYhV
+	w72VwXBgvApxBelcpPg38YyWrUtiIIRKoQJLDGbGsVI6e+qoGfYXdtyKY8lG1Hs3lYIYMuetu/5
+	KRmn8sXQCQYjDRpMlRBTvOl+UfoJdiV2S2heO3krHqFZjp0YP+ajxa5O4tgxQGZgX6zeosV/NEh
+	b4jExSj6lOo4=
+X-Received: by 2002:a05:651c:a331:b0:3ab:3f1c:c2c7 with SMTP id 38308e7fff4ca-3b9c383d379mr9971471fa.0.1797433208837;
+        Wed, 16 Dec 2026 07:00:08 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dddbda81sm7239241fa.8.2026.12.16.07.00.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:00:08 -0800 (PST)
+Message-ID: <778fa967-183f-4c62-9c73-73d85f6204cd@suse.com>
+Date: Wed, 16 Dec 2026 16:00:07 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -72,28 +93,41 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] module: pass load_info to try_to_force_load
+To: Chao Huang <958028483@qq.com>
+Cc: mcgrof@kernel.org, da.gomez@kernel.org, samitolvanen@google.com,
+ atomlin@atomlin.com, bradley.morgan@linux.dev,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ huangchao@kylinos.cn
+References: <sashiko-outbox-260323@kernel.org>
+ <20261210130854.848816-1-958028483@qq.com>
+ <tencent_C95831172BF4708FAFB5B15064E46605DB0A@qq.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <tencent_C95831172BF4708FAFB5B15064E46605DB0A@qq.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 10A6D2000F
-X-Stat-Signature: f55pad4gfsmjp3cabbup7rpj55omjmxb
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19NmrCwehhbxvBjPMgpCR9LTBpF+8VDzLU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w+mFEk6e8DPtSVbdMh21iUGfUtbSDLgl8sD6a+3QvNw=; b=WaNmfgaXPwXg7oA8E3yI6n/tjUEET6E3id5q5oonZL15EDBrVWPfx2IaF1/Oz5AGqzVyN7oqFmtIskGRRg2rpZ/QtTw4/K3KF2A9j3jxZH+T7+Ox279AEoi0+rvIvqcOinBX9ZiM/18OOEMVYJk/ApU2fdCxQi7hrb3w1IrjWcc=
-X-HE-Tag: 1797430891-514822
-X-HE-Meta: U2FsdGVkX197cc7obMmUSyA/cmiqSl14uHR+vqHiZuYCldDLVpk4DATR++0FBrdhpsq+yWgxfuEjujxhozIOmc9psMGNnT1+kPkphKGC1T+zv4hs2RGs0Ss1kZnbNycTjxkvqtq/1LI2cq5h9Olkb6/Z+aZlQQ62e/YPSAPGwH7fAuae9bnEI2Ef4EUpYpE8eA2pF0HEsfNCbJoZZyXIONeI+Qt8AtTi12MjJUwaWiqNjt4Unj7giWZqGucU7DI2eDAG/oGPjeLNBnUQ2afY6Eir7k2Y3d1K48RzaFPd11zacA1Yubu2On3Q1XbGckzoqS39fLGeaSVPOxQ6naKf2rSxOcSreDi0
 
-On Tue, 15 Dec 2026 22:25:47 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
+On 12/10/26 2:08 PM, Chao Huang wrote:
+> From: Chao Huang <huangchao@kylinos.cn>
+> 
+> try_to_force_load() can be called while checking module_layout, before
+> the module's struct module layout has been validated. Reading mod->name
+> at that point may use an incorrect field offset when the module was built
+> with a different randomized layout.
+> 
+> Pass struct load_info to try_to_force_load() and use info->name in the
+> forced-load warning. Update the callers to pass the loading context
+> through to the helper while preserving the existing taint handling.
+> 
+> Link: https://lore.kernel.org/linux-modules/sashiko-outbox-260323@kernel.org/
+> Signed-off-by: Chao Huang <huangchao@kylinos.cn>
 
-> Is it worth putting that code into the module loader?
-> It processes the symbol table, elf sections and relocation information
-> while the module code is still writeable.
-> It could probably use the relocation info from the mcount section to
-> directly patch out the calls as well as determining which symbols
-> (if any) they apply to.
+Looks ok to me.
 
-You mean on the user space side of the module loader?
+Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
 
--- Steve
-
+-- 
+Cheers,
+Petr
