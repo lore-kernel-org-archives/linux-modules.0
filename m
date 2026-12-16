@@ -1,114 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397219;
-	b=BgyArubLnsh9EfquGOgCDoR7U+7z8SqE1ezA5xI9AD3UpttM+H3j4pito1zfrnodW37u
-	 xkty5yn/2NPcGP+uReX1sZTKtJcXMNFDuX+15ok6F90lU1TdqDBJSKJ2yvE0TEhPBbfPi
-	 cRaLjzBz1pvCaQgmitfwvODhAFwHTRcZayJOlVepNPsXJnY9MSvD1Xm7TtJahBr3Tm6+T
-	 yB/yQ8QQTqVydXsGM1zVWF+cOX6z5aNT/T4P6Q77uHKdVe1XpUzIGtru1DwSQPGnGzqfa
-	 8U2BeERrqd/5uI/bgLF0p8N8LBWGuVuRrFWR243oq/XMfF0iJoaYMs0I9uXd6Fkym3w==
+	t=1797423232;
+	b=XTCU25D43RqioC8r2f2Ylqt9pl5QAzMcefN22w0aIOw9vmjJP1fzLdwOY2Ree4rYLYb+
+	 KTz9Ajc9MApy43HJ3obLonixdlfXUhw8AD6PB4kyemF6nmIxN7kGjDMUdMD1196d2WJje
+	 NFCttZ4tv8ooKYVLGaYDQvX7bVSQqocaMHRLDOEUQCERPCKbWsI/jpbBUZxJyOjpuJRNq
+	 pHxDSwZcOjuqOF9MzCBroiC6NiQXMgYjxCJyqZZMm8XYGwgPKJOStuwkpJQsBS4Cut2Ns
+	 HY6WGYNKJyZXZ++EwpD5leIX+Pc99rBYjuEDFo0IVt0TBJufHn+OepISbvLXHas/pCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-	b=XHPuoflJ747s7IbiGoKOlMfjYqWZNx0/lNFFUclv0Ytx5QWQiEOUNpu60OD4pLR9M596
-	 JB81+bc9tbFj0sF5pYio5nBxrouujRncn5miyX1HBJnjKLiEl7Dme+FQ0QF3uxN5HqZCZ
-	 mQaMrr/gmsSBfly3BzxV/qQl6SbbM5jb0j6eh5+ZUf2kikG3PGR7RyGzapBl2YM09eADb
-	 B6gUUtli2qubToliXc/poZEuPTIyaNt5YJHzm5ue5NKHTzy8PEgXhZFDqd6UvA/eY3jsY
-	 FI6u/BlfI9pUaJNfVNjgVbW0w20lwlhIN3H7Dzwex+1L0deXtQR0P0b6gIxHCgx/1Tg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+	b=d7fX4DspHnc64inAI1+jnk0IePE+yLIzl7PGBAd1q34Y3Y1x0fzIOF3aqaGKkGXKRjHN
+	 fOGr26kq+QhzgLGNq7HQQRdFa8jExoHAZF8keWlW8qRFVbVpp27HjdGP72+y3cNWbkFsW
+	 C+L1Z+lsC4YuwnJDIt/MmR2cYOYMs6VZAOVB7EpNk7L5JDYqNr3G+Sx/iriUyvIduJNc6
+	 PCSBEz8iAkw0LSknYFMguqQc4i0E8u6IQwr2RTJppsXr1MynNCVP0hJLMeJ/JKtjjIzId
+	 4F8dUlR1wojf/emQ3eqJaM01wUoe0oIF8mCwCnWAxObHMO0CGXxoLghNPl5UUE/0Uaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LzxVU2+y;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9FF606A31F
-	for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 05:00:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B819606A321
+	for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 12:13:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B819606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f039516555so479184e0c.2
-        for <linux-modules@vger.kernel.org>; Tue, 15 Dec 2026 21:00:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LzxVU2+y
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1178950f8f.2
+        for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 04:13:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797397218; x=1798002018; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-        b=hZ2txz7ssUGDxfNsebWB55qH6uelE3Pr9UTivW6+KVHAcDdluitCVFbr6C4b9OzXns
-         ir01wZwajVLgio8hYV8cVXKqDRBIo5fUDd9RekoHjOt7TJSVP0+PoO61KE/FzyKMUdl+
-         r9hod+RB1gXhCJVmEivR9FMgce0UJ7Y9gAL/XJuA3wmn8iEBadWYK3YL4+B6DTX+zIct
-         Av5KGu7xqmI2vBz9P8oePeuSmG0GxjHKxT7f7uKenJyaMew/R8XkikiN6ge0qK42MVs6
-         2Yts77iOnoqUAWLyhJRTgjyulI8RYcvXTSEIgd/xEqPDrgwYfYfMtDFfrmpxoidi/8rh
-         9TlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797397218; x=1798002018;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1797423230; x=1798028030; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-        b=Tp6qwM4kH8PU0gkwP2HKvm+d2N84N/a9aoRUNmbY7r2fT8ev4gOGQEhArUchFVb+AD
-         2tF0/6haLmenMCJplmlebOQJNi5TiCrywm+JuooYY+382ZWqRO6+VsroFPe4vnVcTxCB
-         LFceYZkOErbbC3TDDmNUq2vN72u7CTh2V/lSHULORF4+LLsRS6Kmv0ut16phA4MSRjGp
-         Mg0xYh5wNePvILrSNKRTIeyTXy0AcAG7RXsQaYLyUEMSOOl23Jy0N8rRsLG32Zttsli0
-         LeY9zN4MCsD4wNEHbEiCrx5Tw/g65Jf5YjljYhcTDt3/cM9raHNkiIimstUNeo/jK13G
-         QaFw==
-X-Forwarded-Encrypted: i=1; AL+hErHyM+Sx9/4vtOIb0Jf9anKL2OhTlPdZl5Qdg86N+jpB1FbIAmub2aUyZncB+iXFjGw4kOyjqy0OY8hy4XtK@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4KsMIeOElj40MeFAU+4Y7L4QjSv939yd92IHy6b7/h4J4i59r
-	E5aR9jOdcDjOlVZxXVzyM/Z10YZxUOvO5yfmfHfwsvnUErVqau25KECS
-X-Gm-Gg: AZFdTZe4GiOzTjurkg80YyHCd6luulL8pa5Ow1Ion9jKgYDafDEheQkEeibHbmWXeJt
-	t0r03bVqfY4RUN1Y3sIh2UIPYEjsPtS0e0j6CTfW7p8CYL9e2hM67cXGQSCy48YHjHCm7iEIOpb
-	Pn0RykertoOABvnkyIxB8uXqXIZDWxlzWkbY9FscS83Ghx1PTqvn88JcU6GYIKHxv7/7Y2YPg9C
-	4dGq12N3hm1eRfqn1Y7TvbaLJUgsW4Raf8lf0gpFBxL6CUXkgaHpquVoQUdMuwtB4sG0ZIcN088
-	ml7OnxFV1+iurSy3lm5E0AzHigv/nlRqjxgywQpJ93Mp08E7AIkvfL/wlnw9Ym0e2aYY5s2JbQo
-	SqLXT9J09xUkTMfIR5iTr4WpUp98yJyApwkL7DlUq1v+yt4nfgyDJEHe69NKoWpO1sf4G7Ww80C
-	RdmxPCRR3EjwmaNbIdYcfrepqeHFER24cpdneFl3KWxXTi1M/vJFo/f4P2uKGlNNxtzDJ9M+Fn0
-	aF+b1T3262U05xz+FItwYRUP6ZQr5CHiqsUKAPDwAYFEo7gNNrY4+04iZUJ8s7ONwn73DUW5Wb5
-	e2SyJPj2VbcWtZE7axaVrpqOMprZiC1x3xPsWiUPhgeya7AzEq+6Odnki5DttOACTTO2bcup3Gb
-	s8Y6w63u6HKUHtPwCVgb23S28T5pwvbCrY1sWjuD6Rv+R8yILUEcHDjGp
-X-Received: by 2002:a05:6122:3113:b0:5f0:3ce7:832d with SMTP id 71dfb90a1353d-5f1adcef952mr361969e0c.22.1797397217841;
-        Tue, 15 Dec 2026 21:00:17 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1ab0e5c5dsm519517e0c.6.2026.12.15.21.00.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:00:16 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 20:59:15 -0800
-Message-Id: <DNLW468JDIFA.1WY25HFR76SKA@gmail.com>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
- module BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, "Andrii Nakryiko"
- <andrii.nakryiko@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-arch@vger.kernel.org>,
- <linux-debuggers@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-kbuild@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-modules@vger.kernel.org>, "Aaron
- Tomlin" <atomlin@atomlin.com>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
- "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel Gomez"
- <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen" <samitolvanen@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Tony Ambardar" <tony.ambardar@gmail.com>
-In-Reply-To: <8733ry3tz5.fsf@oracle.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com> <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com> <875wwz4oxu.fsf@oracle.com> <DNII7QHCS1SP.3BDHHU8GJL9WX@gmail.com> <8733ry3tz5.fsf@oracle.com>
-Content-Transfer-Encoding: 8bit
+        bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+        b=LzxVU2+yr6Mke51BPaZ2WbbQArdSc9THV5SM1iQX4SI2AdZmtwMrqJf55AkUJV6Tt3
+         ZY52USS0eg3SpOXAJ1vYwbFStSqYzV0mUSSQzcBbMjRVCPVIVzYPsOI0XkwjpjWUDOFY
+         KAjRJWw+CeCY3qWFS9uWRyGJSyytRYF4276Nz1f0j6A5o0JK/KLo94VjbY45AcaMS0lO
+         rxHRVbgsWQxgHcW/JlIncxDdJZGKKIJ8b2M/Z+CBwkUOhP05IVLapjsQAsh1O0pptSar
+         F3frgVTBvBQQ2i5ea/oVtFflIfdnwJLTpldIzJsQJo20HyStkaLWB/sUoX+5rzeQ1mj3
+         MCag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423230; x=1798028030;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+        b=y7awSX8jQs66+sOwxJQy+fMJQFtbHfE5/GKdi28flSGQDodQt+q4VxV/0kyZ9w6MXu
+         /PBzhJpf8UxeNeyw024ljTVeCu7x4J3gHUde4OYq5UDdvfdVl544n3qNVAoaROzkQfRj
+         1Z710LdsHaHG71L7yy2BWoquLlaVBP3iU1OgwWMmDew/5TDLRpE9+CdyprZtKUdBgvGn
+         CHhSTtB4T0fa60UVZqQ4ArNOUlXWOf3f1a54OO6WJeKnv580pPmyJusTLZ3h4+NLWPx4
+         71S3JLQKe72+ovn9kc6CblXegQrJ1lg39Fi5ptQOf9xE2pGbby2inBKAID+x8TbSWa6h
+         VcSA==
+X-Forwarded-Encrypted: i=1; AL+hErGvHM0U9YGWT0+YDqBttkYkOZSK4IkoPVOHjNULFM3ZJZXY4stCwpq+yns9efQ7kGCgvMA+Q9+En633x28M@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCG6HbQQWb0IcAW03vFKHPkazRWRG2HMGDVmfV9b0rhdfKATHL
+	m20n01EorcANXmYe/LQjPbKhWdC6z/dzM9S7xCLG4dDVSf4J8HdtJ5STtMOyqP54WsU=
+X-Gm-Gg: AZFdTZcRXaCIO/JCc4HcbEbzLYVqoccWbLocNGgBwO6nOqdvGG+frM5d/HQ/IHtAsdW
+	Yjpzcl2EbptYi+4Yp5tVB0pInAR/ai5r7EtxrIDAlIXd/Yl6WuOmAk4OgPvTg1y4vwxzJcfyIjw
+	dVnsIg3rwCniWAetWFE7s4yZqNrZd1ka/O4wjlF586Ae/4a//rvHaeKBr245d285bXgwiOfa54F
+	bro/dj3Sd5aEatF+c0qWTXFdQQcqScJqZ0yQyU1zTBRA5wHL3N4S+Xjv7o7vN4cCUT7QEwdfY80
+	XrkuTVEAJDGyoQLdNfAoNTWvfxAoHelt2WWvBWR2cDgCfs3IImn85Je17HdVVyh9gKbxaZr18w/
+	FqHdUPkDrTVceNY+pWoUbcyLS8mfnK5yNzbtym0/g3aOIRXioCx0kNxFI71LNIAvlgmOU1vbKJX
+	od9iR4tWzz9VUoVKi9b/2xN2EFBFTewfeI3YBdj9yz8yLyqEmj2+7NYfaKi2jr5QDH1wnMawUgk
+	WHPMP3uIP5UtfsoLDOfWPYi0+3fXLYKL5Vz/KT2h+EajvBxkf3aSbfkAsAGcUsDf1B5+vh1X6px
+	IuGAP4DnQpelhWpZoav1djB3FrAT969YOnH3maTNl3zmKTbtFmq7RHhBLkCb4RFv/3lrcY+/t2o
+	rBss1m82Q55I=
+X-Received: by 2002:a05:600c:6986:b0:4bd:8f32:ac08 with SMTP id 5b1f17b1804b1-4bd936a268dmr38686865e9.6.1797423229811;
+        Wed, 16 Dec 2026 04:13:49 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm134189925e9.13.2026.12.16.04.13.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:13:49 -0800 (PST)
+Message-ID: <57a08488-c57d-4256-b9f3-9c6049261591@suse.com>
+Date: Wed, 16 Dec 2026 13:13:48 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -118,15 +93,66 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/4] module: Remove BUG_ON() from
+ strong_try_module_get()
+To: Chris Mason <mason@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208005001.15208-1-mason@kernel.org>
+ <20261208005001.15208-2-mason@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261208005001.15208-2-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 05:16 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
-> That sounds good to me. To sum up what I'll do for v2:
-> - Put globals into main BTF, with a boolean Kconfig default n.
-> - Drop DATASEC from the main BTF.
+On 12/8/26 10:29 PM, Chris Mason wrote:
+> symbol_get() causes a use-after-free if it races with a failed load of
+> the symbol's module, and oopses if it races with an unload.
+> 
+> find_symbol() skips modules in MODULE_STATE_UNFORMED, but free_module()
+> can set that state right afterwards. strong_try_module_get() then hits
+> its BUG_ON().
+> 
+> If free_module() sets that state right after the BUG_ON() check,
+> try_module_get() only fails if refcnt is 0. After a failed load, refcnt
+> is still 1, so symbol_get() succeeds:
+> 
+>     symbol lookup                 module load
+>     =============                 ===========
+>                                   mod->init() fails
+>                                   mod->state = MODULE_STATE_GOING
+>     symbol_get()
+>       find_symbol()
+>       strong_try_module_get()
+>                                   free_module()
+>                                     mod->state = MODULE_STATE_UNFORMED
+>         try_module_get()
+>     use the symbol
+>       /* use after free */
+> 
+> The fix used here is to accept only modules in MODULE_STATE_LIVE.
+> 
+> Fixes: 944a1fa01266 ("module: don't unlink the module until we've removed all exposure.")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-All makes sense to me.
-Just double checking that you're not removing
-.data..percpu DATASEC.
-Only dropping your new DATASEC.
+Looks ok to me.
 
-Send it to the list asap. The merge window is days away.
+Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+
+As a side note, I think find_symbol() could take a parameter indicating
+whether it should consider only MODULE_STATE_LIVE modules or also
+MODULE_STATE_COMING ones, which would allow checking earlier if a given
+symbol is really available. It seems like only verify_exported_symbols()
+needs to consider symbols in MODULE_STATE_COMING modules.
+
+-- 
+Cheers,
+Petr
