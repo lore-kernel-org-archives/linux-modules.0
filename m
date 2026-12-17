@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494659;
-	b=gW+9Z6hJpbF6ER83kNyf3CMpUnNY2pUltL2Bv2toMUREvXrgNYiJfJra9D0mvgCjAqqE
-	 JvhT/8/h8TmL2fPlMKaxR6/bIB4onLerUipwXgrXlFe2wp9D8T6PCYN/8yusK56av2tty
-	 3Ifw6KOM40ENXBaPljsqMHx/4PHEj5cTbiwc4nEJDT7mcterYR6n7uEwOkY2+Hqgb90Mw
-	 7aqAv2z1cUXaEhm/86+P8pwqCkyfKQ4zWwq5O5zRml67BdAGSLEfaNUcIOO3fZdFHdxeu
-	 XSjdQPsYvWlfgvZHBirK6og1wb4Zzt+LcnOW2IspOETqztyKioRmZWBq4MWbv4kHlsA==
+	t=1797495872;
+	b=eDHMbbJ4kU3ItGx9STsxyWdbwCTaPPhMMXbOcKEf0mdJlHFWmdLcux4iZlsqMTYO9Keu
+	 8cdV08vP0QJVNI7u0dDd4nGLiRovqj/OkC0FwCFjF4hG9TOzAg4K+Vh63lUPXTWEDiWg/
+	 y2tQ+iQYQ5R/EpU5lCOfUxRyT//crOjA/tpnwf3EPn4syHVNJDfiaA2b9h56z3FOfzz+4
+	 /xJLlPO99UUARIJJtKrCcosIlzWtBAfg4dT7CoT2HGkP6M/3f+g5YGQh46gz4Gg4q8Yfy
+	 AXxpExm/KSVQIp9D8Th/1//x5bJm0TtaJvJ2U8ILVA4MKuounz1zMOi27Ox1VXrXKdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rD1RHxDSB9AppBxv41RM0sCUYOypPu/cv9gJexSWX9M=;
-	b=zssw2XKeJHnuHz5sOKWX6VA9dcENE0PpC4Qjr8YITGlCAsDqBhLLeSMWKCDh+s3QtXXj
-	 mQ50LAafOnt/6LVSMGH0SminIe++qQe/iXAvgWW+d6ldpB4gVeCQbaLEWEXryYeDAhvbU
-	 m+bGAzWWOIuSO3kkkD7jtzYXFRify0Tl4NyeF+NdsdlXzm6lJMGNAmtCebqrNCB19WeTN
-	 bP63dpkSDY2N+haTZQoMXQSBrOFgV+rDF8jsMXfor/kvbW/VspCa60oe0oiuhrfST/ycQ
-	 QadQIeIWG2z44+n9rS7Nma18zOf3ZBGQ3avilS35+kA1sOmWrIJvhMzN1XZQgdNAbPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495872;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=3HFgZnJe+3MXyi7wEieOdDcl3b7mLWqZHjBu6zhKICs=;
+	b=RWLwkzdr2ZeXdCh+JRdubD4yJLRNSeXekbhBeA27/xYoqrNNRU4P56GALn5jlSTA6JJc
+	 wwgjq4CNRPjhtFW0CnhJTja/E3BEemEDeXipSMTAMToui3BQOhfS0QHZDcacQzxICabjq
+	 BK5n0uJN41jiJWxFRfOhK0iGG6Q6fX1pj2yyp7kLAU64KQFyGwzM0+7u8YAx0gq3fnAK+
+	 EO/dJaso9wmB1sBXBIfl0bmr0KuRuuDdWRJtpzP6hJm6TEPOHsovsBM8c6PPw4WRSvd8K
+	 GyDKg4GiRSE6gjFfI7MquKzkqITgUt0Q0WzBFmCfibd3K2MT15ZD3kGWcf8rSu2t8qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tt5NU0gS;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=C5xY3lV7;
+	arc=none smtp.remote-ip=212.77.101.12
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E974606A31D
-	for <linux-modules@vger.kernel.org>; Thu, 17 Dec 2026 08:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E974606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F46F606A31D
+	for <linux-modules@vger.kernel.org>; Thu, 17 Dec 2026 08:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F46F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tt5NU0gS
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so524122c88.1
-        for <linux-modules@vger.kernel.org>; Thu, 17 Dec 2026 00:04:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797494658; x=1798099458; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rD1RHxDSB9AppBxv41RM0sCUYOypPu/cv9gJexSWX9M=;
-        b=tt5NU0gSAK9UDfikbCm9BDuddE7hq1sZsZH/LMZpRavzUQlYPkhyRiYwOMR/w+k8Yj
-         B6pg66ng0Bdw/cTd5LouOP5QK+Yz3PW//lnhKGltimd86HJuluYk1u43f/K9RQpy6C7E
-         q/Lx+rwEQ+A4e8Y6fPIX1NwQzaYmrTelp5v0k0aoxue8fleqOvAbMLxjT8QOH54qrl6t
-         ar2y0GrpuxRed/uQhfCRx9FbrVN15KDpTr+MCfxjTZZkFFowT+D31GrK+HoPwhUeq7WP
-         wbSQ3UAOO4NKzPa7XFGiEpv5rcMiXUE2Y/fW4cA+waWWosc+1B8FalsfvsWLGkiq6uvG
-         E8MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797494658; x=1798099458;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rD1RHxDSB9AppBxv41RM0sCUYOypPu/cv9gJexSWX9M=;
-        b=hS0ekpHpjrUqlFgDlyq/CRG6Zfmd7NGEqwEdFfNJc3h4HUKuQ+aYtkw4GUx5Efu/W2
-         glzkqCcxAPOTHT9AFtDSQfOsS3HtHH4BceOc4gsmrkOEEg2w3EIb4q/HXKIkyntZxAds
-         C+11vI95zXdnB1Y12d87ZZo9p+sNpcYcVm5cmKaMSi2be78nHyoi0ciAJsKDyMZ/SWKG
-         6FyRof23oEs9AaKTrl8zlmNUuK8I3dOL1y+HPDwOshqc+gPpsfONFaD5Ab9DxKPIUGsG
-         rbxMJgHhG/SNGFEVk0Km+WhffUI69knli/mKu5sgYYkRDK8BI+IukrbWv4Da/IABuOHM
-         E0Ig==
-X-Forwarded-Encrypted: i=1; AL+hErEdwGfDJddfBpKLWfT74pQ5K78baB62UWe6NCzeMuBJ6bbbKHdr+j19fyZ3iG4p/Ic5qQz/3fW8NVJf75vb@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYGDXGRDsHRcORYCrLP/y0HoxBRszw8NkEZj9hvGeDItDGqJfI
-	oCnBIkHLgyLYSJrnHH4TfR1/dm6fP4Cj8aXIXEEdGim+bK1TYLrJsjT0
-X-Gm-Gg: AZFdTZc46MOHFyvxwjCzbOmiOEOBnSaCe8WjlOl1qsyNZNlq3guS6tR1mp2aD8ugYqc
-	oS3D1y8jQmb+I7R6fVizHxY8ompnG4SCtdhmBgNF2M7uZ35+PHF/llrhAOuMRsbVKr9sXAkZqiB
-	syT4q5t3lLr/KAzCA33t53ML7NL1eTbjhWbTNG8chxk5oPAfBe1oyqOsbKTxW7r1r/VY9mp92D5
-	I1RG4DWIdzcTesQwfuPA57VOEMLc2GCFAPvEQLg9OKauKFoK0zJKWMYJxGCISMYu1GNGPPUocOp
-	3iqv5RMiZbWH9OzEFSplsd+0q2wK29WQN3Bs2JTQ9RxFSp/so/1v8Lf5nxmc8nkfMjxKmV7Rwex
-	pspUMUPQdtVbFMfK7E4sVGsxcSJNgWwkuGc6duqaESrMt8UL8v54IpQxS5DNhHWPlAl/qAfNh49
-	+rW5Eta4HHyazscZhAa/UdSRNB2PRc6eG23GSAgru1uFtKXdVQctXtmLGfSjHuAloTpuZu84PJf
-	TmivyC/WIxYMQ20Ov0OVsBpdzoV6/o96cIt4kPhmftDJboytg3BXTv/8T16JQt0yX+eJGE0NrIU
-	yYC3qXEt/YqnFz8fRHm+djGeLD8UY+vz81+iubvExnqwxEhZ4SdvGA==
-X-Received: by 2002:a05:701b:4650:10b0:1b7:750e:6036 with SMTP id a92af1059eb24-1bc089dc592mr941636c88.12.1797494657557;
-        Thu, 17 Dec 2026 00:04:17 -0800 (PST)
-Received: from jinchao-win.localdomain ([2604:a840:3:1e0::105f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm15907695c88.3.2026.12.17.00.04.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:04:17 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:03:56 -0700
-From: Jinchao Wang <wangjinchao600@gmail.com>
-To: Chao Huang <958028483@qq.com>
-Cc: Petr Pavlu <petr.pavlu@suse.com>, "da.gomez" <da.gomez@kernel.org>,
-	mcgrof <mcgrof@kernel.org>, samitolvanen <samitolvanen@google.com>,
-	atomlin <atomlin@atomlin.com>,
-	"bradley.morgan" <bradley.morgan@linux.dev>,
-	linux-modules <linux-modules@vger.kernel.org>,
-	linux-kernel <linux-kernel@vger.kernel.org>,
-	huangchao <huangchao@kylinos.cn>
-Subject: Re: [PATCH v3 2/2] module: report why forced module loading is
- rejected
-Message-ID: <ayOXbDUZznuVDP7s@jinchao-win.localdomain>
-References: <sashiko-outbox-260323@kernel.org>
- <20261210130854.848816-1-958028483@qq.com>
- <tencent_01B44153E8E79606175985160FF7608C2F0A@qq.com>
- <1f37dba1-c120-4ace-b092-731c4c4fb35f@suse.com>
- <tencent_82C4284872418219AC708B757B42C6CFDA09@qq.com>
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=C5xY3lV7
+Received: (wp-smtpd smtp.wp.pl 15691 invoked from network); 17 Dec 2026 09:24:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1797495862; bh=3HFgZnJe+3MXyi7wEieOdDcl3b7mLWqZHjBu6zhKICs=;
+          h=From:To:Cc:Subject;
+          b=C5xY3lV7RVW9vzrhderzAPfXBx/9Sj3kS6LDFYrT5hYhIOicAs9pLI4hCAnnaJjse
+           EvzW3COIs9cP08o6ENZ8lPMfiZ6giOIIPUi77L/JHVkAlCt3/7EaiMENacoQ6UH88p
+           f9r79iZ0m/TCZXZlxQaVIr4EKeYq96+X/Qh2EImjGh4GwvrAfLMz+jux1PBwJ5jtLV
+           y32V1Dq0giYms+ieqrlyHqcXBW12661PWdKhTeHr/qV/Dvf6c0/4FH+sVqnir3aIGM
+           SMjvOiFyHOk29upW6HhBYTrckn3g9VWyUYKG5ADOe7E8F1+NAXPEptLE3UXI2YFGu2
+           5Zf+6DZkw008w==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 17 Dec 2026 09:24:22 +0100
+Date: Thu, 17 Dec 2026 09:24:21 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com, hdegoede@redhat.com,
+	jforbes@redhat.com
+Subject: Re: [PATCH v4 0/3] module/kallsyms: sort function symbols
+Message-ID: <ayOcNZPP5R7odhIA@wp.pl>
+References: <20261211071623.20407-1-stf_xl@wp.pl>
+ <20261216222332.4074592-1-acaringi@redhat.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -106,37 +66,64 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_82C4284872418219AC708B757B42C6CFDA09@qq.com>
+In-Reply-To: <20261216222332.4074592-1-acaringi@redhat.com>
+X-WP-MailID: 1101e8197c4cc675ce2ce4c95baa56ca
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [kWNk]                               
 
-On Thu, Dec 17, 2026 at 11:24:48AM +0800, Chao Huang wrote:
->On Wed, Dec 16, 2026 at 4:12 PM +0100, Petr Pavlu wrote:
->> A fix for this issue was posted some time ago by Jinchao [1] but Daniel
->> had concerns about how the error was reported and the series was never
->> picked up. I think adding this error still makes sense and we should
->> merge the earlier series, which also included additional improvements.
->>
->> [1] https://lore.kernel.org/linux-modules/20250829084927.156676-1-wangjinchao600@gmail.com/
->
->Thank you for reviewing patch 1 and for pointing me to Jinchao's series.
-Glad to see this error report getting picked up again.
+Hi Augusto,
 
->
->I reviewed the earlier series. Its diagnostic patch reads mod->name before
->the module's struct layout has been validated. Patch 1 in my series passes
->load_info so the helper can use info->name safely.
-Agreed.
+On Wed, Dec 16, 2026 at 07:23:32PM -0300, Augusto Caringi wrote:
+> Hi Stanislaw,
+> 
+> We recently investigated a user report[1] of amdgpu taking ~7 seconds to
+> load on Fedora 45, which led us independently to the same root cause your
+> series addresses.
+> 
+> Profiling with perf during `modprobe amdgpu` showed find_kallsyms_symbol()
+> being called repeatedly from the ftrace_module_enable() ->
+> test_for_valid_rec() path. amdgpu has ~19,000 ftrace records and a
+> 76,467-entry symbol table, resulting in roughly 1.47 billion linear scan
+> iterations just during module enable.
+> 
+> We tested a proof-of-concept binary search fix and got the following results:
+> 
+>   - Ryzen 5 5500U VM: 3.1s -> 1.2s (~2.6x)
+>   - AMD bobcat (slow cores, tested by Hans de Goede): 42s -> 3.5s (~12x)
+> 
+> This confirms your series is addressing a real and significant bottleneck.
 
->
->How would you prefer me to handle the patches? Should I adapt the earlier
->series and include its other changes, or continue with this focused series
->and its load_info prerequisite? I would also appreciate your and Daniel's
->guidance on whether this diagnostic should be logged in the kernel and, if
->so, at what level.
->
-Feel free to pick up any parts of my series, or just proceed with yours.
+I'm afraid this series does not address the amdgpu load time issue,
+as it does not index the initial kallsyms table, but only copied
+core_kallsyms.
 
--- 
-Thanks,
-Jinchao
+The amdgpu issue was addressed by:
+https://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git/commit/kernel/trace/ftrace.c?h=for-next&id=976c208caaf22187bb19c0efbccc73da86961584
+
+There is also an ongoing discussion about improving the handling of
+test_for_valid_rec():
+
+https://lore.kernel.org/linux-modules/20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com/T/#raee2a6a521a394b2e15db39917c4b341e3f8dbfc
+https://lore.kernel.org/linux-modules/20261216103549.2be70931@gandalf.local.home/T/#r4058fbe9aa615275a01f703fce9605e18b55fec9
+> One observation: patch 2/3 notes up to 4% load time overhead for small
+> modules in warm-cache tests. You may want to consider skipping index
+> construction for modules below a symbol count threshold, since the linear
+> scan is already fast for small tables and the index building cost is not
+> recovered. We used 2000 symbols as a threshold in our prototype.
+
+I'm not sure how much we should care about warm-cache module load
+times, since mostly modules are loaded only once, with cold caches.
+However, skipping index construction for small modules may still
+make sense, as it would avoid the sorting overhead and save
+some memory.
+
+I'll look into this and post next patch if the results are promising.
+
+Regards
+Stanislaw
+
+> 
+> [1] https://bugzilla.redhat.com/show_bug.cgi?id=2597673
+> 
