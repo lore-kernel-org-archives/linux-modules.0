@@ -1,81 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459827;
-	b=dv3bqV1uYqUt/AlLrfTQdMYkFHCgTs3FRPRs6XLTaKj112St8yl7jDgnUWocmIZvY161
-	 zNrYr8l83OON+jugOfm4v9p/yTiDWk5X7g8e7CLGU4dQZk4my3s/chKmzbXDrV8oCH9nZ
-	 dAadkmlghRCgP2L65x6nYdRfcDM/dR9CkjoQ8b1BxVC3De07gox8ecQ0hN0b4CVvUT20Y
-	 F+QG2yKfi1ZuduzcY62DYAHJAnV6knL0w51YFOO/ivZ0iVbXqY82E5YUwiCQBScLysWxS
-	 y37UtPraU0horgcBIsVeveOcG/RgEbdUeHJ8xU7xgir0bVMeu4Tk0EFIJEmUewk4ZwA==
+	t=1797477904;
+	b=YpK0goEDtkxPITv5e1+4IIiv9nBABjEkhGkWOUpQqexGB0fy7BjJ3E2RQr+GG1RcesPV
+	 a6Q0yG+eM0uussLtzcBR97RUmobAa6hi+D25JHwPctqOcSC2+ZeWLPG0QoBvYI0sEIy0r
+	 lTvVX3lF4P1oR2DRytFRHnS0ZIUVJZoXjW11fjhJdECSwfpf+gpTzMPjMI7GXG8y/EnuD
+	 G87QOyaj0GtCKaT8REBfT2SQ2L3QV03MGi0zvBm0dQY19PH8/RZmAV2Ce13KvIYfC/Lo6
+	 B5657yOd2M70jgmAo+XtXC+VwztPViPj3UyTa44Ohi2dadY3HaOhydSqR4ymaA0yrdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459827;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=LseI79J0SAEHjjsXy6RtTuZM03KUdLaAWH9pd8ZHfqE=;
-	b=kOkjqZdBQmDR8VpgWE9bbJRuM4DbiskrGUiVSGSLxe868LzFfCfeAnlWuAkyFFtCKE7S
-	 1SeaN+ozrZAltwbOzICPKPBLLSutbrMM0IcIdDfAbRksLpfQfjgEEWjJn10BYahn1Wizo
-	 ncgzHz+MdsmPcDZsUeEhWWfH5zA2JVdY3tQV7unhE/KXc6oXwQ11p1xWQTVeWB3GzhRA9
-	 4Maj8z8kyE5qoKxlvYUFBQw8Y/jiKSt2YA9vkBZgO8On33/8bATDUPJixbFmywKB3+e6Z
-	 nPlrqVrT3ny1znCwY8mAUAAJMGxlhTmxclPzUlSecpfTF4LCEDpMcgB5/qkbJxybD0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477904;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=RcP6GhOX66Kqyh4za1P+yZfAHKYuuHZ+Q5JgQJZUHiw=;
+	b=vMhkec2RFmcKuJ9VvWj8w2ye8GR2QdYnMYmchkcVMSRDrtRun6ZiFI3baIeGyKjIXNC8
+	 5HaoyiLl6IpkRp9DXc6ABlN6zj4LDK6vTwqJ7N8ic9uGx9oQcL8pMLnhpqFGp3VdRk+LA
+	 bAlj+YE4X/h/dc3qSwC6YeZVXI2fdZy6Y82cQ/n1nGIThNqU221Rq1fO2krLEJ0oZnxP1
+	 fhpyQ0FDpECVt0MjsY0HwIl0f89lUz7rUF9zKIQT531iZgXda6zeqhnvRs2kMunivichD
+	 BDNtAhmp+xb6N+SRciV3gTuhyr1qVj1dVVX0VNTqXSF2DVK4cGmLk6GcT+Kdbk6/dRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZYBsrLr;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Imc2ckvT;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCC1606A33B
-	for <linux-modules@vger.kernel.org>; Wed, 16 Dec 2026 22:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCC1606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF42D606A320;
+	Thu, 17 Dec 2026 03:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF42D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZYBsrLr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797459826;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LseI79J0SAEHjjsXy6RtTuZM03KUdLaAWH9pd8ZHfqE=;
-	b=VZYBsrLr27JXe7QPQiVaxHiylJpcMAESXHbWxR9EtAF1oczjlsb6AQShNf/Gxsl6qKjsXq
-	mFTG4z+8I6sncNhiz6EH5+JdGJmRZ9r2PjI/kMvNSW5hOlz4K/gtUqleiwTIomgkGEmuRm
-	wAeJsF39DMLwZ/qqLglXOhUp3vBLhUk=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-250-NQJf1wGlM4qUCbHxsOBL4w-1; Wed,
- 16 Dec 2026 22:23:40 +0000
-X-MC-Unique: NQJf1wGlM4qUCbHxsOBL4w-1
-X-Mimecast-MFC-AGG-ID: NQJf1wGlM4qUCbHxsOBL4w_1797459818
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6656619560A7;
-	Wed, 16 Dec 2026 22:23:38 +0000 (UTC)
-Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 63FD8180047A;
-	Wed, 16 Dec 2026 22:23:34 +0000 (UTC)
-From: Augusto Caringi <acaringi@redhat.com>
-To: stf_xl@wp.pl
-Cc: linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com,
-	atomlin@atomlin.com,
-	hdegoede@redhat.com,
-	jforbes@redhat.com
-Subject: Re: [PATCH v4 0/3] module/kallsyms: sort function symbols
-Date: Wed, 16 Dec 2026 19:23:32 -0300
-Message-ID: <20261216222332.4074592-1-acaringi@redhat.com>
-In-Reply-To: <20261211071623.20407-1-stf_xl@wp.pl>
-References: <20261211071623.20407-1-stf_xl@wp.pl>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Imc2ckvT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797477890; bh=RcP6GhOX66Kqyh4za1P+yZfAHKYuuHZ+Q5JgQJZUHiw=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=Imc2ckvTcV68fqs9iVYvRCLN4Qn/zUeGyRDlwUlvTX6Wb8nkS2h0o9Lt3ior6gwy6
+	 d1rfmr1fmVN4MHuzzNvjicWN3NBdkch/eo1iR2p3mzMqbyBqv34E7Hv+XKAPmoLN2v
+	 ZLm0TT4VTMXDgJ1FPsFYWtuVqi8zE3S7rU4VbFTc=
+X-QQ-XMRINFO: OW8WShJdN8S2Y5iKw6Z8myepVl+s6/kk+g==
+X-QQ-XMAILINFO: NnBlO8MsmACrqhPFHKzh1ERDMfpZUPF0r3UBJAugc5YrmiF2eHZf1/rEx3yeTU
+	 ZMaSnQurVKyrtIdq4z/6UcQuTlJ9GNHI9RGibOzd52D8YKBIPQTpK/ztbgH1OcLKWYcr/vVAAqQjF
+	 z8rNu9jbmOChzXEM3UVJFDyOUL8jnKq/7rm2LudarEuY+arlt4ynO6tBezBwkFXfpFk6JpulqQHF7
+	 Oc+8MLiXoXfavbulSXf5RJzPayr33KSou/8JNQ7qMXlTYZA7SqILnvGbhcrElesavh3jvNHUaGnN4
+	 Ai3KZDRwTiIWvIxb1risFU/3KRsAToy1hmulYviGtX3mFrx8g07GE/5Aba/NV1FaXVOTVicfVVrrB
+	 sk4Vqr2vO4b1pO1PCDlJDjnVYRSZr04Pwn9aCB5hpFbQn1x/OhIEAIPa0wNuMzKwNSOxstwGnbP/B
+	 Khp1DdcKG9HoR0O+zC2bawXUrQJ8g1Cu83hA4msTivm3BJa059x42De9D8d0mDCTpmqxWrg/7c7w3
+	 +sBdRajA4Nt5Hn7FR6eVQ4KYFhMcyzf7b5oJifhjE+qhVDNvmoRwPXP8Hoe6b1Sji8i+FBiLdy7F0
+	 xQ4CtYrCIdKCVZdDVGvbdMAHAExm6pLpg8UUbfxtlfhwlS/ltbUGxqcXhR6SFsUzdQP4Fht+BxshF
+	 5GfJqZ4coNTdj2XF4iwfj4ZUFwcRAg19dXU1Zv2E//kTr0wcRFGZZkYThy8yMKpVU04m519zZ3vgA
+	 bZUtRK3eNhjDhqSEOCg74SXrDlu2qpun5nf6nynnpjB5r1DpqmCpWxp9djIsV95pX5Jgl6Cpc/XJV
+	 bvKtVTJzG0kTYcV6MORqtvqbxyJ99KLPbB1Sz9KY8tN9dBNsCZpeb9Nhf/tBv6lqs+mLHSkxEz6/N
+	 9pRhDo8hWpf87gERNGJxIxx2fMsDFHmeLu0EMOglLic9yRveIVyPWn6AwcMUzCOPFGKbdplvfqx1M
+	 tGNgZ5DHYuDVvj+e9IGRMuSGnC7vhMXIDHHnN7Iqopn/LNAy9MS9752vBzKq3ATfTuVYVPMyQJuml
+	 r/Elakswxyj3CslwXqo49fKXePuz1X+ry+lf/2XHPaM8NA+zVbbGiPFf91H7l0gGs1l1SnbmbE4hq
+	 lTx9tYUu6IF9AgMLuIv4bp8RgD+bzWiGljoRLs+lnJYnJQQ2HIv7SPtx2T4w07VCTh0=
+From: "=?utf-8?B?Q2hhbyBIdWFuZw==?=" <958028483@qq.com>
+To: "=?utf-8?B?UGV0ciBQYXZsdQ==?=" <petr.pavlu@suse.com>, "=?utf-8?B?ZGEuZ29tZXo=?=" <da.gomez@kernel.org>, "=?utf-8?B?SmluY2hhbyBXYW5n?=" <wangjinchao600@gmail.com>
+Cc: "=?utf-8?B?bWNncm9m?=" <mcgrof@kernel.org>, "=?utf-8?B?c2FtaXRvbHZhbmVu?=" <samitolvanen@google.com>, "=?utf-8?B?YXRvbWxpbg==?=" <atomlin@atomlin.com>, "=?utf-8?B?YnJhZGxleS5tb3JnYW4=?=" <bradley.morgan@linux.dev>, "=?utf-8?B?bGludXgtbW9kdWxlcw==?=" <linux-modules@vger.kernel.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?aHVhbmdjaGFv?=" <huangchao@kylinos.cn>
+Subject: Re: [PATCH v3 2/2] module: report why forced module loading is rejected
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -84,34 +68,41 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 17 Dec 2026 11:24:48 +0800
+X-Priority: 3
+Message-ID: <tencent_82C4284872418219AC708B757B42C6CFDA09@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <sashiko-outbox-260323@kernel.org>
+ <20261210130854.848816-1-958028483@qq.com>
+ <tencent_01B44153E8E79606175985160FF7608C2F0A@qq.com>
+	<1f37dba1-c120-4ace-b092-731c4c4fb35f@suse.com>
+In-Reply-To: <1f37dba1-c120-4ace-b092-731c4c4fb35f@suse.com>
+X-QQ-mid: xmsezb41-0t1797477888t8ev2w0xw
 
-Hi Stanislaw,
-
-We recently investigated a user report[1] of amdgpu taking ~7 seconds to
-load on Fedora 45, which led us independently to the same root cause your
-series addresses.
-
-Profiling with perf during `modprobe amdgpu` showed find_kallsyms_symbol()
-being called repeatedly from the ftrace_module_enable() ->
-test_for_valid_rec() path. amdgpu has ~19,000 ftrace records and a
-76,467-entry symbol table, resulting in roughly 1.47 billion linear scan
-iterations just during module enable.
-
-We tested a proof-of-concept binary search fix and got the following results:
-
-  - Ryzen 5 5500U VM: 3.1s -> 1.2s (~2.6x)
-  - AMD bobcat (slow cores, tested by Hans de Goede): 42s -> 3.5s (~12x)
-
-This confirms your series is addressing a real and significant bottleneck.
-
-One observation: patch 2/3 notes up to 4% load time overhead for small
-modules in warm-cache tests. You may want to consider skipping index
-construction for modules below a symbol count threshold, since the linear
-scan is already fast for small tables and the index building cost is not
-recovered. We used 2000 symbols as a threshold in our prototype.
-
-[1] https://bugzilla.redhat.com/show_bug.cgi?id=2597673
+T24gV2VkLCBEZWMgMTYsIDIwMjYgYXQgNDoxMiBQTSArMDEwMCwgUGV0ciBQYXZsdSB3cm90
+ZToKPiBBIGZpeCBmb3IgdGhpcyBpc3N1ZSB3YXMgcG9zdGVkIHNvbWUgdGltZSBhZ28gYnkg
+SmluY2hhbyBbMV0gYnV0IERhbmllbAo+IGhhZCBjb25jZXJucyBhYm91dCBob3cgdGhlIGVy
+cm9yIHdhcyByZXBvcnRlZCBhbmQgdGhlIHNlcmllcyB3YXMgbmV2ZXIKPiBwaWNrZWQgdXAu
+IEkgdGhpbmsgYWRkaW5nIHRoaXMgZXJyb3Igc3RpbGwgbWFrZXMgc2Vuc2UgYW5kIHdlIHNo
+b3VsZAo+IG1lcmdlIHRoZSBlYXJsaWVyIHNlcmllcywgd2hpY2ggYWxzbyBpbmNsdWRlZCBh
+ZGRpdGlvbmFsIGltcHJvdmVtZW50cy4KPgo+IFsxXSBodHRwczovL2xvcmUua2VybmVsLm9y
+Zy9saW51eC1tb2R1bGVzLzIwMjUwODI5MDg0OTI3LjE1NjY3Ni0xLXdhbmdqaW5jaGFvNjAw
+QGdtYWlsLmNvbS8KClRoYW5rIHlvdSBmb3IgcmV2aWV3aW5nIHBhdGNoIDEgYW5kIGZvciBw
+b2ludGluZyBtZSB0byBKaW5jaGFvJ3Mgc2VyaWVzLgoKSSByZXZpZXdlZCB0aGUgZWFybGll
+ciBzZXJpZXMuIEl0cyBkaWFnbm9zdGljIHBhdGNoIHJlYWRzIG1vZC0+bmFtZSBiZWZvcmUK
+dGhlIG1vZHVsZSdzIHN0cnVjdCBsYXlvdXQgaGFzIGJlZW4gdmFsaWRhdGVkLiBQYXRjaCAx
+IGluIG15IHNlcmllcyBwYXNzZXMKbG9hZF9pbmZvIHNvIHRoZSBoZWxwZXIgY2FuIHVzZSBp
+bmZvLT5uYW1lIHNhZmVseS4KCkhvdyB3b3VsZCB5b3UgcHJlZmVyIG1lIHRvIGhhbmRsZSB0
+aGUgcGF0Y2hlcz8gU2hvdWxkIEkgYWRhcHQgdGhlIGVhcmxpZXIKc2VyaWVzIGFuZCBpbmNs
+dWRlIGl0cyBvdGhlciBjaGFuZ2VzLCBvciBjb250aW51ZSB3aXRoIHRoaXMgZm9jdXNlZCBz
+ZXJpZXMKYW5kIGl0cyBsb2FkX2luZm8gcHJlcmVxdWlzaXRlPyBJIHdvdWxkIGFsc28gYXBw
+cmVjaWF0ZSB5b3VyIGFuZCBEYW5pZWwncwpndWlkYW5jZSBvbiB3aGV0aGVyIHRoaXMgZGlh
+Z25vc3RpYyBzaG91bGQgYmUgbG9nZ2VkIGluIHRoZSBrZXJuZWwgYW5kLCBpZgpzbywgYXQg
+d2hhdCBsZXZlbC4KClRoYW5rcywKQ2hhbwo=
 
