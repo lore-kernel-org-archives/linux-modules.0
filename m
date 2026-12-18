@@ -1,47 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538538;
-	b=cjd2WduO9thXFm3ZEnvXzbBMTwzODawpmWo7aja+B1UmK2BhjetIrPvbKnX/4JtwyZTw
-	 RQ/u8WhtQ1oAWSW0f0Z7Ja1XZNQ5hG34btDdtY+pcjV6jHYreFdRj6sOzu5IGoUdXn2Q5
-	 FNZTjRfl7x4VQoPN+vHpOy3zcPxhhqOfsGLF3ZibmFyAXcQAWkcu+HDHOGeHxmvBJIqLL
-	 O8vldrrm5wsVf6tPWfzfByQaG3J4J0G2OIMY8QiPF5/aqIopRU2Em9xZHjwJYPHqDLKY5
-	 5kWtDsFh+0aeH2oGf5b8NekZNEGTe2yRErpfCU3qFw1b/hbNmf4t1s6WIkdLQkfXF3Q==
+	t=1797588901;
+	b=wHjbGRbMo6GolfHUPe3sS1QlLiri044S7cVKOziok/xZ9R4IMRiHQV+guxzzOC1exMbq
+	 W0wPLEM/9DZ6/3bA1qSRO/yyu2iVtJnZm1i0O+hld+8z8l9Sn1j5yduagSxU/sIjB9CE6
+	 M/1ssGtNJ9z+4W51PwjAbBUgie9wR24N4rxpq3KJwcb4jH729GIDgZJVZ+007iNc0Oepb
+	 W681jeyVv4v3sRzokzax0MDqJVp2H/jsKuEyjJcC7DnmS3QGYHoDWHVMY+nYolLydbxXD
+	 Z7p9yweEJvGvcc+ysE2kliss++AK2P9E1E9LTwgzDvqWnfxWBPxkzaqFZiJdkq78peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538538;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	b=FpiaZ3ByEjovxiS6PCz1cCVXApUWC5KFA6C1aZZqdSjRapO5Mrsz55KYC1hAbkVDrxoQ
-	 HUqzTxNkw7r8Vicb1gF/PuaIt3qKRC/5FmQysrLn76rIsS9Cy7tF//BbBVaWeiotcsyoj
-	 8fvFo7Lv6Chuzph9dJ0E8CSzdXa4w6rUBVAgg8LV3II7j6KlCpPdwnl4bdNfRR7hg+vjN
-	 8cA6PYu/rzzmc8LqCUMTFBKieKFrJxNwLSs3dHp5hlBscksrPz9jiJ8pfumQJegentzze
-	 sgnkrlKBI5GOplC3azYOcCHNIfn5a/GfB3LvjJhJNcc+BjXNz3MS2AsR6wuQTzjm5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588901;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
+	b=0zPM8G3/KatnFjC9YHpM4z4kyoBfsABe68mI8q6ca0+29e42v73xva+ko8vnaYciCSzy
+	 ggdQ7kl7yui+lXHojqMpoVwD0kP5VNNlzYbPeMB62XTu/GBWp3wy3oUngHD59/g+qOWUZ
+	 MlXTHZ//qC92T5BjJNaKaTGlajjlh7iGN2wqYJGfIdnbQtwM+PoHR/+K2Olx6FZVg/vks
+	 K/nk+SEAKdjcAbBJOD4O/OKfuDrBAMWLDM53Ho3vFMCUOyCIAs8wHiHYoEnv4aBWszQte
+	 J8ewqHjPGH/sdfgaVwtxog/nGbXWD/4/EQrlZtye6SLzsSIysM1Xf/VfCRoihB4DVRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m771z/Tc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C175C606A31D;
-	Thu, 17 Dec 2026 20:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136C2606A32D;
+	Fri, 18 Dec 2026 10:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DA11F000D9;
-	Thu, 17 Dec 2026 20:15:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m771z/Tc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C47B1F000D9;
+	Fri, 18 Dec 2026 10:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538538;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cRGX17oEKczm0/RhODlvJwFIQ9tH59ipRwKwNzYpjbhTVyYId4re+/DGzD69Lfbna
-	 cVY5I/LpPq0ckaZSWE3waXt2Pxv9Q29wLre6+lLSplDQ+9wsWetxrK7sn0eAk3yRLe
-	 Dpeaeuiosjc3LBpKwlFOu+qDTzYtODz5QywRfxg/7Wy6FoyNnzmcpXk3KDAQn7mRJR
-	 B61+1wnfq41ZEoTtA/YnuQ/1Txi4S8YKrACaGaIfMwP//qPM5Wci3qU7xL4JlBJi8M
-	 QiWQ7XooL2BCQnkdHj4ZEcdeo9MR7WIh4B8P4hW2u9uI4lStMY6LN1WbU8RqDDsw3u
-	 sZ7svWHfGaw7A==
-Message-ID: <a2d8d558-2298-48b3-9369-f8638a6fb6c0@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:30 +0000
+	s=k20260515; t=1797588900;
+	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=m771z/Tc1ZHguCHwXCpkw4BiSbTZkQIvDWgK09lQku9JFYcfwJ+rO6IkREIMh7Hct
+	 wNnBtttIFqAfDSn+o18Rflb3BwY3dhbybiEShnB8aWfkes8UbD08skE4LW6N50tbQp
+	 p4cx5ENoiMoi40pVcmsI7jx31x3XZs3IbeuUVmiqNOHdwyzQu9qU98XMyEbAU6Ujz3
+	 C8UahMHbFfqm/6BwFqf6Bi8WGwks8g7QoAtzC1qMtEOcFto8En5vAfR1bEw3xQcGZG
+	 L3l6FrKOA+SFqNbGX+TNy203xmUoLe+nWAa/IIjwM9zn7TgbkCX+T+kYWGbqHYRdQo
+	 CDhz2y1dPsaMg==
+From: Christian Brauner <brauner@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Samuel Wu <wusamuel@google.com>
+Cc: kernel-team@android.com, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
+References: <20261211013215.2443888-10-wusamuel@google.com>
+Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
+ KALLSYMS_QUERY_BY_ADDR ioctls
+Message-Id: <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
+Date: Fri, 18 Dec 2026 11:14:52 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -51,170 +76,59 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/3] resolve_btfids: drop non-percpu DATASEC
-To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
- Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261217083203.680771-1-stephen.s.brennan@oracle.com>
- <20261217083203.680771-3-stephen.s.brennan@oracle.com>
- <00151f39-6685-4a05-9074-e092b1c9b442@kernel.org> <87wlp73cen.fsf@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <87wlp73cen.fsf@oracle.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-On 12/17/26 8:00 PM, Stephen Brennan wrote:
-> Alan Maguire <almagui@kernel.org> writes:
+On Thu, 10 Dec 2026 17:32:12 -0800, Samuel Wu wrote:
+> /proc/kallsyms is the primary interface for userspace to query the kernel
+> symbol table. However, resolving even a handful of symbols or addresses
+> requires reading and parsing the entire text file, which is often several
+> megabytes and takes thousands of read() syscalls.
 > 
->> On 12/17/26 8:31 AM, Stephen Brennan wrote:
->>> When global_var is enabled by pahole, DATASECs are emitted for
->>> non-percpu sections. The percpu DATASEC is required for the verifier in
->>> the kernel, but the other DATASECs only serve to provide the locations
->>> of global variables, which are already provided by kallsyms.
->>>
->>> There can be ambiguities when there are multiple variables sharing the
->>> same name (e.g. static globals), because we don't know which symbol each
->>> VAR is associated with. DATASEC can provide the association between a
->>> VAR and the memory address, so there is an argument to be made for
->>> retaining DATASEC.
->>>
->>> However, even with DATASEC providing that association, unless we know
->>> the CU where the static global is defined, we cannot meaningfully
->>> resolve ambiguities between static globals. In practice, there are quite
->>> few overlaps in global variables that debuggers care about: the naive
->>> approach of matching a kallsyms entry with a VAR works well.
->>>
->>> So for now, filter out non-percpu DATASEC entries. To do this, add a
->>> color for types to be dropped entirely from BTF. Use the existing
->>> splitting and remapping machinery when types need to be dropped. Special
->>> care needs to be taken for remap(): now that types can be dropped, it's
->>> possible for a type_id from the source BTF to have no type_id in the
->>> output. This error (filtering a type which others depend on) should be
->>> caught to future-proof things.
->>>
->>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->>
->> Apologies if this recaps some of the previous conversation, but there
->> are a few cases I'd worry about when we leave out DATASECs for VARs. 
->> From an LLM-based investigation for numbers, there are a few situations 
->> where added DATASEC info could help.
->>
->> Situation: Same name, different types, same size
->> Example: max_cstate, dev_attr_online, generic_device_ids
->> vmlinux: 7 names/14 vars
->> modules: 9 names/18 vars
->> Does DATASEC help?: Yes
->> Notes / alternative: Wrong type layout. For structs, reads are fault-safe probe loads, so
->>   no crash.
->>
->> Situation: Same name, different types/sizes
->> Example: energy_perf_strings, erratum_1386_microcode, ops;
->>   module: aoe.ko:kts, ccp.ko:dev_vdata
->> vmlinux: 72 names
->> modules: 42 names/93 vars in 19 modules
->> Does DATASEC help?: Yes
->> Notes / alternative: This one matters for safety. If libbpf picks a larger VAR than the
->>   object kallsyms returns, the verifier grants a PTR_TO_MEM larger than the object, read
->>   with plain loads.
->>
->> So in other words, we can match name to type via DATASEC <VAR BTF id, section address offset>
->> pair for cases of identical name, different type. Now this doesn't help a tracer pick which one
->> of these to use, but at least the one picked can have the type layout consistent with its address,
->> and a tracer could display the address/type mapping for the above ambiguous var cases if needed.
->>
->> So it can always be future work of course, but I think DATASEC would definitely help for
->> cases like these.
+> This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
+> /proc/kallsyms:
+> 1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
+>    KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
+>    followed by modules, but userspace can specify a specific section with
+>    the optional query_module. Each call returns one match along with the
+>    match position, such that subsequent ioctl() calls can continue with a
+>    (position + 1) call.
+> 2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
+>    caller that needs an exact match can compare input, query_addr, with
+>    the output, sym_addr.
 > 
-> Just to be sure I understand the concern, suppose we have these
-> variables:
-> 
->     // kernel/bar.c
->     static int foo = 42;    /* memory address 0x2000 */
->     // kernel/baz.c
->     static char foo = 's';  /* memory address 0x1000 */
-> 
-> Since (vmlinux) kallsyms are sorted by memory address, a kallsyms lookup
-> for "foo" returns the address of char foo from kernel/baz.c. You could
-> try to use an untyped ksym to access foo in BPF code:
-> 
->     extern const void foo __ksym;
-> 
->     int value;
->     long err = bpf_probe_read_kernel(&value, sizeof(value), &foo);
-> 
-> Libbpf would reject this because the kallsyms scan would return multiple
-> matches for "foo" with different addresses. Though, even if libbpf
-> allowed this, it is using the bpf_probe_read_kernel() API rather than a
-> direct load.
-> 
-> So your concern is with typed ksyms. The idea is that this code would
-> get loaded, and then the verifier would lookup "foo" with kallsyms and
-> return the first match.
-> 
->     extern const int foo __ksym;
->     
->     int value = foo;
-> 
-> This one, libbpf would be happy with, but the "foo" type would get
-> resolved to whichever VAR ID came first in the kernel's BTF with a
-> matching name. Not great, since this could resolve to the int or the
-> char. Libbpf does a compatibility check, but allows any int type
-> regardless of width here. If the two variables had different type kinds,
-> libbpf would likely reject the program.
-> 
-> When the program is loaded, the kernel would match "foo" to the first
-> kallsyms name match (the one with the lowest address). Which, in our
-> imagined scenario, is the char. Then the verifier would compare the read
-> size against the size of the VAR which libbpf selected earlier. If
-> libbpf chose the char, then the verifier would reject the program. If
-> libbpf chose the int, then the verifier would load the program, allowing
-> it to read 4 bytes from the 1-byte bar variable from baz.c.
-> 
-> 
-> While I had definitely considered ambiguities (as discussed in this
-> patch and the cover letter), I was only really thinking from the
-> perspective of a debugger. I had not considered the impact on typed
-> ksyms in BPF. Putting the VARs in the kernel makes them immediately
-> available for typed ksyms to use. That makes BPF less safe so I do agree
-> this needs fixing.
-> 
-> My preferred approach would be for the kernel to reject typed ksyms
-> which refer to ambiguous names, and continue with omitting the
-> (non-percpu) DATASEC. How does that sound?
-> 
-> Retaining the DATASEC wouldn't fully solve this problem. Assume we
-> provide a way for the verifier to know the runtime base address of each
-> DATASEC (it doesn't currently know that today). Then, we could extend
-> the verifier to find the matching address for the correct instance of
-> the VAR, but there wouldn't yet be a very reliable way for a BPF program
-> / libbpf to choose that correct instance (e.g. by CU name). We'd be
-> adding a bunch of duplicate kallsyms information for a small bit of
-> added safety, but BPF programs wouldn't be able to take advantage of it.
-> Tracers would be able to take advantage of it for formatting memory,
-> which is a good point.
-> 
-> Resolving the ambiguity is my next step, I just think that adding
-> the VARs as they are now is a good idea, so long as we do it safely.
-> 
+> [...]
 
-Agreed, we don't need to solve everything now. And because resolve_btfids
-is doing the filtering of DATASECs, changing that in the future in conjunction
-with verifier changes would be straightforward. Thanks!
+Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
 
-Alan
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.procfs
+
+[1/8] Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
+      https://git.kernel.org/vfs/vfs/c/de999f04c527
+[2/8] module: Add module_kallsyms_query_name()
+      https://git.kernel.org/vfs/vfs/c/3ed2ff2f526f
+[3/8] bpf: Add bpf_kallsyms_query_name()
+      https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
+[4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/0b2ba454ba35
+[5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/39cfbe8428b6
+[6/8] docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/0bcfc8c90387
+[7/8] tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
+      https://git.kernel.org/vfs/vfs/c/3c543b996c1b
+[8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
+      https://git.kernel.org/vfs/vfs/c/0c6702d397e8
+
