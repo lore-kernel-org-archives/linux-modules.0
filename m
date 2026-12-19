@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624395;
-	b=pMaNGPTz5BP78BLmPCkM/oWk0s+CiEeD3ng8yrE4tEMIouQsHpbw/ia0W+7KrTdTH+m8
-	 A4KGP8e6BNO7lqiXF7J67MCHkHLaxaCwDOuoSy0Bo+kcf1/BvhlbN8mEyk6xXx4V8xFWU
-	 wr/TWspwV0SNSGqKZ/gn9Os5sHy0A3HXj6Jla5ncfuLVpTfjeOkNCTayD81PLTUd4V7pg
-	 mH6HaCntvTbRmUO2o4UXv6bw1rf3YwqbLVX2p+1MPRd6AZn4o7ozudcfKPNuolKRqC8xL
-	 C6Hlhe1FT415iOt25Pg1ln6FzKrqtOqGzbeoxNSUMoT+tfIEdHkPdXZD7OOUEvCpXow==
+	t=1797646788;
+	b=1m3hanL5XK/QB7O3VOuxEnOtpmAuf07YYMXDj1hUcInpit9No6IEBtEOd0iWM6IaeeBX
+	 gFdf8TWWO0im9fJ5u7aoS5VRvwzBkk8PtfejY0FMNf06ULBtCBIl+0so0fZ/ZJpoqm/JK
+	 E4NwbXRmMJwjvBeVvOp4DY117auVOgZSUgB/HVLDa8GXT2q5KkPiN+Rx3slGLN6C+mOUD
+	 rPCfbyjNcYq0w4IlF/ljivGPzO7hjbLl1jB5qT9jGHtPY8RrZjR/W9kp0M3vVkCP6ue+L
+	 QLKOKPMSgBE0t9zxqaXk3/5evzosyVKeWiqDtvbU8bC9hVgaTHIllVx3OyJqVxqlBbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624395;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=naCNRFp+6mYeVo6rNocPX8V5Ik0Gg6oZ+RtV9XNd2ZM=;
-	b=iZfL4sq4IYBSuAxNTvBWL0JNSPU5c+h1c7DsFYcaIQD+NIUUJa2DiioDa9wi5kaMl8y+
-	 3aE4aTo4t7RZDqRW3tjZejlnfskgt4Uk7AW3oiyuYxZ8/vE7HhvbuU24J5X1POayEtlPc
-	 BprEJTMzkvOEAt9dlaxrVJtcB0QVDhv1CqPnVbyzeT9RqcIlZxZnRmB+o9e6Cw/Gi4fh3
-	 lIMZpoIQZUi4UWj24tT3QtHHS7fVm+1ch6wn2iSgSQ+QchmI4l/8f/2LCj0uuCV288SbS
-	 cK9+9xPnAAlaKCA0ZXwPnJ0Oo/1JWiyr5psPxxjzFEolw8F6gsglveSatfC47MqiSGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646788;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=;
+	b=h7HekmNrHwYmrqXsebi//vC2yGO6wNDBzFXUWg6EQgUvnapzG9ccf86XaR+4z6QNk4M6
+	 Bk98Rxih3Gfen+YAUiHZNGZwQ2Sk5ftXd0MgrlDY8z01gXIfJ77rsXkFNVvZjuUJRMYEb
+	 5D3MhhpU/ya7hCqgrg/1mTCCBj9Up5YvDzagRr7p2F1EgLwqz0cyIWDN45byPTgs1+BOJ
+	 kshkjNaxW3Tm92QEcidKXEMcO/Ecj9EmlubsTA/hGqlVmTUvgmV876dMSWJiPywyMPOMR
+	 DoaGG5zCT74AAOgjNH8bHfs2Xg8WV0FboV2QgDSgYX/qWi6OOcUEXNQNVlw7kIePygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwqgSoKp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACC7606A32D;
-	Fri, 18 Dec 2026 20:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87882606A32D;
+	Sat, 19 Dec 2026 02:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87882606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwqgSoKp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7811F000D9;
-	Fri, 18 Dec 2026 20:06:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624394;
-	bh=naCNRFp+6mYeVo6rNocPX8V5Ik0Gg6oZ+RtV9XNd2ZM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YwqgSoKpr4sSm9tVzz4BZKKeaUVuUWooXn24vJSTxyrOv3AEHmcuEIVXOmltp7LsE
-	 CdiXaC/YwqxjDkuQcxDBrFI6sw16voyqUJNc8Md8CRSv+VS56ht8nl7CsqCXbgJ8Ue
-	 JdMQRZJcX470DZP7zz+4/bMhLexVKqoF+XmDbwFI6ldTYk8sCLtT0sHKpbrpGKznan
-	 XMpZPLpyPE+R6VTC7pmDkWxj/EZSesgIG5oo9GweiASYXl5KcNotGWB8G7d2UXF5v0
-	 mUgwPvJavCWhc3+6eE81zgKZqut9LedFzFhBWLt6b1gXCBhcGIlsrlgtM1ovNVDevV
-	 SDOGGfI/vJm3Q==
-Date: Fri, 18 Dec 2026 12:06:34 -0800
-From: Kees Cook <kees@kernel.org>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Anshuman <anshumantewari123@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-modules@vger.kernel.org, petr.pavlu@suse.com
-Subject: Re: [PATCH 01/11] params: bound array element output to the caller's
- page buffer
-Message-ID: <1797502807.a8670d71bf20aa3f@kernel.org>
-References: <20260521133326.2465264-1-kees@kernel.org>
- <20261004104741.51238-1-anshumantewari123@gmail.com>
- <20261203031550.49186-1-pengpeng@iscas.ac.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=; b=eeMf0tfJbka22zRV1kfDOaGOtj
+	omXnmZcp2BjN7BOr/+puCkiMcWAQGUT+gt+LxFfuGv/Lk0m9VCjRUM87aY0uWuzNqVY84ef1SERpn
+	Ke+m4X6C16E0JzpqMqYzGmQTIabyd+rrYXaX5QFC7nSg5KS2yIO5z7H33zCxZgAoJWPV/2EtPKCy6
+	OFUFP14nTeuoQpYg9Rm52PH/ZWW98lDdJQTgmk3PDtWWaSxJ3KXmVaX7URrz39Qyv985dgGaFS0bh
+	VRbEwbHTbk6Nio+KDDXMgBKEk++mmbnX88XCp/w/s2vYt9yDd/1o+k9c56A7jimsSNqm/Sj9UJ8GX
+	hBKdYQRw==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xek2e-0000000FzI0-3jma;
+	Sat, 19 Dec 2026 02:19:24 +0000
+Date: Sat, 19 Dec 2026 02:19:24 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org,
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com,
+	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org,
+	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+	stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261219021924.GA989762@ZenIV>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210214330.GA1983@quark>
+ <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+ <20261212202451.GA8422@quark>
+ <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,23 +89,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203031550.49186-1-pengpeng@iscas.ac.cn>
+In-Reply-To: <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-On Thu, Dec 03, 2026 at 11:15:50AM +0800, Pengpeng Hou wrote:
-> I'd prefer not to publish a partial element as if it were a complete
-> one. Staging each element first lets us check that the separator and
-> the whole element fit before changing the output. I'd coordinate that
-> choice with Kees's series rather than submit a second version of the
-> same bounds fix independently.
+On Thu, Dec 17, 2026 at 06:19:42PM +0100, Roberto Sassu wrote:
 
-Please don't wait for my series, I haven't gotten back to it yet. Your
-fix should go to stable anyway, so can you send it on its own, with only
-whole elements in the output? It still applies to v7.4-rc7, so we can
-rebase the rest on top of it.
+> Opening files, or even more elaborate operations, are not unusual in
+> the kernel. Think for example that overlayfs copies up data and
+> metadata on modifications by using the mounter's credentials.
 
-Thanks for keeping an eye on this!
-
--Kees
-
--- 
-Kees Cook
+overlayfs is not playing silly buggers with kern_path() and friends.
