@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862764;
-	b=LI99xrA9I6UoRgJ+0Ja33HHfM9HRjJDHeaTlgHMnBt+GUUpsrmT08KOKYcPag8HMV1aG
-	 jTTjEIczZcBpROjrGTVOgvx3MS6c9Ao5BoRJO7d/OQZcbLWeyZhYTqXhmITIG+f3ZZiE8
-	 ACncPBTyqC9HUjRBi/DSlnimzss9wjpE2bGsxCT9yiAPxPIyQfwNlY6BwQCtct6ZItxJN
-	 NBd+aws4KpbUEl95Fww1c1EXSk3CySvhrR/sQaSN1UGa/he3nz5khqTgtIG2Ittg+qdRd
-	 16Wl5uBgaAolvAdpP2rIZD0fZWxB5qnuGYI+aH841GFpoGvUT2AKiAlODWNW1zo3bmw==
+	t=1797863320;
+	b=wAFC8Yex04skogDbZI2akRXmDv1VCJMBTHdyvSQhCaoRd5HiU1i61G8glHSUbheKh99h
+	 Y1dM2GKVW6+1XtIHi0aCbAdpQbHk2TuJWHK+fpHvb79UCfcWrep4XT2ikjuVRF84HqjrO
+	 gXYfBla4nlf87ez25wtum94XyUQnrbIRNi4zsi2q5Wb4LGUXsksVTtlG9y4ffLMYW+1GH
+	 bIDT88z6MK29N2N923rEcSDnQNeiZ3fXNxt74HN8H1ASLTHC00DuC43EuiF43/bR+dreF
+	 F4Rg0NX0L0UhjoWsUeuSw7/mtoaRTm7dBFGzWjuJCbaZC+nnwGnhJw4B1kJUHpBTeog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862764;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CxiG5G3/KYcUpFxU1eeGRwwNEhg3yoFGPVPbMiWghJI=;
-	b=JLkVK6LH0Xlvi/jOqaccpakqLyjof4Q9KKuHe5w21HhoOEZTL0uSjVXhvcwcee6yRLUD
-	 kXuSRX5e9ryEPzov42aA4K57iXMTjRi6oJ90gAtz221ZtWZVNvnF/HxhXJdKzh0PzomWU
-	 pY8m369OZLJx558ZNcd4ccsKexFLMBP1sa3XF7G5Fdgzlga7tjkgp14Wij9lmBCV3mOwG
-	 j2So//LamyWDbR8BdcHdr3d+3ybm1SvtE7x3hLDF9tFBKW0xEHNHNvxuZlHmIZpAL2cUP
-	 byE/C8QfeuNr8FReJQ+HUd775nIDlpowU4tSCvkMklfrq7JvP9VItKW9ggYX7VFj+Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863320;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6L3jZzW8JuccpNgg6ZFdAu45jYWj1JdaqElbhMPb85E=;
+	b=YKC0leAO3cyxcWC28CePwVWVtGiZo360UqT9Hft4f/hQVcnedEEXVpjvBduWyil4BuBi
+	 7eScaOW8abzDtxHfAvVY7brW0BXWMevzY3Raj8g9i3ENF/tm7B2Uz4u6b5I976tRAO4po
+	 EYhJjFL3JHJAxaXkT5VJ5gUp1TEdzl52QgmR8eAR7gvemGa2QLgsUqkWwSE8yM34fRR5C
+	 TMhkodVwv3Tv59fuWFJuYfJUFaeT/dTXZAI74gz42pxTTUodW7PHKlS2m0eAQj/9Ltj+x
+	 b1YKazPoudIdhyBm49iuLxx3g2Vm7txazHzveA0dawUsf8QwF/mXRCUlnbc09CfE1Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="XZ/K3TYp";
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15E97606A31A;
-	Mon, 21 Dec 2026 14:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E97606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3M4Pmox;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E269606A31A
+	for <linux-modules@vger.kernel.org>; Mon, 21 Dec 2026 14:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=XZ/K3TYp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=CxiG5G3/KYcUpFxU1eeGRwwNEhg3yoFGPVPbMiWghJI=;
-	b=XZ/K3TYpn7huoat4cte+INVg5NTDKvzYPc8qJfp5Y1BKuMIG8T2GFBTETg0s//
-	VkAVKpt+gYyLkmf1wZNN8a9TlgNLnY9QmKdyLPy/BimPk1cgq01ylT1t9oisiqgL
-	Hp8+ypsJbxfNNJ2uCquobYBfDl5HPS/wGpfrdyNpwRO5c=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgBHfxpmNSlrflqLAA--.47743S2;
-	Mon, 21 Dec 2026 22:19:18 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDHz1tiNSlrf8ExAQ--.46972S2;
-	Mon, 21 Dec 2026 22:19:15 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Andrew Morton <akpm@linux-foundation.org>,
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>, linux-kernel@vger.kernel.org,
- linux-modules@vger.kernel.org
-Subject:
- [PATCH] lib/test_kmod: avoid calling kthread_stop() under thread_mutex
-Date: Mon, 21 Dec 2026 22:19:14 +0800
-Message-ID: <179786275472.243262.15567369516526165570@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3M4Pmox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AF591F000D9;
+	Mon, 21 Dec 2026 14:28:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797863320;
+	bh=6L3jZzW8JuccpNgg6ZFdAu45jYWj1JdaqElbhMPb85E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z3M4PmoxIeOrqXx8ZKBc9xgsISFaCi3ephzGiXXJZCHHlGZKzowNDX1UK4qJJ8uzz
+	 U1yUsdvr45hiPb0o2tJ+wxMdeL0RDVbUWTPzQSJevsKV2huazpCB2aM9j82M1VHF4u
+	 Ln7ciLlGPJt9LteHsRE66ld5Jm80DTkufWu60cU/h+HGr0btoHFT6fpLCTeRfLsos6
+	 e3eDql2cFZMzSHIBNzJNV6IrLeUjKYOcEPZnb8xekdcNYr30U+Hv2D/oFeWSi0ynNj
+	 G7BcZYZLJvioPeA+F3sVoXDqC8qN5IoapbsOOB5Rugu2cu/kgKOnzHLYq/CQAFPX9S
+	 WvosSXGkSxJ5Q==
+Message-ID: <sashiko-outbox-281803@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] lib/test_kmod: avoid calling kthread_stop() under
+ thread_mutex
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Keqin Zhang" <2024302183046@whu.edu.cn>
+Cc: linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <179786275472.243262.15567369516526165570@whu.edu.cn>
+References: <179786275472.243262.15567369516526165570@whu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -64,112 +60,62 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgBHfxpmNSlrflqLAA--.47743S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXry7Zr48ZF1fJw4fZr1UJrb_yoW5CFWkpa
-	9Fyay5tr45Jw1I9r1UZa409F18Kwn2ga1UGr9rKa4fCw1Ut3yFvryDtFyjvrsYkFWvqF17
-	Zw4rWFs3Gws0qFJanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJxhJUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGsn9bQ9jgAAs6
+Date: Mon, 21 Dec 2026 14:28:39 +0000
 
-test_dev_kmod_stop_tests() acquires test_dev->thread_mutex and calls
-kthread_stop(info->task_sync) while still holding it.  However, the
-worker thread run_request() acquires test_dev->thread_mutex before
-clearing info->task_sync and returning.  If test_dev_kmod_stop_tests()
-enters kthread_stop() while run_request() is waiting on thread_mutex
-(or before run_request() reaches it), both contexts deadlock.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib/test_kmod: use kthread_stop_put() in
+  test_dev_kmod_stop_tests()
+--
 
-Take a reference on task_sync with get_task_struct() while holding
-thread_mutex, drop thread_mutex across kthread_stop() and
-put_task_struct(), and then re-acquire thread_mutex before clearing
-info->task_sync.  Holding the task_struct reference prevents
-use-after-free if run_request() exits before kthread_stop() completes,
-while both callers of test_dev_kmod_stop_tests() already hold
-trigger_mutex and config_mutex so test_dev->info and config->num_threads
-cannot change.
+commit b0618c64bced312a9c6dd9d4f3a1cf92e4ac50e9
+Author: Keqin Zhang <2024302183046@whu.edu.cn>
 
-Fixes: d9c6a72d6fa2 ("kmod: add test driver to stress test the module loader")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+lib/test_kmod: avoid calling kthread_stop() under thread_mutex
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+This commit takes a task_struct reference under thread_mutex and drops
+thread_mutex across kthread_stop() and put_task_struct() in
+test_dev_kmod_stop_tests().
 
-Thank you very much for your time and review.
+> diff --git a/lib/test_kmod.c b/lib/test_kmod.c
+> index f0dd092860ea6..99c6f9fa81105 100644
+> --- a/lib/test_kmod.c
+> +++ b/lib/test_kmod.c
 
-Best regards,
-Keqin Zhang
+[ ... ]
 
- lib/test_kmod.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> @@ -350,18 +351,24 @@ static void test_dev_kmod_stop_tests(struct kmod_te=
+st_device *test_dev)
+>  {
+>  	struct test_config *config =3D &test_dev->config;
+>  	struct kmod_test_device_info *info;
+> +	struct task_struct *task;
+>  	unsigned int i;
+> =20
+>  	dev_info(test_dev->dev, "Ending request_module() tests\n");
+> =20
+>  	mutex_lock(&test_dev->thread_mutex);
+> =20
+> -	for (i=3D0; i < config->num_threads; i++) {
+> +	for (i =3D 0; i < config->num_threads; i++) {
+>  		info =3D &test_dev->info[i];
+> -		if (info->task_sync && !IS_ERR(info->task_sync)) {
+> +		task =3D info->task_sync;
+> +		if (task && !IS_ERR(task)) {
+> +			get_task_struct(task);
+> +			mutex_unlock(&test_dev->thread_mutex);
+>  			dev_info(test_dev->dev,
+>  				 "Stopping still-running thread %i\n", i);
+> -			kthread_stop(info->task_sync);
+> +			kthread_stop(task);
+> +			put_task_struct(task);
 
-diff --git a/lib/test_kmod.c b/lib/test_kmod.c
-index f0dd092860ea..99c6f9fa8110 100644
---- a/lib/test_kmod.c
-+++ b/lib/test_kmod.c
-@@ -20,6 +20,7 @@
- #include <linux/printk.h>
- #include <linux/kthread.h>
- #include <linux/sched.h>
-+#include <linux/sched/task.h>
- #include <linux/fs.h>
- #include <linux/miscdevice.h>
- #include <linux/vmalloc.h>
-@@ -350,18 +351,24 @@ static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
- {
- 	struct test_config *config = &test_dev->config;
- 	struct kmod_test_device_info *info;
-+	struct task_struct *task;
- 	unsigned int i;
- 
- 	dev_info(test_dev->dev, "Ending request_module() tests\n");
- 
- 	mutex_lock(&test_dev->thread_mutex);
- 
--	for (i=0; i < config->num_threads; i++) {
-+	for (i = 0; i < config->num_threads; i++) {
- 		info = &test_dev->info[i];
--		if (info->task_sync && !IS_ERR(info->task_sync)) {
-+		task = info->task_sync;
-+		if (task && !IS_ERR(task)) {
-+			get_task_struct(task);
-+			mutex_unlock(&test_dev->thread_mutex);
- 			dev_info(test_dev->dev,
- 				 "Stopping still-running thread %i\n", i);
--			kthread_stop(info->task_sync);
-+			kthread_stop(task);
-+			put_task_struct(task);
-+			mutex_lock(&test_dev->thread_mutex);
- 		}
- 
- 		/*
-@@ -373,6 +380,7 @@ static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
- 		 */
- 		if (info->task_sync && info->need_mod_put)
- 			test_kmod_put_module(info);
-+		info->task_sync = NULL;
- 	}
- 
- 	mutex_unlock(&test_dev->thread_mutex);
+[Severity: Low]
+Can this use kthread_stop_put(task) instead of calling kthread_stop()
+followed by put_task_struct()?  kernel/kthread.c already exports
+kthread_stop_put() for stopping a kthread while releasing an extra
+get_task_struct() reference.
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179786275472.243262=
+.15567369516526165570@whu.edu.cn?part=3D1
