@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922341;
-	b=Dt6I87zydDPvQ6ygV0vyJrmreTrlXCvMXf4m86VRQbnuFMKgvEg0FDGxzMBEE82BbWTK
-	 v5nj3WLii2L4gf5f+kjD66HSaFQCY49BlDCAnBhm2hdc0Dist3JpZe3OtlUadpkRSTY5X
-	 osiuANb+Jjpe+Rszyi1fSzXK9GwDEyIiWL7Juk9Hzz+j/aQoikuaC+tDa4zPFos6DROHy
-	 k/4RcYi5WluDBtISLrNGlfAX4h8iTGfE7YiBDXgt7iNP+2HNKGgTOSFcmfcAEB0j2n4VW
-	 cO2FTLfzyVXtcD/xhdPu+coPcGiFCFwjwuzjWRF8esQG8XmiwG2ueDGKG7Wbnvuk6eA==
+	t=1797934441;
+	b=t8cdr7dkZjCQt2P61gJGBfJ3gv8mLQRilyRvsXgDqsWlfoOt/mYD9cp8nUnjDac7WFUg
+	 /ijkyvrEO7HjgAP8Wft6VS39HcjvS6cN09k2zTz/SseeBiMYigk6cIKVDLiBnrwsdtKSL
+	 eq+IZcgD9HNE7GW9n9/QfRJX8wAw/xHnGfe2mCYZSQpTAWOnKgoSlO36y1O4V0r/BMd4h
+	 dlumgcEha6V79TPZNivmR0rrQekUiURd6QWl8tUkxABs1iGhS2vBeG3BRbznWPuscTuxC
+	 s1GDnrAnemksVT+yLHwmEVOR8YO+BfsxqSgK48aqGvpf4dF/Iw/nTZLhkM3o+8Yyxeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922341;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nf0Q3E4C/XXBvpB0P+gR6Tdi4gZU/dn57f5sL0L5Qkg=;
-	b=EdVO4mKy18U9Qsg8++ojGuxCTv+HGwF9AvmV/H4QWTEb+kOq/O29cehwUQP6ntvZ3Jtl
-	 dvLk0kR3OR2w6iG5ZwSgMt1HXU+pxcx6J52WPJ+xP51SdOl4ck6y1D03sSEvBR5cJGeZh
-	 /zx5h6j6wMq43nfAr28G+MnQThC4A48TiN7XUVNIuYEs6h8SABhARrFa9bBxldAPu7xe9
-	 Scu0BA3OmkWazCt+L35ZqMhTDewIDQj9vIUQPU1N+XySbyedhJYC1mkbYuHzFjGXfyKXB
-	 +9KX+raz6GNY+iCFZgbi7mMwblU500bKySNS5MYKF122NQi1ESqzT9hofMrvmzM9HCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+	b=zt7H9Ackag8/R1e/6IX5G15eT7EFf5khHAKKNcl35C/7lvrccVrwM06mk6tLJqNeddHc
+	 WiwKhe8pS8Ik27mbv1rAdKbWTPPe36hHa8Y6z0BxCd2FAVifMNUhkdzimfBWQ/YvjSNb4
+	 0WlpKEETR0DDT5G2POxme+iLt9ezP+CI3x5+Z2LzAsz0qo4efD5d5nDp783V2IvggBRcY
+	 hkpSouIzOXZza0kcYsLUH+eEv5RvjoL8K0+VtgTD0sQn5QE4Ixpesf5IU0wamIiHW+Lb8
+	 cfuu5rWHHmbs5lBP10FiNlzFL1GO7TkYGsYlhfnDkN8vp8vB9tEtNj3U+dw3ngkM8Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QMhPLys2;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30B96606A31A;
-	Tue, 22 Dec 2026 06:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CDC606A333
+	for <linux-modules@vger.kernel.org>; Tue, 22 Dec 2026 10:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CDC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QMhPLys2
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DLHoASeQ
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso5653155e9.0
+        for <linux-modules@vger.kernel.org>; Tue, 22 Dec 2026 02:14:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=nf0Q3E4C/XXBvpB0P+gR6
-	Tdi4gZU/dn57f5sL0L5Qkg=; b=QMhPLys2Of6Uq4iSPTpZYSQMsIWYoXs+ipBmW
-	tMzNR5j11iWuY8UEaAlji2ubS54TPj2OczjYPW/63taqO2ckNhDYsE7gPFpEENz7
-	YgUSInoYRNkvFYPp490WX7v4qFFoJNRQH1g5If0//ki5etcZsjisqbJg9SVzmwQ2
-	sEXnns=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCn3xocHiprjGmMAA--.48805S2;
-	Tue, 22 Dec 2026 14:52:12 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S3;
-	Tue, 22 Dec 2026 14:52:08 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Andrew Morton <akpm@linux-foundation.org>,
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>, linux-kernel@vger.kernel.org,
- linux-modules@vger.kernel.org
-Subject:
- [PATCH v2] lib/test_kmod: avoid calling kthread_stop() under thread_mutex
-Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231620.288180.6804066420542818467@whu.edu.cn>
-In-Reply-To: <179786275472.243262.15567369516526165570@whu.edu.cn>
-References: <179786275472.243262.15567369516526165570@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=suse.com; s=google; t=1797934440; x=1798539240; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+        b=DLHoASeQcTeEa5mjjQrn8sooFvT2QHJyQQDT5r3ro0afLi0cwc1AsMVpxOvjoOYtZA
+         L36vOjEiiD7DgOIBTqWfevRovcCmvaU44HTvSKIjPFBygBvUnBASZjfedrCH52wHXh3v
+         305ZGt713m1ZxVnhBsOVjTQ9ObIQx3AZT2YdeqZDN4AEG9OFP1mVnYCpe+hJcLz8HlK7
+         2VSYG8RXxzoFn21GauqXOX6AOKQ4D+leoI64uggqM/kqpBUN5z/I3o3uFBF3btWKFso/
+         QfqLZEyTnkSvYl/EO+QRMF+GZHqB3GyBZNWA1IgZRBr1MO2NPHIy9k6kpgRhVTZfiDno
+         Gq0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797934440; x=1798539240;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zqakZeVHMxfYj6/mhD4R/E5WkXSO3U4EPDPjF7GPNmA=;
+        b=MLdcqd+roeORtcxUwdDmEZhDTVg9yX4q9BfOZkhnNz4qAAl3fzkEBTctiuyo6ROrJy
+         8ZktFQ67c+NOk3Vi1ulWmXLIJefOG9Kf0U0FusubPQu7NI6cW4lNzMxianq3FgT9vUH9
+         +yF8v64oJSkIe7+c6RMl801vbk5xwja/HaYJaVtpzI1GzClLfXboWbM293+coWfcyM92
+         V203dzbjIwCSXYO4OJnvVKfVdglkMQ8JPwbtZF45s28EypCUHgnqXrW6DQttapTg8JBM
+         FH7p5NEJ4BpeyLgZboAuQ+P+7JkWs5fPP4KCZdwKfI8+UYdcI+A0hqGfFGMCLI9OLF5a
+         udbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdxU/qC3FtSsp49QVUkZQwv74v/FRQHchhR7i87CDl+jJniUQtU3zbpQjYRGSPmOErNvrwX1Otd3Qn/t6m@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoFHzFUfjgNNwHCD+YXwTZamMVevonoPt0nIuktBh7iR7R8uuR
+	vY+YzcIzLdJ26pD3I12B99jwGYtsA/EtZryM5rgiIXopgBvAOJv0iX9tPYmHVgOgKqw=
+X-Gm-Gg: AZFdTZfXPO8DdjwUDGhmTZVC7T94Vd3QDFzbi28p6HfzrB3lsjPZ/+JsJkqqt2kZwlH
+	cMIObSHex5Sqomeu3CEOKlkxvEquietYcpLkEftQrjrsG77bOu+x6AhzXOvfxWom4n6gmlYpfHN
+	3L/UMdy7DEcR3t/dNje108+m44yFfeauLhm6gxKtO3KC1OcKz7Rpsx9quX7Bz6Vhx7oRWyqFcpH
+	jzfmOjUgb92zKfxeGLeJf15bvTeo+2J+K3afXcpdEbecHb/6hnIHkqsSIxMgd8YWHn28zVH4n1X
+	noadf88HwlLTTjStavoT4MXkJTljl2JkQWbPOX0/prkXhwycowShpt6IhfkL6C29w7zOZuWZNwP
+	WJn3ZBzk0uNw4LmQH242xpGTq/QpZnTcrb14j7+yf+qp6A/rvYfl0wuUYOg5uOarf1GEyCZxTYk
+	rJZbbo3+ylZXd9WzXDogEUrHU5DADgjoe80/kDiYK1zLVm5VsZR9ocZJ7uBSUuhwDSByemIEGP6
+	Mh0vUKOKj80PxxcYR3iHV/y21u9UdJ5P4fcWqYkwCvrUb/Wd4aevmVr3JOBi0ZGBlHRlVgWkNaY
+	NLyf6DTqUfU9BZt8RqSLJ+hW4sHVqrrMIBbBcK2MVIh7N3ggPTk1P8BEMdmUbhWDcBE1JtE5X0/
+	lVrq+HqNgmfcUZoEVUFzzyscQUeoq3FHv
+X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr27820355e9.14.1797934439618;
+        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm249958205e9.4.2026.12.22.02.13.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 02:13:59 -0800 (PST)
+Message-ID: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
+Date: Tue, 22 Dec 2026 11:13:58 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -68,102 +93,105 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCn3xocHiprjGmMAA--.48805S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXry7Zr48ZF1fJw4fZr1UJrb_yoW5WFWxpa
-	9FyFWUtrW5Ar1IgF1UZa409F18Kwn2ga1UGr9rKa4Skw1Ut3yFqryDtFyjvrsYkFWvqF1x
-	Zw4rWFs3C390qFJanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUf0edUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUftAAAsd
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
+To: peder.bergan@gmail.com
+Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Wedson Almeida Filho <wedsonaf@gmail.com>,
+ Giuliano Procida <gprocida@google.com>
+References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-test_dev_kmod_stop_tests() acquires test_dev->thread_mutex and calls
-kthread_stop(info->task_sync) while still holding it.  However, the
-worker thread run_request() acquires test_dev->thread_mutex before
-clearing info->task_sync and returning.  If test_dev_kmod_stop_tests()
-enters kthread_stop() while run_request() is waiting on thread_mutex
-(or before run_request() reaches it), both contexts deadlock.
+On 11/23/26 11:46 AM, Peder Bergan via B4 Relay wrote:
+> From: Peder Bergan <peder.bergan@gmail.com>
+> 
+> The rust_helper_ prefix marks these C wrappers as Rust implementation
+> details. Export them in RUST_HELPERS so modpost can detect accidental
+> dependencies at build time.
+> 
+> Rust generics and inlining can introduce calls through ordinary Rust
+> abstractions. Have Kbuild mark modular Rust objects when the helpers
+> are out of line. The marker survives composite module linking and is
+> discarded at the final link.
+> 
+> When an eligible module uses an export from RUST_HELPERS provided by
+> vmlinux, have modpost generate the import unless the module already
+> declares it. This covers mixed-language modules such as kasan_test,
+> whose module metadata comes from C.
+> 
+> Suggested-by: Wedson Almeida Filho <wedsonaf@gmail.com>
+> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+> Link: https://github.com/Rust-for-Linux/linux/issues/216
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+> ---
+> This patch applies on top of Giuliano Procida's v5 series converting
+> the Rust exports to assembly.
+> https://lore.kernel.org/rust-for-linux/20261112121512.1670347-1-gprocida@google.com/
+> 
+> In a strict x86-64 build with DWARF-based module versioning, I
+> verified that modpost generated the import for modular KASAN and the
+> Rust samples that reference helpers. I also confirmed that modpost
+> rejects an external C-only module that uses a helper without
+> importing RUST_HELPERS.
+> 
+> OpenAI Codex assisted with coding, the commit message and build validation.
+> ---
+> [...]
+> diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+> index 75374c64b8cc7..209a33e9ec8f9 100644
+> --- a/scripts/mod/modpost.c
+> +++ b/scripts/mod/modpost.c
+> @@ -29,6 +29,7 @@
+>  #include "../../include/linux/license.h"
+>  
+>  #define MODULE_NS_PREFIX "module:"
+> +#define RUST_HELPERS_NAMESPACE "RUST_HELPERS"
+>  
+>  static bool module_enabled;
+>  /* Are we using CONFIG_MODVERSIONS? */
+> @@ -534,6 +535,8 @@ static int parse_elf(struct elf_info *info, const char *filename)
+>  		} else if (!strcmp(secname, ".no_trim_symbol")) {
+>  			info->no_trim_symbol = (void *)hdr + sechdrs[i].sh_offset;
+>  			info->no_trim_symbol_len = sechdrs[i].sh_size;
+> +		} else if (!strcmp(secname, ".discard.rust_helpers")) {
+> +			info->has_rust_object = true;
+>  		}
+>  
+>  		if (sechdrs[i].sh_type == SHT_SYMTAB) {
 
-Take a reference on task_sync with get_task_struct() while holding
-thread_mutex, drop thread_mutex across kthread_stop_put(), and then
-re-acquire thread_mutex before clearing info->task_sync.  Holding the
-task_struct reference prevents use-after-free if run_request() exits
-before kthread_stop_put() completes, while both callers of
-test_dev_kmod_stop_tests() already hold trigger_mutex and config_mutex
-so test_dev->info and config->num_threads cannot change.
+Automatically adding an import of RUST_HELPERS seems to go somewhat
+against the current model, in which all namespace dependencies must be
+recorded explicitly using MODULE_IMPORT_NS() and these declarations can
+be updated using `make nsdeps`. The approach implemented in v1 matched
+this model better and I'm not sure RUST_HELPERS deserves special
+handling.
 
-Fixes: d9c6a72d6fa2 ("kmod: add test driver to stress test the module loader")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Changes in v2:
-- Use kthread_stop_put(task) instead of calling kthread_stop(task)
-  followed by put_task_struct(task).
+If having modpost import RUST_HELPERS automatically is still preferred,
+I wonder whether adding a .discard.rust_helpers section to all Rust
+objects and having the tool detect it is necessary. modpost already sees
+the rust_helper_* functions and that they belong to the RUST_HELPERS
+namespace. That is enough to automatically add its import.
 
- lib/test_kmod.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+I realize it is meant to detect if a C object accidentally calls one of
+these helpers. Is that of practical concern? If so, should the logic
+also somehow distinguish C and Rust objects in mixed-source modules?
 
-diff --git a/lib/test_kmod.c b/lib/test_kmod.c
-index f0dd092860ea..d881a95f61a9 100644
---- a/lib/test_kmod.c
-+++ b/lib/test_kmod.c
-@@ -20,6 +20,7 @@
- #include <linux/printk.h>
- #include <linux/kthread.h>
- #include <linux/sched.h>
-+#include <linux/sched/task.h>
- #include <linux/fs.h>
- #include <linux/miscdevice.h>
- #include <linux/vmalloc.h>
-@@ -350,18 +351,23 @@ static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
- {
- 	struct test_config *config = &test_dev->config;
- 	struct kmod_test_device_info *info;
-+	struct task_struct *task;
- 	unsigned int i;
- 
- 	dev_info(test_dev->dev, "Ending request_module() tests\n");
- 
- 	mutex_lock(&test_dev->thread_mutex);
- 
--	for (i=0; i < config->num_threads; i++) {
-+	for (i = 0; i < config->num_threads; i++) {
- 		info = &test_dev->info[i];
--		if (info->task_sync && !IS_ERR(info->task_sync)) {
-+		task = info->task_sync;
-+		if (task && !IS_ERR(task)) {
-+			get_task_struct(task);
-+			mutex_unlock(&test_dev->thread_mutex);
- 			dev_info(test_dev->dev,
- 				 "Stopping still-running thread %i\n", i);
--			kthread_stop(info->task_sync);
-+			kthread_stop_put(task);
-+			mutex_lock(&test_dev->thread_mutex);
- 		}
- 
- 		/*
-@@ -373,6 +379,7 @@ static void test_dev_kmod_stop_tests(struct kmod_test_device *test_dev)
- 		 */
- 		if (info->task_sync && info->need_mod_put)
- 			test_kmod_put_module(info);
-+		info->task_sync = NULL;
- 	}
- 
- 	mutex_unlock(&test_dev->thread_mutex);
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
-
+Thanks,
+Petr
