@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935913;
-	b=c+dTRTbVogn7IE180jT6ukcYOIZf92625nM5H7OBdhccUaullxc+viXpKXSgT3MHzF+b
-	 nbB+ouTA1kRjYtZCjVHHmMmOIseZutdkKrsbZVaJ3KbR1KI2QPjnz5qtPP4ZhmIRyOmSL
-	 iSUMdizmtB0GLDa3XATiVOgQxTY+MHy803ctmqFNU11WysyB4YXonuQD/RhcAdCY0rvIW
-	 O1VX7MzGx2EHm9UFCVrYBk/anhPYGW19Y3M5AcISCr7KThivuZTvvw8/5urojT16nGCxO
-	 cqCZBk36ekjpaHaEvvJAZaFXKaYwcUocCA54QhxNkHfOi3yYHNZ0BnLy5HrzLUnvAWA==
+	t=1797994584;
+	b=mP3hFMy3WRE1tPsHjVAqhzHwPuQekRjB6flXCQbXvuryY2Du+ASlj4KQmn/1pZNil5YT
+	 QjiKLE4w37OnzzuJFgWUyzs28DwdIq7oiX/Ftf4kypKC8cmxNrL8nqN7x0sWCnjtZ/Gh+
+	 GeHFZpP7LpX3cajkEEz7xIz1cLkcEQKgpUoC/0cqJpmF6HGC1gbw2ItNlmiPUgdnzy0KR
+	 ZdnhpDYpTWpo43YkHTERKnAmZueAPcsbQRx5ubSLpj9whXu0Dm7fJMA+FvbefOBr9r5c+
+	 fOEPrURP5q19ep3CVneSrkIsLzYwZ4GApD8vTrHLxta2eZpm722bncQTTB/wGu2Df0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FagGmcV7+niWTJMFMfU5frOapBzpjfywUvbA1EwPYxM=;
-	b=Bukq5dnpWXAxLnNqtRs8cxM6z/NtJC+ZSoW3ERx1M3xX1D3D8ul3ttoNX3Y/FA5VcQKJ
-	 xQSopQiOseY185tkVcJLYT21LPKFGrgDf2nitOb0QkZLtsW5d+hsq1XOFJLabkBxpz0hJ
-	 tV/LoTebkEARuFCE6DPr3u4afpqKUJvlLkxxJl3JbseePinxShzDteaDPO+a75Wy/vXdM
-	 HM0+uj4ZsHCn+fOH5yahWxo6khvAi/CIdCidDbkRV53/KUCI27q2pyD554uwAN93UlsyC
-	 /hIP7G7dyVPBZEYVgcowHhxASRmAa28o/vG1ahB7MD+uOCJCOe+ICusW6Y6zgMdmu1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994584;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vB01BMOsj4OJHUZ0GhUOSXNDQltKu61pJmX8422aU1g=;
+	b=LPyreIju1dugTxL9hVtdShPrynfbge/5U/bKD/oikDIIH1D3RApa8/jS+So1vosr+wpf
+	 xrLoIkv9G24T/9PRLYn1qYFY8zcWXGnqwPZiJtl5uW3Tl3yrI9QhANXzBypbGjliKBZ0V
+	 wVuWMNhE4+vogLxpvUKgPwdTD1PsLUE07pwNc6OQ3Z4QiV10XRiTwvj3gjZL8UPLSeCXs
+	 0sOu5+PLN3f7FOFvFGfKbg7L3zg5rPRzDYCskBgsmkUP2SmlhKWunpyIPH8fVgXEC3Az3
+	 xqAjh4UviQfD1yKWA6ks2twTlYZQZUqF3KpDGKwx42e1xdQLgABPX9g08qL234VtT5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dCuBNnYh;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118A5606A334
-	for <linux-modules@vger.kernel.org>; Tue, 22 Dec 2026 10:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 118A5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=T9QR0erT;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1069C606A333;
+	Wed, 23 Dec 2026 02:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1069C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dCuBNnYh
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so3931515e9.3
-        for <linux-modules@vger.kernel.org>; Tue, 22 Dec 2026 02:38:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=T9QR0erT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797935911; x=1798540711; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FagGmcV7+niWTJMFMfU5frOapBzpjfywUvbA1EwPYxM=;
-        b=dCuBNnYhW5SMpOI9HYxnDccxFlUjMs9dkfik/OdnMjE0cR24xkGZ0DcBF2+2I/EM2v
-         IRlpIHue6Dopfla0zT/chA76F4ULgMXKYIWGEd+Tr37nsTqZO/FIG1YMBvSld50KlMq4
-         00Ne7W2tmtq/AjlLwp+ETHIch+Z3fODKVy9ZshYVkrjeZmSC6CuenOHhoJAlxcE88u37
-         ojPQqpEYKxhuJKVv3eMzkMqD0UlUGbXEw2y1P1SmaUZNuw8CzOWNuTRAJVwhk/6gxn+1
-         hSjd3K5j2hrDBGVIIbipfG/zfLgkM23mWQbDKTkCjclp0PCz5/FZcYcdhR9OFn5gLEX5
-         l71A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935911; x=1798540711;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FagGmcV7+niWTJMFMfU5frOapBzpjfywUvbA1EwPYxM=;
-        b=yhnsgYw6kquIjMHiTZHlPxU+wdvAmi/m+Pz1B7D0DSpU8MhnaUrM2Wyo4gT9TFB+f5
-         IGDeyMVLhmoRL6QSOP43KB6EiTbNqljUAeK6Kkc6JN6Hb/oLo6HOZZAh/k8bERuhKDWZ
-         1WukG9KIII0tLzGoykzISjuMFhP7pa7fHRYyTfvZi2w1oKR3mDQZSOsUDPRhIEKvfA5T
-         LxvvJwq9ftbiPe9ZL+nrCS8tKOBblyN6Kz9qsoPf412Sl7UxvNkOj2fFVoB7mTHAtQxI
-         PVS18hVF2UV+0LXgDWPV/mK7lh1kvaHk8CJGrwuFQYFn9BgLwxeOShTK4zxj9B8aAGQb
-         ATvg==
-X-Forwarded-Encrypted: i=1; AL+hErGV+ZNYm3TIWc9hKxo8Lk9ctpsCvpzacufVWDiRDJEQrWu6v9jUl9doIwNSwTZcF6T7njELAP6JRF0g92n7@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuqQ1BKD0KGcwVyTStve4REcadHQGhalLdSssrO3G7oAc/A/iB
-	q/uJa/hOl29IzXYs9IXatqI9DbyrBTRRMvysp2ATEBx7S4t5e99aA3SiIsWwRopn0FKPMBWNVfn
-	1v3/CigI=
-X-Gm-Gg: AZFdTZdQ9SlB6LXtjDc+s1f9HdBqW6YsVYtjR7l7265Yyz8SSqkZ4OiYVcMyYt4g4yH
-	y5pQaTUnSkpk9bmwLoNTO8vfYdj2lbFFSi/gtG0iLjyaCs0y4FT2QNZbmEn4PArAMzsw7mtvF/y
-	AbzUyU2ovdZxtfxNCE/+SxpWbIf8eIBSMVwBL04DOpdzjbZHOwhQDxecgq2JipuNCkkqqGFEQjT
-	KTyCe8COvPXjvRa6xsDjWEk4Q9e5Uu4JDRN0WKugAaPoepmeO8Hnad/lNcwtv5n6lM3aUQ0gEf9
-	A0NfVrrniM/ghWa9MXT/nY+95vgbXtW/YnD57uljl1x9gmm9LClGVd3KAKWJmi0HQzk/8iKKPgD
-	IlvDIV/sx9eiGfKRjxLMGYM1q2rVXQK5rrS9AIL3NJ/tJu12pnl4Sp4Q/+d68fhVYz4Vp2V86kz
-	whznFL3C+CKwrDMloRaAl3B+HvH43iu7HYFF7IFlZtPHBaJl/kNbMVXoPxZv/80OlR2j77AmpRY
-	rA8q51gHE87jWuLu19GZruDMYMh1RdXvXCSFLoDo/eO6wRa0dqigFC29bRi6MR7x70MdHCGmhOp
-	ktklTqfaTnHmeLyh9iE0sX9zNiHjR5HvY7ww9AHoenkSAnpis8inLL8GDLmZ0wgUUpuBe078YvI
-	ClxOfm4KJiC4=
-X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr26213845e9.33.1797935911469;
-        Tue, 22 Dec 2026 02:38:31 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm38861225e9.10.2026.12.22.02.38.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 02:38:31 -0800 (PST)
-Message-ID: <7bc2a8c5-9dc8-464e-8e59-1d83986cd67e@suse.com>
-Date: Tue, 22 Dec 2026 11:38:30 +0100
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=vB01BMOsj4OJHUZ0GhUOS
+	XNDQltKu61pJmX8422aU1g=; b=T9QR0erTtuxmokxUW7Wf57JPkrlE6opAREvU3
+	UkgikvTcdjNCq9ebrxo4XrQoMTYm3LBcKyuVuNDCHyNIcm1sHUiMxaye1IZLeIFf
+	qnTS+hDjcU0ZRVcDIqbBMxMTjCf1o2HhXD+ZArVMngIPoXNnJDNkdXCKKyr9QHxB
+	MYAEQA=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_BZOOCtrLdGNAA--.57216S2;
+	Wed, 23 Dec 2026 10:56:14 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.95])
+	by mtasvr (Coremail) with SMTP id _____wB3f18yOCtrTcIfAQ--.3910S5;
+	Wed, 23 Dec 2026 10:56:13 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
+ linux-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Subject:
+ Re: [PATCH v2] lib/test_kmod: avoid calling kthread_stop() under thread_mutex
+Date: Wed, 23 Dec 2026 10:55:41 +0800
+Message-ID: <179799454116.30141.7831736882189694992@whu.edu.cn>
+In-Reply-To: <7bc2a8c5-9dc8-464e-8e59-1d83986cd67e@suse.com>
+References: <179786275472.243262.15567369516526165570@whu.edu.cn>
+ <179792231620.288180.6804066420542818467@whu.edu.cn>
+ <7bc2a8c5-9dc8-464e-8e59-1d83986cd67e@suse.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -94,43 +70,31 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] lib/test_kmod: avoid calling kthread_stop() under
- thread_mutex
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- linux-kernel@vger.kernel.org, linux-modules@vger.kernel.org
-References: <179786275472.243262.15567369516526165570@whu.edu.cn>
- <179792231620.288180.6804066420542818467@whu.edu.cn>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <179792231620.288180.6804066420542818467@whu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Bw4BCgAH_BZOOCtrLdGNAA--.57216S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOs7k0a2IF6F4UM7kC6x804xWl1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
+	x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
+	Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Av7VCY1x0262k0Y48FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
+	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxAqzxv262
+	kKe7AKxVWUAVWUtwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7xkEbVWU
+	JVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
+	vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IY
+	x2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26c
+	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAF
+	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UOqXdUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUKCGsqmLUWKgAAsV
 
-On 12/22/26 7:51 AM, Keqin Zhang wrote:
-> test_dev_kmod_stop_tests() acquires test_dev->thread_mutex and calls
-> kthread_stop(info->task_sync) while still holding it.  However, the
-> worker thread run_request() acquires test_dev->thread_mutex before
-> clearing info->task_sync and returning.  If test_dev_kmod_stop_tests()
-> enters kthread_stop() while run_request() is waiting on thread_mutex
-> (or before run_request() reaches it), both contexts deadlock.
-> 
-> Take a reference on task_sync with get_task_struct() while holding
-> thread_mutex, drop thread_mutex across kthread_stop_put(), and then
-> re-acquire thread_mutex before clearing info->task_sync.  Holding the
-> task_struct reference prevents use-after-free if run_request() exits
-> before kthread_stop_put() completes, while both callers of
-> test_dev_kmod_stop_tests() already hold trigger_mutex and config_mutex
-> so test_dev->info and config->num_threads cannot change.
+Hi Petr,
 
-A fix for this issue was posted earlier and should land in mainline
-soon:
+Thank you for the pointer to the earlier fix on linux-modules.  I will
+drop this duplicate patch.
 
-https://lore.kernel.org/linux-modules/20261206015533.3417145-1-202300460064@mail.sdu.edu.cn/
+Best regards,
+Keqin Zhang
 
--- 
-Thanks,
-Petr
