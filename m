@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798311086;
-	b=WmfAFEFrC2VR+4j8aaxI9oC0kjAzkZNv2oX0HJWkFnErSQvSG7yBmhwutLr6+0F9oxuk
-	 aB+fyamwUk58JLd0U/ktHJV4RC+lxkqccdy72hRAQI9zPb2wd2uv5kKPhbkxqgY6121TY
-	 MMc+t8QzdkMk/gOQnNEoLHllmfEsKcSRYAJvohpaT3PM7LVR5LHjvUe8TE2UBaiZKwLtE
-	 rM4RKHkiHMZi6jg1+hbcSGATWVbqZwsj+xTRIjnFj006u67V+mAuEz3+8BopchPD+dS1W
-	 Z5guP28BThUF/m8rEF+Dae5RZ78cTJZ9QcfROpEVaiXeftbyFRjF5reAr2GRI9UYTKA==
+	t=1798333746;
+	b=sCx+Qt70W9xXgPLSR6gcnDuhS3boNsH8LJEtLUifjNY8y1N+8OT06pcbIHlaZa5GhH02
+	 ENiT9M6kjUjxlNGL8GL1ewilZ6GBeHTHmEZ1NWwXH9Ng1wrZzqYu1rbzrl8juQOrZBV7x
+	 ke+2o6QQ2yWPUQMYpok3BfN5/ZpgZXshUmGSFPl3UVB6ZQ5ySKPowVRm74JthiR5d3bab
+	 Xo1dPN8LTPrmtHqe/uhoRQOb0aQgFoRAXmHKg6mexN6MrWIsUV1GxKBUbIMH2jkdyx6Y1
+	 L+3o0gHF8AL4Xro25+AszH8pTVmtPsVb6QeJWLDJQUYy7aHUfMV+S4rYfpjv+gS0agg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798311086;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+RQOzphAvhPHgCv1HUuR4mSoY490JbVvz0ZgN9jX6qE=;
-	b=hwIY49krhhpun/HVu7jYxQTXSzvSgdcStRjMBOkXYuug+SR6OEoPpb2uJpcG/il0b6u4
-	 XDLOUPEduSBsAYRgiPqchLdj0QD/sd+RwVHlCNwojQqkgvdSMmYPTpQVtbbc0iZtGyZfI
-	 zWQ3Evb3i95VDmdOshgGxC9iOzYbLTbf+DfzPFhmJZyYga2ieK0TLjujfpybNZz2KimXi
-	 yfoVt2wQlTx1DBcVXm7thCUagjrb64xQGa3Kkel2Kkr2yO8MeDxr+/61Qw2MIUCZNjzNV
-	 utjPrnesZjCHHwr5s2Iel+QzSL34epEkoKYoQbLDLIbHS0r4oryaDtY9PBUgaRX28QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798333746;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jxH0ko3Dn3PdCOYFAFCArCHYUtJtYV+4kwZseKaBdbM=;
+	b=WhjklsQSbJhILJPDyPU0RJj/+KyG9FPp/GPvPZRaehuq5Xfds/96J5d6WBezPw7i7maS
+	 sF5/2MgXeO2RmEBMG1FVeD3uWPxD2P/G0ALVrs1tjs/lSqct6RSjM5ZCd9+wGRYOffae9
+	 MM0A7TOCx69gCJf4dckMhRL2kQvGnLr75QaNLHtRFYug5pYh2JuEQc4NNljpXmXU/zayA
+	 MgFuXrATnUEifTZ9D5K5kMLv4WcMW3gXHfmjIIqD8G9b6Y5E39DzglX1x3Cb/jgUMZ8Vl
+	 T9Yzjp+1VhOax77u9uFld0aNHbcq7WZk/WEpFka6ThEoRN4jX9FlR1h+SRm9VhMJ/zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNR2SiHl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxbsYNmk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84605606A31A
-	for <linux-modules@vger.kernel.org>; Sat, 26 Dec 2026 18:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FA2606A31A;
+	Sun, 27 Dec 2026 01:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNR2SiHl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273FF1F000D9;
-	Sat, 26 Dec 2026 18:51:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxbsYNmk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DFA31F000D9;
+	Sun, 27 Dec 2026 01:09:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798311086;
-	bh=+RQOzphAvhPHgCv1HUuR4mSoY490JbVvz0ZgN9jX6qE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PNR2SiHlCdy5IntBcPCiWaX5dN65vwpckmud6eixJv+rMfVQfQu42sdpwWd49y7A+
-	 4TTFVIaQJ2nsj5i11BZlfif1cAaNUP3+AHbcDyNcEoQFtzx8xpg5PI7IjlZB1clypU
-	 /kQm6TKBy943E9J2BCUwmGza4fI69qLol/YFEsU3eMBMTFcrHGxs/EVJqwKuyz5G97
-	 U+pHnsom2PVoLp3OE4MdIoYeD8kSLHBklSkVBcBN7Du0tBK2JDfpTBfmjQFbiVdJMY
-	 1y30ksl0w5WANMSfKwmHMJAz7lCj9s//z9g1jiZ7xVbJ6ei3Gj5BcIVwGhXgy7xEIp
-	 +t7ntmqnboymA==
-Message-ID: <sashiko-outbox-289187@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/6] vmlinux.lds.h: enforce ALIGN(8) in
- BOUNDED_SECTION_* macros
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jim Cromie" <jim.cromie@gmail.com>
-Cc: linux-modules@vger.kernel.org, "Petr Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261226-vmlinux-lds-v3-3-245fba1c80de@gmail.com>
-References: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
- <20261226-vmlinux-lds-v3-3-245fba1c80de@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798333746;
+	bh=jxH0ko3Dn3PdCOYFAFCArCHYUtJtYV+4kwZseKaBdbM=;
+	h=From:To:Cc:Subject:Date;
+	b=QxbsYNmkNr8zMv+U8MAr/gp01xPc0VradIuHt7i/yas4MlIMc+FgbBYO8xcmfhWNA
+	 wJ6Zk1Md5yKSb7lzX4GZfFa4D2ecfzmPns+IvG5Qd2PSaL0e7WhUQ/FJEzaSsCeSIr
+	 CaiqreCyIl2q2v0fKGBw3yxcMhwV1Jqizw3hK9zwQGOwH9b9C/DoDaOBDWnCLWepRp
+	 0Tzos4+P3yUTc10n6oquZbGBHzu3hgGyqd/AKcLvxRc1gp0RBndubphdrtK73XWLnE
+	 JTn90dwMQwsaQt1hejhwKkMtTHTRzxnyEWd3BBou9bJmTzCJxeI0j5nFjwovGEBHAb
+	 954mQztRVY7Xw==
+From: Sasha Levin <sashal@kernel.org>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] module: do not BUG on an address lookup that races with the end of init
+Date: Sat, 26 Dec 2026 20:09:03 -0500
+Message-ID: <20261227010903.3143006-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -61,84 +64,65 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:51:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] vmlinux.lds.h: inner ALIGN(8) pads unaligned standalone
-  output sections
---
+__module_address() finds a module in the address tree and then asserts
+that the address is within the module. When the init function of a
+module returns, do_init_module() takes its init ranges out of the tree
+and clears them. It does not wait for lookups that are under way, so one
+that found the module by an init address a moment before fails the
+assertion:
 
-commit 780f324259de6a2d24bb5f3e47905f47afc7e1bf
-Author: Jim Cromie <jim.cromie@gmail.com>
+  kernel BUG at kernel/module/main.c:3966!
+  RIP: 0010:__module_address+0x81/0xa0
+  Call Trace:
+   __module_text_address+0x9/0x40
+   is_module_text_address+0xa/0x20
+   kernel_text_address+0x2a/0x70
+   __kernel_text_address+0x9/0x30
+   __show_trace_log_lvl+0x1a4/0x290
+   dump_stack_lvl+0x49/0x70
 
-vmlinux.lds.h: enforce ALIGN(8) in BOUNDED_SECTION_* macros
+Return NULL instead. The address is in no module anymore.
 
-This commit emits . =3D ALIGN(_ALIGNED_); inside the BOUNDED_SECTION_*
-linker macros with a default alignment of 8, and adds _ALIGNED variants
-for sections with explicit non-8-byte alignment.
+The lookup has to be of an init address, right when init ends. A stack
+dump on x86 makes such a lookup for every word on the stack that may be
+a text address, first in __kernel_text_address() and then again to print
+the symbol with %pB. The trace above is from an unmodified kernel. A
+test module left the address of its init text on the stack of a thread
+that called dump_stack(), and held that thread between the two steps
+with a kprobe until init had returned. Holding the lookup that %pB makes
+in module_address_lookup() instead fails the same assertion. The BUG
+has not been seen without a kprobe that holds the lookup.
 
-Link: https://lore.kernel.org/lkml/177402491426.6181.12855763650074831089.b=
-4-review@b4/
+Fixes: 93c2e105f6bc ("module: Optimize __module_address() using a latched RB-tree")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/module/main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-> diff --git a/include/asm-generic/bounded_sections.lds.h b/include/asm-gen=
-eric/bounded_sections.lds.h
-> index 3c89f914b0f37..fff1a6ac19592 100644
-> --- a/include/asm-generic/bounded_sections.lds.h
-> +++ b/include/asm-generic/bounded_sections.lds.h
-> @@ -2,19 +2,30 @@
->  #ifndef __ASM_GENERIC_BOUNDED_SECTIONS_LDS_H
->  #define __ASM_GENERIC_BOUNDED_SECTIONS_LDS_H
-> =20
-> -#define BOUNDED_SECTION_PRE_LABEL(_sec_, _label_, _BEGIN_, _END_)	\
-> +#define BOUNDED_SECTION_PRE_LABEL_ALIGNED(_sec_, _label_, _BEGIN_, _END_=
-, _ALIGNED_) \
-> +	. =3D ALIGN(_ALIGNED_);						\
->  	_BEGIN_##_label_ =3D .;						\
->  	KEEP(*(_sec_))							\
->  	_END_##_label_ =3D .;
-> =20
-> -#define BOUNDED_SECTION_POST_LABEL(_sec_, _label_, _BEGIN_, _END_)	\
-> +#define BOUNDED_SECTION_PRE_LABEL(_sec_, _label_, _BEGIN_, _END_)	\
-> +	BOUNDED_SECTION_PRE_LABEL_ALIGNED(_sec_, _label_, _BEGIN_, _END_, 8)
-> +
-> +#define BOUNDED_SECTION_POST_LABEL_ALIGNED(_sec_, _label_, _BEGIN_, _END=
-_, _ALIGNED_) \
-> +	. =3D ALIGN(_ALIGNED_);						\
->  	_label_##_BEGIN_ =3D .;						\
->  	KEEP(*(_sec_))							\
->  	_label_##_END_ =3D .;
-> =20
-> +#define BOUNDED_SECTION_POST_LABEL(_sec_, _label_, _BEGIN_, _END_)	\
-> +	BOUNDED_SECTION_POST_LABEL_ALIGNED(_sec_, _label_, _BEGIN_, _END_, 8)
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 296a3c57adf60..b19a67f33a844 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -3963,8 +3963,14 @@ struct module *__module_address(unsigned long addr)
+ lookup:
+ 	mod = mod_find(addr, &mod_tree);
+ 	if (mod) {
+-		BUG_ON(!within_module(addr, mod));
+-		if (mod->state == MODULE_STATE_UNFORMED)
++		/*
++		 * do_init_module() takes the init ranges of a module out of
++		 * the tree and clears them right away. It does not wait for
++		 * a lookup that already found the module by one of them, and
++		 * for that one the address is in no module anymore.
++		 */
++		if (!within_module(addr, mod) ||
++		    mod->state == MODULE_STATE_UNFORMED)
+ 			mod = NULL;
+ 	}
+ 	return mod;
+-- 
+2.53.0
 
-[Severity: Medium]
-Does putting . =3D ALIGN(8); inside BOUNDED_SECTION_* break standalone
-output sections that lack an outer . =3D ALIGN(8);?
-
-In GNU ld and LLD, . =3D ALIGN(N); inside an output section body does not
-raise the section's start alignment (sh_addralign).  The linker starts
-the section at the maximum alignment of its input sections, or 1 if
-empty, and advances the location counter inside the body.
-
-Several standalone sections in include/asm-generic/vmlinux.lds.h
-(.pci_fixup, __param, __modver, __kcfi_traps, and .printk_index) and
-.con_initcall.init in arch/microblaze/kernel/vmlinux.lds.S and
-arch/um/include/asm/common.lds.S lack outer 8-byte alignment.
-
-When .pci_fixup is empty (CONFIG_PCI=3Dn) after 1-byte-aligned .rodata1,
-inner ALIGN(8) advances dot and forces a non-empty SHT_NOBITS section
-in RO_DATA.  This splits PT_LOAD segments on arches without explicit
-PHDRS (such as arm64 and riscv) and marks its symbols as b in kallsyms.
-
-For non-empty 4-byte-aligned sections like __kcfi_traps starting at
-4 mod 8, sh_addralign stays 4 and inner ALIGN(8) inserts 4 bytes of
-leading padding before __start___kcfi_traps, breaking sh_addr =3D=3D
-__start_* and contradicting the commit message.
-
-Adding a matching outer . =3D ALIGN(N); or output-section header ALIGN(N)
-on each standalone section wrapping BOUNDED_SECTION_* avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-vmlinux-ld=
-s-v3-0-245fba1c80de@gmail.com?part=3D3
