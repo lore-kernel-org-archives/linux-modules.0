@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798354072;
-	b=1H2fqL0Ab/AlWMjTOcgfBoFqhdXmMvxeuHDuouR9H4HijFtGZarvBv8Q7j3jsi/YJalA
-	 qcm4D2X8CiriRTqqZ6gkiXA0rtbjfKAG/hTUQbnyw7LaqwOO8LU/mWldnBjZxRRrsfEmK
-	 dbUHGHyCtv8Xlyj6+RERLZmjztqHF2GB8vvXg3uJ4fmKyr+HqmCG/R/AbM2tI2SzG5/jC
-	 A0TFrSKrRDInwAH08ph7J2XgXC+8bMQLOIgYO770JpGCEOmDozYydkWhCUd5p4GJ5mLG6
-	 gUQ/bU/o7gKqWE2KurBY5DzDEWb/CqDaRWX+4eREML3q/v0JrsGOmsBlE8m1jNQs4hA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798354072;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
-	b=KkWnNtKzjP7t53J1+DB9iKkIFD8VuAwDQk4IPmYFsJwegnBrFXYArbV6QD4xFa2usFAs
-	 fKrrkhXmacWg3q+ADmFbsZ86c5lOXcB/YWseuyKyJgSlkHQ17TdJNUVEJphQnUdpJkzSc
-	 KX9vgiFuat+x0sEkxXoj9R4bAL2/4VsxIMfOifxUosg1Lcw5WcAH/LR0486quCoBOYroZ
-	 BtT35itCik+JMJNGne6ugq6BpfCiSYda68bnIkAB62Je/W/k4cvA4aMt57/ojKH1RPmWE
-	 SfpsrPG0WSfXg1f1abWf3oOfgJWhaZWbdW6FlqPqrrxOLDBIVqLsVlzd90ZGO7TCw/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwfS2jUg;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798426546;
+	b=0qDVDCYtawJ9wfsSt2f7NMv3nOfMYE4BM2vmvwELXaI2jpQ6C4Hem0jQI1Mpp39qgH66
+	 1/tp/Gsuxxb8pEhs7PePpSrUoRt31tdT/7eAc6f3Z03VzaoYAiKLSUOQ6jUOut9mdpJ1E
+	 IaSmiYR1LhrzN89ZUoyAyVwfcv+U2YzgSqJXRNjB9SJbA0rATupDycpc59JHIN/MH7wtX
+	 Z8UjquAqSiKiY2ecSulcTyINsDp5agxJvHZ7ZZ8lOlOETk8uyhlRIOobj29s3BcHZuo6I
+	 GNWw8CosTqWRP2lMbyHCAzkTg+yMYj3oT9gFmilKBj+VfPgOpSlWeHlX6J/o6U5RMxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426546;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5ix1rYswSUKEgEupVx/I1n3Wynr0IMJKAjDGTC5v6lY=;
+	b=noLHKfAXuSCJQdAL0h+EHbCJuV9/BbL0PIyhesp7pud6ynZxSiILJBXHeNX6ILLCPW4t
+	 XNe6A5LOrOmxc/C3iv107dClW+hV9+jDfxq0wsBxpdet0lcYF8XmepdlpV5I6x4sK5A9N
+	 zWjn6gyB8uk84VZ0Rmrz1IY6XrkTM2wjYmlaoxVO67CwpmH8MV152Gf6XPOboAPtLPJeo
+	 W7oH354aDSjiBqg3N2LfbM/wtFZvlFCJfFD/21OiBvsASeyAqmpqu4hoqNkr+U6kgx1PK
+	 yggLYRUDNo8bsZC/QfxMMmH2Qyx42vFTD5lWJebuEitwpISYJERNDsNjQt0oWnVMwsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZcGrnINo;
+	arc=none smtp.remote-ip=95.215.58.139
+Received: from out-139.mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D6F606A31F;
-	Sun, 27 Dec 2026 06:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C7606A31F
+	for <linux-modules@vger.kernel.org>; Mon, 28 Dec 2026 02:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwfS2jUg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798354071;
-	b=N91NJ8hF05qJsUHGVixmAqdItCChxTOKumUmRUmwp4ueT5+mFVJH3QX0pVO02H7mW1JA
-	 mfnzNInUDi0ao7EpCgXC5lPWyngSyvPZHdVCYNpAwiRwv/BC0t1aIS+L+q246CSggh7Mz
-	 jmFjxLYeI8UKFfrjkAxxwZN3/VfTBlzKZnHQ/M7RBF0erNPU/dtSN9T9StS3MU3szvkcH
-	 lhF4JnpXvKXdn4Q+vozXXdBc7STy7RZ4y0AG861TR2sTHPYnvbHhfIXwtRuDM6dxV6R36
-	 68nQ+qRc84vRcQ21O5UYpXfc8r8mBqy53LgVPs1pexPBG9JINc29SQn3wTrxUrB40gA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798354071;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
-	b=LHkXm/4rbewmE7l+f7dcroTliuZLECwdY2w9UVPVwS1hteCHUsIfaVshErgQSLuryoQ3
-	 HgMCrBSS9BerBd1IRLJkTBHLg8fuBnYfb0fReVAjJe6PHaBLMjmkGDA+cS6i9lTwtrdbK
-	 aRNFqoYSNx60iTqWWhGImjLndqTMDtX8P3X4TkU/qkL/MRlHXr8DN9RZpbQM0xAbQyPRS
-	 1SMEOrMxHg2RpX1aEH0EJx6lKP7BmYoU/3P0lF7FvIaBTN+TTbyirD0JSo86ag1so3CTD
-	 lylrjpo6uWENFkOMQp+rmsFr5NCrEcsSt7imiFT7HZUYZnYEGJyBUoekU3InJ1G36bw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D66101F000DA;
-	Sun, 27 Dec 2026 06:47:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798354071;
-	bh=s8ktd7fNEm53PrWDpvgf9/dOWfNiiyR8oBHvPjCK8sk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TwfS2jUg1aTvInIXwe1kWo+1gq74Ap26wUJOb/MM35UjwerfjyS+MrCzwsxw6hIau
-	 jEZIMg/PjyIKV/S0zmOyo7tHc9KL/L114cKth4T6f8fioDAhZx1aAU5nIgpluMKUoF
-	 wvv4HoTMqmr0iAiH82e2PaNq4ewZW7fGkLnZf5I+9k05TpGfuA8Knvxhzl09gehhJm
-	 TpeHtnCWyOpECuud04jHX7HKEpYhAsDT7f8koktPksVHMwS/tfZcUUg4soqIvBKeFx
-	 IfLq618V0JWJeS0O0j0jzb2AZzdBZsl3iLvLORRXtcYRHzQaBic+8kQQ3pxh38HYCg
-	 8g+X4zzSr6GAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6462C57FD7;
-	Sun, 27 Dec 2026 06:47:50 +0000 (UTC)
-From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 00:47:49 -0600
-Subject: [PATCH RFC v2 1/2] scripts/sorttable: Generate symbol hints for
- module ftrace call sites
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZcGrnINo
+X-Envelope-To: linux-modules@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7mWL7r7dcXLQnJtJv5Un5xyjtpIMeVT104EEaJe6KlE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798426542; v=1; x=1799031342;
+ b=ZcGrnINoe1tncd/iizL1HPZomNumVOpvvjxdZ/Np/3VKj2tDL2dRQHJJzXG8GanJ9O2RS0TK
+ lZ4mSzA7w0G8apYK9BTtptkuTzED11MG1gzQMnkr3CQDJYA+X9AATa7BR3jvP18SCtOFyS1Of9V
+ NGeE8LMCpHQTcwH0/c3lszSw=
+X-Envelope-To: linux-modules@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id efeff3d95529ebe8;
+	Mon, 28 Dec 2026 02:55:37 +0000
+X-Mizu-Trace-ID: efeff3d95529ebe8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a96ea3cd-1d73-4da0-8fb3-d3c34059638f@linux.dev>
+Date: Mon, 28 Dec 2026 10:55:33 +0800
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -83,251 +58,122 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-ftrace-mod-weak-rfc2-v2-1-07fc86074f69@gmail.com>
-References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
-In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Luis Chamberlain <mcgrof@kernel.org>, 
- Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org, 
- Lawrence Lin <deduce@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798354069; l=7245;
- i=deduce@gmail.com; s=default; h=from:subject:message-id;
- bh=5PvsO2dT8YlrOKLBGiy5eZGi2j7zelXE3KJGtVu8rkc=;
- b=vPzFjX1ptaGztFWGjb+fP7t+5sdRrZdtobpAtEMarXYyHcwO1J0yVZEZlRZB2ley+SjhKQa4P
- FXZsyaf7riwDgG8/B6wiDdfYC/5To1gaHTwtW6eMYKUeXUvbpCrxyBp
-X-Developer-Key: i=deduce@gmail.com; a=ed25519;
- pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
-X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
- auth_id=1106
-X-Original-From: Lawrence Lin <deduce@gmail.com>
-Reply-To: deduce@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] module: load codetags before parsing parameters
+To: desmitry@gmail.com
+Cc: Kent Overstreet <kent.overstreet@linux.dev>, linux-mm@kvack.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
+ Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
+ Daniel Gomez <da.gomez@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+References: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Lawrence Lin <deduce@gmail.com>
-
-The module ftrace validator sorts a copy of the loaded symbol addresses
-before it can validate individual records. At module build time the
-symbol table already identifies most call sites directly.
-
-Add an x86-64 prototype mode to sorttable which emits an STT_FUNC ordinal
-for each __mcount_loc entry. A zero ordinal requests full validation.
-Store the table in a non-allocated .ftrace_sites section after final
-module linking. The section does not require relocations.
-
-Count only function symbols so removing debug, file and section symbols
-does not invalidate the hints. Removing local function symbols can still
-change the ordinals, so a consumer must check each hint against the
-loaded symbol address before using it.
-
-Keep the feature optional. Other architectures and module formats
-continue using the existing validation.
-
-This RFC prototype was developed with OpenAI Codex assistance. The
-assistant generated the implementation and local verification scripts.
-
-Link: https://lore.kernel.org/all/20261215155952.40471032@gandalf.local.home/
-Signed-off-by: Lawrence Lin <deduce@gmail.com>
----
- kernel/trace/Kconfig      |  10 ++++
- scripts/Makefile.modfinal |   9 ++++
- scripts/sorttable.c       | 126 ++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 145 insertions(+)
-
-diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
-index a940dbe551b3..b0b62147bb2e 100644
---- a/kernel/trace/Kconfig
-+++ b/kernel/trace/Kconfig
-@@ -134,6 +134,16 @@ config BUILDTIME_MCOUNT_SORT
-        help
-          Sort the mcount_loc section at build time.
- 
-+config FTRACE_MODULE_HINTS
-+	bool "Generate symbol hints for module ftrace call sites"
-+	depends on X86_64 && HAVE_FENTRY && MODULES && KALLSYMS
-+	depends on BUILDTIME_MCOUNT_SORT && BUILDTIME_TABLE_SORT
-+	help
-+	  Add four bytes per ftrace call site to the module file. These
-+	  hints let ftrace validate most records without sorting the
-+	  module symbol table at load time. They are discarded after load.
-+	  Modules without usable hints still use normal symbol lookup.
-+
- config TRACER_MAX_TRACE
- 	bool
- 	select TRACER_SNAPSHOT
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce7..9d0df3d4a740 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -116,6 +116,15 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
- 	rm -f $@.lineinfo_pre $@.lineinfo.o
- endif
- 
-+ifdef CONFIG_FTRACE_MODULE_HINTS
-+ftrace_sorttable := $(objtree)/scripts/sorttable
-+$(modules:%.o=%.ko): $(ftrace_sorttable)
-+cmd_ld_ko_o += ; $(ftrace_sorttable) -m $@ > $@.hints;		\
-+	if test -s $@.hints; then					\
-+		$(OBJCOPY) --add-section .ftrace_sites=$@.hints $@;	\
-+	fi; rm -f $@.hints
-+endif
-+
- # Re-generate module BTFs if either module's .ko or vmlinux changed
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
- 	+$(call if_changed,ld_ko_o)
-diff --git a/scripts/sorttable.c b/scripts/sorttable.c
-index 88e49a5c4251..dbb86fdc5b36 100644
---- a/scripts/sorttable.c
-+++ b/scripts/sorttable.c
-@@ -979,6 +979,128 @@ static int do_file(char const *const fname, void *addr)
- 	return do_sort(ehdr, fname, custom_sort);
- }
- 
-+#ifdef MCOUNT_SORT_ENABLED
-+/*
-+ * For ET_REL, addresses are only comparable within one section. Record
-+ * the ordinal of a nearby function in the input symbol table for each
-+ * call site. Counting just STT_FUNC makes the hints survive strip -g,
-+ * which removes file and section symbols. Zero requests a full lookup.
-+ */
-+struct mod_func {
-+	uint64_t offset;
-+	uint32_t section;
-+	uint32_t ordinal;
-+};
-+
-+static int cmp_mod_func(const void *a, const void *b)
-+{
-+	const struct mod_func *x = a, *y = b;
-+
-+	if (x->section != y->section)
-+		return x->section < y->section ? -1 : 1;
-+	return (x->offset > y->offset) - (x->offset < y->offset);
-+}
-+
-+static uint32_t mod_func_hint(struct mod_func *funcs, size_t nr,
-+			      uint32_t section, uint64_t offset)
-+{
-+	struct mod_func key = { .section = section, .offset = offset };
-+	size_t lo = 0, hi = nr;
-+
-+	while (lo < hi) {
-+		size_t mid = lo + (hi - lo) / 2;
-+
-+		if (cmp_mod_func(&funcs[mid], &key) <= 0)
-+			lo = mid + 1;
-+		else
-+			hi = mid;
-+	}
-+
-+	/* x86-64 can put ENDBR64 between the symbol and the call. */
-+	if (!lo || funcs[lo - 1].section != section ||
-+	    offset - funcs[lo - 1].offset > 4)
-+		return 0;
-+	return funcs[lo - 1].ordinal;
-+}
-+
-+static int module_hints(const char *path)
-+{
-+	Elf_Shdr *sites = NULL, *relocs = NULL;
-+	struct mod_func *funcs = NULL;
-+	uint32_t *hints = NULL;
-+	size_t i, nr = 0, count;
-+	struct elf_file elf;
-+	int ret = -1;
-+
-+	if (elf_open_ro(path, 1 << ET_REL, &elf))
-+		return -1;
-+	if (elf_map_machine(elf.base) != EM_X86_64 ||
-+	    elf_map_long_size(elf.base) != 8)
-+		goto out;
-+
-+	for (i = 1; i < elf.shnum; i++) {
-+		Elf_Shdr *sh = elf_section(&elf, i);
-+
-+		if (!strcmp(elf_section_name(&elf, sh), "__mcount_loc"))
-+			sites = sh;
-+		if (shdr_type(sh) == SHT_RELA &&
-+		    !strcmp(elf_section_name(&elf, sh), ".rela__mcount_loc"))
-+			relocs = sh;
-+	}
-+
-+	if (!sites || !relocs) {
-+		ret = 0;
-+		goto out;
-+	}
-+
-+	count = shdr_size(sites) / sizeof(uint64_t);
-+	funcs = calloc(elf.nr_syms, sizeof(*funcs));
-+	hints = calloc(count, sizeof(*hints));
-+	if (!funcs || !hints)
-+		goto out;
-+
-+	for (i = 1; i < elf.nr_syms; i++) {
-+		Elf_Sym *sym = elf_symbol(&elf, i);
-+
-+		if (sym_type(sym) != STT_FUNC)
-+			continue;
-+		funcs[nr].section = sym_shndx(sym);
-+		funcs[nr].offset = sym_value(sym);
-+		funcs[nr].ordinal = nr + 1;
-+		nr++;
-+	}
-+	qsort(funcs, nr, sizeof(*funcs), cmp_mod_func);
-+
-+	for (i = 0; i < shdr_size(relocs) / sizeof(Elf64_Rela); i++) {
-+		Elf_Rela *r = elf.base + shdr_offset(relocs) + i * sizeof(Elf64_Rela);
-+		size_t slot = rela_offset(r) / sizeof(uint64_t);
-+		size_t index = ELF64_R_SYM(rela_info(r));
-+		Elf_Sym *sym;
-+		uint32_t hint;
-+
-+		if (slot >= count || index >= elf.nr_syms)
-+			goto out;
-+		if (ELF64_R_TYPE(rela_info(r)) != R_X86_64_64)
-+			continue;
-+		sym = elf_symbol(&elf, index);
-+		if (!sym_shndx(sym) || sym_shndx(sym) >= SHN_LORESERVE)
-+			continue;
-+		hint = mod_func_hint(funcs, nr, sym_shndx(sym),
-+				     sym_value(sym) + rela_addend(r));
-+		elf_parser.w(hint, &hints[slot]);
-+	}
-+	if (fwrite(hints, sizeof(*hints), count, stdout) == count && !fflush(stdout))
-+		ret = 0;
-+out:
-+	if (ret)
-+		fprintf(stderr, "%s: cannot generate module ftrace hints\n", path);
-+	free(funcs);
-+	free(hints);
-+	elf_close(&elf);
-+	return ret;
-+}
-+#endif
-+
- int main(int argc, char *argv[])
- {
- 	int i, n_error = 0;  /* gcc-4.3.0 false positive complaint */
-@@ -986,6 +1108,10 @@ int main(int argc, char *argv[])
- 	void *addr = NULL;
- 	int c;
- 
-+#ifdef MCOUNT_SORT_ENABLED
-+	if (argc == 3 && !strcmp(argv[1], "-m"))
-+		return !!module_hints(argv[2]);
-+#endif
- 	while ((c = getopt(argc, argv, "s:")) >= 0) {
- 		switch (c) {
- 		case 's':
-
--- 
-2.56.0
 
 
+On 2026/12/27 13:59, Dmitry Bakhmatov via B4 Relay wrote:
+> From: Dmitry Bakhmatov <desmitry@gmail.com>
+> 
+> The callback of a module parameter may allocate memory. With memory
+> allocation profiling enabled, the allocation is accounted to a tag of the
+> module, but load_module() calls parse_args() before codetag_load_module()
+> allocates the per-CPU counters of the tags. The kernel then writes through
+> a NULL per-CPU pointer:
+> 
+>   BUG: unable to handle page fault for address: ffff88809db24008
+>   RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
+>   Call Trace:
+>    __kmalloc_noprof+0x17c/0x190
+>    quirks_param_set+0xd7/0x340 [nvme]
+>    parse_args+0x12c/0x260
+>    load_module+0x168a/0x1890
+> 
+> This one is nvme.quirks= with nvme built as a module. When it happens in
+> the initramfs, the machine doesn't find its root disk.
+> 
+> Load the codetags right before parse_args(). Unload them when one of the
+> steps that follow fails; that wasn't needed as long as
+> codetag_load_module() came last.
+> 
+> Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
+
+> ---
+> Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
+> module with a parameter that allocates. Loading, a bad second parameter,
+> a failing init function, loading again and unloading all work now.
+> 
+> A callback that frees its memory in .free is still reported as "has N
+> allocated at module unload", because free_module() unloads the codetags
+> before it calls module_destroy_params(). The same happens today when such a
+> parameter is written through sysfs, so I left that alone.
+> 
+> Found when a laptop didn't boot with nvme.quirks=. Investigated and written
+> with the help of Claude Code (Opus 5.6 Max).
+> ---
+>  kernel/module/main.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 3fda27a55a..367f4a75fd 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  	if (err)
+>  		goto bug_cleanup;
+>  
+> +	/* Parsing args may allocate memory in the module, so do this first. */
+> +	err = codetag_load_module(mod);
+> +	if (err)
+> +		goto coming_cleanup;
+> +
+>  	mod->async_probe_requested = async_probe;
+>  
+>  	/* Module is ready to execute: parsing args may do that. */
+> @@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  			goto sysfs_cleanup;
+>  	}
+>  
+> -	err = codetag_load_module(mod);
+> -	if (err)
+> -		goto livepatch_cleanup;
+> -
+>  	/* Get rid of temporary copy. */
+>  	free_copy(info, flags);
+>  
+> @@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  
+>  	return do_init_module(mod);
+>  
+> - livepatch_cleanup:
+> -	if (is_livepatch_module(mod))
+> -		free_module_elf(mod);
+>   sysfs_cleanup:
+>  	mod_sysfs_teardown(mod);
+>   coming_cleanup:
+>  	mod->state = MODULE_STATE_GOING;
+>  	module_destroy_params(mod->kp, mod->num_kp);
+> +	codetag_unload_module(mod);
+>  	blocking_notifier_call_chain(&module_notify_list,
+>  				     MODULE_STATE_GOING, mod);
+>  	klp_module_going(mod);
+> 
+> ---
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> change-id: 20261227-module-codetag-params-4a629572dccb
+> 
+> Best regards,
+> --  
+> Dmitry Bakhmatov <desmitry@gmail.com>
+> 
+> 
