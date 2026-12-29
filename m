@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798531295;
-	b=BzQPmH4akRGZ0NCAGykixhkqO6e13w3y67GEw+4+jmyQ/qNRVwwlY4QPQmpHHvlFoghX
-	 YoskBA9lRSz5ntZ+cZntcQN7rd85WCj/DOyacT3i1ufEcITJVOlvdJgeR4ymVN+a2wi52
-	 KpgniFepWEC7mOwmzZZB7u85TtsJa2lAHK8KFlpyYv2s7qbFiACxT8Kv4tCmIiQ/r8NtV
-	 IuUKZ+a0z0NZX6eJlI1OXx2wjVaf+WwdygrL/SYoyWk5sLZY4VAC/9nByU1Y3WEmJGZJc
-	 EayrNJC1DKzVrWUzlMBFPUAETKiePfMOOmKl67nsFdqzicsgsjycA3Xj9o4HsOcD6mQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531295;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798547915;
+	b=PrQocA9KHQJhJGoI0t3hDxDRdwMTU80puvlkHmiv8+MlRF5J11QIV0kTnEya/qfLf9YE
+	 +73qcUgSwtFVhv3bvJtEZwfjFeLfeo/Enczf5zi+ZwxxuJMrNLnxbpIcU/6fyBfkMqdi+
+	 qQ1bo2x4v5N9+RiUQgFBzqVjEFMWTyFoLj0L6JKCADfRrs77wWqBO7n4kzFXfpAVIyiA2
+	 EnVTJz+zGb9a0UrxwH7w5aqJRAx5HeqHt3lNx337DM7Ct8+ZbT7gTKMAz+UH5xKiYOGOR
+	 IEDtbk84oetgYA1rCgKfP3C3s+8WA88Ziy5zJrT5DL5GwVksBVxgW+Uu4V9DMBtdMMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547915;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-	b=QJUFbTJGmVdkDLY0MEi04m5ZH/NB+x/B6i7+RTPYCPl8+W+fn8X7f1DtL5jH03sVwDrH
-	 TTansn0JckOmdQSyn08DpmMK+Pe5Ufklexz+BB2ITVYd+AfKX3tGAwEEYUZVu/WGyz6Kv
-	 Qt3Z1E4AsKl2pMqtlgjwO4JhPXSZf1Fws5bFwilfPjJoM907lqj7ErDiOB/0Q0oWSpPGU
-	 y6x40Z1m008QjxfIQcFHEoGyvQXzRTy+FZjnvZ7Y4i8dYo13RnqF/+A2v/0hoPW1n8W5G
-	 93Rt1DYdHHoMuslGFDxneY2o0djNFb7iyCSIxLSKOw0fEsiedR1iziFTT/izcOzfzNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pB/kI0R3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bG8lYBAq22hNsK3RaIHJzfxpqnXU5em+KG/1FXTrI40=;
+	b=Kmmr5bOVqaPDji7ME7GPhymcwHtu3Eo1rVSBc8j6eett8Tw8u1eVkVZGdyCRX2MWT/wc
+	 DMbEzKSpcykHKsEBxts904Wy3sVEYWtR9Ba84ICUdrsY2lM5kq+jrTwkUYkhtRTywD5bW
+	 oC+IRU/oj8m6Hur3breBNm2fofLjQZoAoM+OGffO37TE9j7YRzklGHgyLt7UpOsysKoSV
+	 t0rgM5TpMVH01YtvsY+UfFdT8SM6A0G1BCRazogLKqN6C5vbJhTzpINkMemMuZ2OfWfoF
+	 +bRpZ+6LlBs0/bfyfu8D2AZzoJcNZkjqaaO5t9nHnyjcMfH/iS6zQqlJ0as292+onCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aTpjBPss;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53548606A335
-	for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 08:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53548606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CD9606A330
+	for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 12:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pB/kI0R3
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-9a3962e0ca3so1215400241.2
-        for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 00:01:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798531294; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q84gULIVUluEzUp0l6/ah4P91G8RKUPbeLCSe/FUVcyv1YNT5mDsBXQMaFi+bCWtC7
-         A5gFWkiSccp6LYwG9XcwgoeF/CtM3LZnK69O8+Zpg3rcTy8yfyc5JBrXG9hl630aqo8v
-         HUask6JaGwQtUBqPy/gy9+BajLD416PGGeCF3qnDftkT80ChID5QvIwbi5TOl42ADmGu
-         zIjYLp0LxCQULS5MnE4SO4mza5WZLaQh8UAnEg76CM/7BTmDsrfNTSi67RjqSDnwbXPZ
-         Hdk+1on8eCIZ2ermxNVA7Am6olvBFBXqnsBuICKfU6dUDmyjguQgre5jY/hVJVCro3XU
-         dB3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        fh=C56EKDChnDVEk3epd8TgSup1hGIOuU/joYxcYxhHysU=;
-        b=Z4N6DG/Tmv2sapkatwEgnqIC7fHN410g4LqAhTRzb4v+yknZmBD6qpZzUKmVb29/SZ
-         G2+BPyPunFC7Drli+PfaLQcaS2R3Zlz8jNbpmy2hKGHP8Kg2qJvVEs2eMhXmKXp3TpE2
-         KPNnbm1d90EZfSFxSW/wvzxSS3PzLjFbqmI8shFWndYNtbtW7w9A9QjgketrmxAXtwCJ
-         sjrvrHHiIrgMOovfyyyJKM+gGWT/ihmh2QLxMiG9CWs/swEWfRDw5MbIjMZ43E6Ui+8N
-         fiaZ9mFU/w9XAB2GXERwKj3qVUAs/VvvG+7qi106CgGDmn+p5mhUGlSAFZOq+8dkLCQR
-         C1xA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aTpjBPss
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso51441825e9.0
+        for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 04:38:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798531294; x=1799136094; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        b=pB/kI0R3ks7KupS8xDbn04moV7OeVNrheSuY0XmCZ22plLxkpRhTJHVXEiLi3yVyxP
-         sdmmDHgoLQlcduYkxIXX4H/2qHyfuzhtlYaSzUx7D8PqkdPFZxu+4bw3DhLxfFrj/F5O
-         X+7ft+QaFVJMsh0vF6M1CpNOjNQMU5mYSJNwTcqDFLJK3x4AgsRjToo9a0x1hLpfYpAz
-         5/8DC//SeEKuMQwJ7i9BP2OeJ/P7TJzxdfjKOLYWcO3mJt2mD+5IOycoGfRk/V8H/bbX
-         7S+4yBrRvTHsqvvKIDUFCSYvTbKrxV2AXatjGxUCqUiWcF1caj2sk1gmE11mDgZTknty
-         K11A==
+        d=suse.com; s=google; t=1798547913; x=1799152713; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bG8lYBAq22hNsK3RaIHJzfxpqnXU5em+KG/1FXTrI40=;
+        b=aTpjBPssSEDrfWIdjUKcXejMEpyIDJk4mPDE9gDQaI8diOYbj/TGV139bpe3QH6k3K
+         0y3f1GCnh7HTpEUmQyRMZ1o+1r8ew77DoY7Fnq/+q5wQmFDroI4XyMRaUA2MfCd7OcqH
+         iSv2YA+9St6WUM4d3I6k2imAispY9+uOMMh5q/weqUPH+VVYyA+XzKeo7WCrYXX2Z2Qn
+         eSKdE/SlNdNtEZmEL2mA7LyWw6BhKmfzfNBf6yzdFBErikPWsAJTld4EgW9cunOjgApV
+         OEHltHKDS/jVF9DTm3dQe0to97nJ6goQADOBwZKq4rHfqxps8wSznsbBfFj28nDhtfMe
+         6M5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798531294; x=1799136094;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
-        b=lkploRga4TIGTHiY3WR4DKGkp8Q5hRtngqvMeShba0pmy+05tWYDo+clscR375UvH6
-         rjZR3N+7PcdXG2DRH1HN/qjzhmN1s7RRax8L+fMrcwHVL4sW1DlVpMd/nzUeBGjRAYJK
-         5zbntK06upbknK4f73a7gq3xeEATdICXpQkTb7mvC4LbQIK2E118+Vw6zZUiB0mDluZE
-         spgik+pCKgJnrmOf8GyyMq+mFjX5EZUMFh9saoY853If/+vFPWqj3iOfK+vhvhQ6O5FZ
-         qnfzCMQW8TwvGeSov5H887j/VpaBFc1fwnUo25ElOlXL9TlAWwBiBzXWBMHd8buVhx8A
-         pCOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGb1DzAeUbc2LGigtijFKskwmKHel0dg6eWrUQRvAdmUui6FVsAUBe+8d6VdOe3RMniS7VS8KcMKa5R2Is9@vger.kernel.org
-X-Gm-Message-State: AB4q+uGC7stuXnbbAbUIELRw8NqNnZsIQeMD7MwWCCKZMultHVJo3Vu6
-	OudnS9Tm/BUNhZBEnRqgcn4TbYrp9XQQ1WmN/NtBTgVBYwAxtHkAP3DbnsFScJf/VzIGyCKgwrI
-	S+VoQIg8Gjb82NKT5fHK9d/s6nNqN3fo=
-X-Gm-Gg: AZFdTZfk3pJgRcVbQZ9rqI0/RaDjDl1ob6PrvTeN0ND8aSjmD03R2YlYsT98vuyQHA7
-	NXWtyuCmQ4mDQBT//T0ajd4eR0ONFUYOhQKw1mBkUxkRt6NY1YoASRZUBrxs2bEwlP8z3ibPAw+
-	IeenE6bkAXU9HtQsHVqsCZSmzrVcXcQ+4b1RUX9vxN/Jj3sG5LYweWI97p9R5dYHnOni1n5QYTk
-	20yLX2jYN2yLkPDxG3uy5ohTf5yxJudxTk07gm649KjLRRJVDdiYWXfrV0j1q/BnRYTpo1JWYS5
-	8i28dtgzRhpJhi3UN9xHJssrIqfQpqsgeW0yQBALGxN2o0TkrGqeJYwBQjznP3/npdMFKumxQVA
-	ymVYjeYSAmiDMmtJaCp1pUHw1Ss8YJt97Mam/Ce+oSRB1nGzfBpzfKMfRr3fmUXdw/DhrmdxGlR
-	T/BEDryGwgNXx70x3IyJJyfsThNXgaqfT/1r1QKQgv8AtSwnkeGWFVELxawMS5DVoWjLcL5iMMH
-	tEeKJUcymH7cxnUot2lVYpIdg==
-X-Received: by 2002:a05:6102:5112:b0:7be:37d8:1567 with SMTP id
- ada2fe7eead31-7ddbffe557bmr5624591137.10.1798531294144; Tue, 29 Dec 2026
- 00:01:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 00:01:32 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 08:01:30 +0000
+        d=1e100.net; s=20260707; t=1798547913; x=1799152713;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bG8lYBAq22hNsK3RaIHJzfxpqnXU5em+KG/1FXTrI40=;
+        b=jfbk62UljzpUgJtspB6LZrEoruRJwGDS+ogPhgX/QSZLnzt4pYfw4nno+Aq4mNmBUX
+         ZRRFxVp8DOobovyInaIUzQe7MCKGhY//+raUdfJu28FUN+ZvHn6hFpw9WAPAWkqer6wv
+         GBajz328wwypTxZ8L9MuyaNF2hS6g/2hJtCBlzFA3LTMWNHgc9grQmBjBfu7taE7C0JZ
+         6k2BEwA8TqNllJXglTG4T6yb5j9HnQr2VdYyQ8DEztbppsXlRJID2wiCLB6EAvsrDHuZ
+         6/cEjZ8ONGPSngMigeT/Ltn6RqLK2+96Zo8wKzFshXpagANk1AFA6U9hVPCDg+jdSDG3
+         5b1w==
+X-Forwarded-Encrypted: i=1; AL+hErEiwmAlUW3Z6KuZq10l4S0dfkJQk2jSWEJLW4xvKTXvMy/II+MjUGmckAeJXFgb9Zu2BFqzBfchMw3Ffhio@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeyL7BF9FKA8mXz50wIOU4x5Zh7HwZF+FiBG1IlpqPH20Qy+k9
+	u+wACB2KgTI+9jYIyE4vScgQ9OkMGmEHPOH4HYPAHOX3ZWnfgq2i8bcdMnsP9pZid3Q=
+X-Gm-Gg: AZFdTZcFWSIYuLfmMUDA8pn6Mv2bdWuAuCtaO/9ioHoevW1nwTpjgzn3qqdUnxZPbvt
+	2p/TrSkjPbke0+BTkZyxLdt0cGor8QPCfdEtg609VbhpI3Phe86YSOQfEbXsvx3lO/7P19ISMTR
+	4q4kvGCXKeXuopUd1hMEaL5eWkgFmwBWRdcf0LEcinBziTMz8mJ76/gNcZR/vGBlmiwKYKA3/dI
+	JHv+4l/6hIYVSCjSb/C8teDR+3Tw779pE7VByWeJ+KkJr2xkU7rF0Hl+9+wAE4exhSLyRx/ZHW2
+	kYxwDXhaDHRyYpZeOnk2MHp7ANL3fC6ayFg3QN0ueNREtBCQJoQ+/E1jcP2rrWcW2j6A15NNSj8
+	5Xd0DKl1/sG+qJhHYnk5SSh4zh+/p/NrJPZiBZaZiy/K98L/b6SAkgj2gEeSWlfrqHnKGY4LEgJ
+	Uzhq6VhBNlPCGh1KtIyJEXsHeoWCcezNcOQ7RZv4kCfiU52vLhSV/ky7y8qa4G/2YlPv6tGcyaG
+	bOI3FhM1bWLqUZK1m1snTTYXWEJrkCgYae6c2RAWeuYP90X95HiDzy6oA9rQ2pgM3lkyVXK09bf
+	4XA7A5XDwt00JjdJkdEI69iek+E3erGxVhdKlAba3zbUdpugN8XXAQ0DOg==
+X-Received: by 2002:a05:600c:4e90:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bdcf8b5cbemr374589605e9.16.1798547913477;
+        Tue, 29 Dec 2026 04:38:33 -0800 (PST)
+Received: from localhost.localdomain ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm796920085e9.6.2026.12.29.04.38.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:38:33 -0800 (PST)
+From: Petr Pavlu <petr.pavlu@suse.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] params: Fix a module_kobject leak when lookup_or_create_module_kobject() fails
+Date: Tue, 29 Dec 2026 13:37:18 +0100
+Message-ID: <20261229123803.622158-1-petr.pavlu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -109,52 +99,47 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Tue, 29 Dec 2026 00:01:14 -0800
-In-Reply-To: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
-References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com> <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
-From: Peder Bergan <peder.bergan@gmail.com>
-Date: Tue, 29 Dec 2026 00:01:32 -0800
-X-Gm-Features: Aa3M54rZj2w7EjiViWnWnUYrTbrgPzzbcIPwe2doaSOuyObPzQJ7qyPcvQFHTtY
-Message-ID: <CAKHwh-HAbyM9TFbYS+nVp-Hj_8DrvTu1eac2S8h0WmMKjLhmbw@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
-To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>, 
-	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
-	rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Wedson Almeida Filho <wedsonaf@gmail.com>, Giuliano Procida <gprocida@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Petr,
+If lookup_or_create_module_kobject() fails to create a standalone
+module_kobject for a built-in module, it calls kobject_put() to release the
+allocated object, which eventually invokes module_kobj_release(). However,
+module_kobj_release() assumes that the object is embedded in a module
+struct. It only signals the module loader waiting in mod_kobject_put() that
+the module can now be freed. For a standalone module_kobject, the function
+does nothing and the object is leaked.
 
-On Tue, Dec 22, 2026 at 11:13:58AM +0100, Petr Pavlu wrote:
-> Is that of practical concern? If so, should the logic also somehow
-> distinguish C and Rust objects in mixed-source modules?
+Fix this by freeing the module_kobject in module_kobj_release() when it is
+a standalone object belonging to a built-in module.
 
-I couldn't find any in-tree C modules calling these helpers. In my
-v3 test, modpost rejected a C-only module for missing the RUST_HELPERS
-import. Linking in two Rust functions that just returned zero was
-enough to get the automatic import. Both helper calls still came from C.
+Fixes: 74c5b597e9c2 ("modules: better error messages when modules fail to load due to a sysfs problem.")
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+---
+ kernel/params.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I don't think it's worth tracking individual callers. Matching on the
-namespace alone would also lose the diagnostic for C-only modules.
+diff --git a/kernel/params.c b/kernel/params.c
+index 8b25133fed24..49d825278252 100644
+--- a/kernel/params.c
++++ b/kernel/params.c
+@@ -932,8 +932,15 @@ static void module_kobj_release(struct kobject *kobj)
+ {
+ 	struct module_kobject *mk = to_module_kobject(kobj);
+ 
++	/*
++	 * Loadable modules embed the module_kobject in struct module, so signal
++	 * mod_kobject_put() that the module can now be freed. Built-in modules
++	 * allocate it separately, so free it directly.
++	 */
+ 	if (mk->kobj_completion)
+ 		complete(mk->kobj_completion);
++	else
++		kfree(mk);
+ }
+ 
+ const struct kobj_type module_ktype = {
 
-For v4 I'd drop the marker and the modpost changes, and use v2's
-imports on top of Giuliano's assembly conversion. With out-of-line
-helpers, module! would supply the import for loadable Rust modules.
-The only manual import I needed was in kasan_test, where the C file
-provides the module metadata.
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.56.1
 
-Miguel, Petr, would that work for you?
-
-Thanks,
-Peder
