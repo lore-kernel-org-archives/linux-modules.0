@@ -1,62 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440483;
-	b=w4tBFyHVg252kJpPjbk007mXqwrRRp2kR5di/Q6gtXgzISfAeoRuNNwFAbjvfK2OVnIX
-	 +oS9ZBsT5cftH1j3EGeCBUgpvLS5UHdTyzZU6Rc0Z9EC1dHGOZRhOB2IWpmgsxHpIhcfD
-	 8//bQvQr5DwBe8oRDPpo1s1nFH2oA2rNhyEGudQEDWVDZdLQgJZSiCLA4dyHlx7rYp/1S
-	 XoPf06ARguyh59zEIF9wGpPzE/Yj46L44doG8RhNfCDA2LYzWrktJajKHMYPwLfO1IUT1
-	 SBNZWlC1FFBtAdU3lBFqMBQ/FXntFhbonXxKLx5AEjVzf1V60sIyGLvCOBKLGSxNp+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440483;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8F5h9EEuun2raW70nmhj33rMHCAYiE6XKH3jEG2DW/k=;
-	b=nZr7Q5aUMnMJcw7I5FjTGDkrPPgXmE+T11LitseFEgm+vPxLpwmogVUnHr799NEZAYOl
-	 GYQVjg5XTbaeROFryMnVeiCDUK1UW+OjaDcp/mOmwzIsbaH5JsODm3Phz5FQ/rcwar36V
-	 1U5ZOejP3KDh3uWBtFpmB5+02yq7rKUtQab3NhN0XyoGoz/PWd3ln7q/9w+7iZbX6zRyr
-	 8nauPqsBsBSVHc4Ie3HX8nARC93cIo7OaMJPZu7Cc7RBocUHDJmazO4fTZ+nS1YRh5tlK
-	 rDk+e3AUcOcOt/1dv2ZkPpuYFKh4iIN7QLsfafJeb4L0Uq3PyHdBJiwPItnV2mvsfSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj66MV0o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798531295;
+	b=BzQPmH4akRGZ0NCAGykixhkqO6e13w3y67GEw+4+jmyQ/qNRVwwlY4QPQmpHHvlFoghX
+	 YoskBA9lRSz5ntZ+cZntcQN7rd85WCj/DOyacT3i1ufEcITJVOlvdJgeR4ymVN+a2wi52
+	 KpgniFepWEC7mOwmzZZB7u85TtsJa2lAHK8KFlpyYv2s7qbFiACxT8Kv4tCmIiQ/r8NtV
+	 IuUKZ+a0z0NZX6eJlI1OXx2wjVaf+WwdygrL/SYoyWk5sLZY4VAC/9nByU1Y3WEmJGZJc
+	 EayrNJC1DKzVrWUzlMBFPUAETKiePfMOOmKl67nsFdqzicsgsjycA3Xj9o4HsOcD6mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531295;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
+	b=QJUFbTJGmVdkDLY0MEi04m5ZH/NB+x/B6i7+RTPYCPl8+W+fn8X7f1DtL5jH03sVwDrH
+	 TTansn0JckOmdQSyn08DpmMK+Pe5Ufklexz+BB2ITVYd+AfKX3tGAwEEYUZVu/WGyz6Kv
+	 Qt3Z1E4AsKl2pMqtlgjwO4JhPXSZf1Fws5bFwilfPjJoM907lqj7ErDiOB/0Q0oWSpPGU
+	 y6x40Z1m008QjxfIQcFHEoGyvQXzRTy+FZjnvZ7Y4i8dYo13RnqF/+A2v/0hoPW1n8W5G
+	 93Rt1DYdHHoMuslGFDxneY2o0djNFb7iyCSIxLSKOw0fEsiedR1iziFTT/izcOzfzNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pB/kI0R3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD1D606A31F;
-	Mon, 28 Dec 2026 06:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53548606A335
+	for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 08:01:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53548606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj66MV0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D14E1F000DB;
-	Mon, 28 Dec 2026 06:48:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798440482;
-	bh=8F5h9EEuun2raW70nmhj33rMHCAYiE6XKH3jEG2DW/k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vj66MV0o63uFfnedWsx6XwRNu1wEF/KjV7xwlnMuFvLTgdppS4gPTdIhBPpJlB6iX
-	 OVwOB6C4IM65pPsFJJ7SdZYqt5X27dJZrjI7G5aibqT3kQ7+1rNwwxQeAWU6YqXT+t
-	 pVsuzrLxNEH9yGM+YWvs0YpscX8BplDu/0rKFtuonPY44cdllceAcDM4EuUA8MWmmY
-	 LrYMq3xbuc3b6aHtiyYjFW04BPZgFTZEMs8rKJ213Mc6Ish/JxOVLy+q3iZ6Q3Xggu
-	 uUqzeoINB331dSblZEtB59GaQQBKrejQgCD8XPDX7Ul7rRwiHU6ouug6mPqTotZHYy
-	 x6O28bxRpH8WA==
-Message-ID: <sashiko-outbox-290073@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 2/2] ftrace: Validate module records using
- checked build-time symbol hints
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lawrence Lin" <deduce@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Nathan
- Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr
- Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
-In-Reply-To: <20261227-ftrace-mod-weak-rfc2-v2-2-07fc86074f69@gmail.com>
-References: <20261227-ftrace-mod-weak-rfc2-v2-0-07fc86074f69@gmail.com>
- <20261227-ftrace-mod-weak-rfc2-v2-2-07fc86074f69@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pB/kI0R3
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-9a3962e0ca3so1215400241.2
+        for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 00:01:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798531294; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q84gULIVUluEzUp0l6/ah4P91G8RKUPbeLCSe/FUVcyv1YNT5mDsBXQMaFi+bCWtC7
+         A5gFWkiSccp6LYwG9XcwgoeF/CtM3LZnK69O8+Zpg3rcTy8yfyc5JBrXG9hl630aqo8v
+         HUask6JaGwQtUBqPy/gy9+BajLD416PGGeCF3qnDftkT80ChID5QvIwbi5TOl42ADmGu
+         zIjYLp0LxCQULS5MnE4SO4mza5WZLaQh8UAnEg76CM/7BTmDsrfNTSi67RjqSDnwbXPZ
+         Hdk+1on8eCIZ2ermxNVA7Am6olvBFBXqnsBuICKfU6dUDmyjguQgre5jY/hVJVCro3XU
+         dB3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
+        fh=C56EKDChnDVEk3epd8TgSup1hGIOuU/joYxcYxhHysU=;
+        b=Z4N6DG/Tmv2sapkatwEgnqIC7fHN410g4LqAhTRzb4v+yknZmBD6qpZzUKmVb29/SZ
+         G2+BPyPunFC7Drli+PfaLQcaS2R3Zlz8jNbpmy2hKGHP8Kg2qJvVEs2eMhXmKXp3TpE2
+         KPNnbm1d90EZfSFxSW/wvzxSS3PzLjFbqmI8shFWndYNtbtW7w9A9QjgketrmxAXtwCJ
+         sjrvrHHiIrgMOovfyyyJKM+gGWT/ihmh2QLxMiG9CWs/swEWfRDw5MbIjMZ43E6Ui+8N
+         fiaZ9mFU/w9XAB2GXERwKj3qVUAs/VvvG+7qi106CgGDmn+p5mhUGlSAFZOq+8dkLCQR
+         C1xA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798531294; x=1799136094; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
+        b=pB/kI0R3ks7KupS8xDbn04moV7OeVNrheSuY0XmCZ22plLxkpRhTJHVXEiLi3yVyxP
+         sdmmDHgoLQlcduYkxIXX4H/2qHyfuzhtlYaSzUx7D8PqkdPFZxu+4bw3DhLxfFrj/F5O
+         X+7ft+QaFVJMsh0vF6M1CpNOjNQMU5mYSJNwTcqDFLJK3x4AgsRjToo9a0x1hLpfYpAz
+         5/8DC//SeEKuMQwJ7i9BP2OeJ/P7TJzxdfjKOLYWcO3mJt2mD+5IOycoGfRk/V8H/bbX
+         7S+4yBrRvTHsqvvKIDUFCSYvTbKrxV2AXatjGxUCqUiWcF1caj2sk1gmE11mDgZTknty
+         K11A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798531294; x=1799136094;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Dc6Pz8GAYEUIp61BBTEjdwHqTFgFirVNXaWZjJ4ka54=;
+        b=lkploRga4TIGTHiY3WR4DKGkp8Q5hRtngqvMeShba0pmy+05tWYDo+clscR375UvH6
+         rjZR3N+7PcdXG2DRH1HN/qjzhmN1s7RRax8L+fMrcwHVL4sW1DlVpMd/nzUeBGjRAYJK
+         5zbntK06upbknK4f73a7gq3xeEATdICXpQkTb7mvC4LbQIK2E118+Vw6zZUiB0mDluZE
+         spgik+pCKgJnrmOf8GyyMq+mFjX5EZUMFh9saoY853If/+vFPWqj3iOfK+vhvhQ6O5FZ
+         qnfzCMQW8TwvGeSov5H887j/VpaBFc1fwnUo25ElOlXL9TlAWwBiBzXWBMHd8buVhx8A
+         pCOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGb1DzAeUbc2LGigtijFKskwmKHel0dg6eWrUQRvAdmUui6FVsAUBe+8d6VdOe3RMniS7VS8KcMKa5R2Is9@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC7stuXnbbAbUIELRw8NqNnZsIQeMD7MwWCCKZMultHVJo3Vu6
+	OudnS9Tm/BUNhZBEnRqgcn4TbYrp9XQQ1WmN/NtBTgVBYwAxtHkAP3DbnsFScJf/VzIGyCKgwrI
+	S+VoQIg8Gjb82NKT5fHK9d/s6nNqN3fo=
+X-Gm-Gg: AZFdTZfk3pJgRcVbQZ9rqI0/RaDjDl1ob6PrvTeN0ND8aSjmD03R2YlYsT98vuyQHA7
+	NXWtyuCmQ4mDQBT//T0ajd4eR0ONFUYOhQKw1mBkUxkRt6NY1YoASRZUBrxs2bEwlP8z3ibPAw+
+	IeenE6bkAXU9HtQsHVqsCZSmzrVcXcQ+4b1RUX9vxN/Jj3sG5LYweWI97p9R5dYHnOni1n5QYTk
+	20yLX2jYN2yLkPDxG3uy5ohTf5yxJudxTk07gm649KjLRRJVDdiYWXfrV0j1q/BnRYTpo1JWYS5
+	8i28dtgzRhpJhi3UN9xHJssrIqfQpqsgeW0yQBALGxN2o0TkrGqeJYwBQjznP3/npdMFKumxQVA
+	ymVYjeYSAmiDMmtJaCp1pUHw1Ss8YJt97Mam/Ce+oSRB1nGzfBpzfKMfRr3fmUXdw/DhrmdxGlR
+	T/BEDryGwgNXx70x3IyJJyfsThNXgaqfT/1r1QKQgv8AtSwnkeGWFVELxawMS5DVoWjLcL5iMMH
+	tEeKJUcymH7cxnUot2lVYpIdg==
+X-Received: by 2002:a05:6102:5112:b0:7be:37d8:1567 with SMTP id
+ ada2fe7eead31-7ddbffe557bmr5624591137.10.1798531294144; Tue, 29 Dec 2026
+ 00:01:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 29 Dec 2026 00:01:32 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 29 Dec 2026 08:01:30 +0000
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -66,232 +109,52 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:48:00 +0000
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Tue, 29 Dec 2026 00:01:14 -0800
+In-Reply-To: <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
+References: <20261123-rust-helper-namespace-v3-1-b83e2923324b@gmail.com> <f87d7267-8bcd-409f-aba2-53ecbb8355df@suse.com>
+From: Peder Bergan <peder.bergan@gmail.com>
+Date: Tue, 29 Dec 2026 00:01:32 -0800
+X-Gm-Features: Aa3M54rZj2w7EjiViWnWnUYrTbrgPzzbcIPwe2doaSOuyObPzQJ7qyPcvQFHTtY
+Message-ID: <CAKHwh-HAbyM9TFbYS+nVp-Hj_8DrvTu1eac2S8h0WmMKjLhmbw@mail.gmail.com>
+Subject: Re: [PATCH v3] rust: put C helper exports in a dedicated namespace
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
+	rust-for-linux@vger.kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Wedson Almeida Filho <wedsonaf@gmail.com>, Giuliano Procida <gprocida@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ftrace: linear kallsyms scans under ftrace_lock and
-  text_mutex for suspects
-- [Low] ftrace: undocumented kfree() ownership for opaque
-  ftrace_module_init() return
-- [Low] ftrace: __free() mixed with goto and top-of-function NULL init
-- [Low] ftrace: redundant allocation and symtab scan on hint fallback
-  paths
-- [Low] ftrace: high cross-subsystem complexity vs filtering
-  ftrace_mod_syms_alloc()
---
+Hi Petr,
 
-commit 73d46036aa73a8514f5258b2476e2906fe719458
-Author: Lawrence Lin <deduce@gmail.com>
+On Tue, Dec 22, 2026 at 11:13:58AM +0100, Petr Pavlu wrote:
+> Is that of practical concern? If so, should the logic also somehow
+> distinguish C and Rust objects in mixed-source modules?
 
-ftrace: Validate module records using checked build-time symbol hints
+I couldn't find any in-tree C modules calling these helpers. In my
+v3 test, modpost rejected a C-only module for missing the RUST_HELPERS
+import. Linking in two Rust functions that just returned zero was
+enough to get the automatic import. Both helper calls still came from C.
 
-This commit validates build-time .ftrace_sites symbol hints during module
-init, records up to 32 zero-hint call sites as suspects, and skips building
-the sorted module symbol table in ftrace_module_enable() when all hints
-verify.
+I don't think it's worth tracking individual callers. Matching on the
+namespace alone would also lose the diagnostic for C-only modules.
 
-Link: https://lore.kernel.org/all/20261216103549.2be70931@gandalf.local.hom=
-e/
+For v4 I'd drop the marker and the modpost changes, and use v2's
+imports on top of Giuliano's assembly conversion. With out-of-line
+helpers, module! would supply the import for loadable Rust modules.
+The only manual import I needed was in kasan_test, where the C file
+provides the module metadata.
 
-> diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
-> index 0c3a27cb2b1fb..f3e5759c35055 100644
-> --- a/include/linux/ftrace.h
-> +++ b/include/linux/ftrace.h
+Miguel, Petr, would that work for you?
 
-[ ... ]
-
-> @@ -1061,13 +1062,19 @@ static inline int ftrace_modify_call(struct dyn_f=
-trace *rec, unsigned long old_a
->  #endif
-> =20
->  extern int skip_trace(unsigned long ip);
-> -extern void ftrace_module_init(struct module *mod);
-> -extern void ftrace_module_enable(struct module *mod);
-> +struct ftrace_mod_syms *
-> +ftrace_module_init(struct module *mod, const void *hints, size_t size);
-> +void ftrace_module_enable(struct module *mod, const struct ftrace_mod_sy=
-ms *suspects);
-
-[Severity: Low]
-Should ftrace_module_init() have a matching free helper or document the
-allocator contract for its opaque return value?
-
-struct ftrace_mod_syms is private to kernel/trace/ftrace.c, where
-ftrace_mod_syms_alloc() allocates it with kvmalloc() and frees it with
-kvfree(), while load_module() assumes kmalloc() and releases the pointer
-directly via __free(kfree).  Providing a dedicated free helper (or freeing
-suspects inside ftrace_module_enable()) avoids coupling callers to the
-internal allocator choice.
-
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 3fda27a55ab3b..ac84f0206a07b 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-
-[ ... ]
-
-> @@ -3496,6 +3497,9 @@ static int load_module(struct load_info *info, cons=
-t char __user *uargs,
->  		       int flags)
->  {
->  	struct module *mod;
-> +	struct ftrace_mod_syms *suspects __free(kfree) =3D NULL;
-
-[Severity: Low]
-Should suspects use load_module()'s existing goto unwinding instead of a
-top-of-function __free(kfree) =3D NULL declaration?
-
-Mixing __free() with goto cleanup goes against the cleanup API conventions,
-and scoping suspects to the entire function keeps it allocated through
-parse_args(), mod_sysfs_setup(), and do_init_module() after its last use in
-prepare_coming_module().  In ftrace_mod_check_hints(), suspects and funcs
-are also declared as __free(...) =3D NULL at the top of the function instead
-of being defined and initialized at their allocation sites.
-
-[ ... ]
-
-> @@ -3605,14 +3609,22 @@ static int load_module(struct load_info *info, co=
-nst char __user *uargs,
->  	init_build_id(mod, info);
-> =20
->  	/* Ftrace init must be called in the MODULE_STATE_UNFORMED state */
-> -	ftrace_module_init(mod);
-> +	if (IS_ENABLED(CONFIG_FTRACE_MODULE_HINTS)) {
-> +		Elf_Shdr *sh =3D &info->sechdrs[find_any_sec(info, ".ftrace_sites")];
-> +
-> +		if (sh->sh_type =3D=3D SHT_PROGBITS && !(sh->sh_flags & SHF_ALLOC)) {
-> +			hints =3D (const void *)sh->sh_addr;
-> +			hints_size =3D sh->sh_size;
-> +		}
-> +	}
-> +	suspects =3D ftrace_module_init(mod, hints, hints_size);
-
-[Severity: Low]
-Is this new .ftrace_sites section and cross-subsystem state worth the
-permanent maintenance cost over filtering ftrace_mod_syms_alloc()?
-
-Commit 976c208caaf2 ("ftrace: Speed up module enable by binary searching
-module symbols") already removed the quadratic stall, bringing amdgpu
-enable time down to about 11 ms.  Because non-x86_64 architectures,
---strip-unneeded modules, and modules with over 32 suspects still require
-the full fallback path, both mechanisms must be maintained permanently.
-Meanwhile, ftrace_mod_syms_alloc() currently collects and sorts all
-non-ignored symbols (including data, rodata, and bss) even though
-ftrace_mod_rec_is_valid() only matches MOD_TEXT and MOD_INIT_TEXT;
-filtering ftrace_mod_syms_alloc() to text symbols would speed up all
-architectures and stripped modules without new ELF metadata.
-
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index f0682d21c81af..1a45bf41eb753 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-
-[ ... ]
-
-> +static struct ftrace_mod_syms *
-> +ftrace_mod_check_hints(struct module *mod, const void *data, size_t size)
-> +{
-> +	const struct mod_kallsyms *ks =3D rcu_dereference_raw(mod->kallsyms);
-> +	struct ftrace_mod_syms *suspects __free(kfree) =3D NULL;
-> +	unsigned int *funcs __free(kvfree) =3D NULL;
-> +	unsigned int i, nr =3D 0;
-> +
-> +	if (!data || !ks || size !=3D mod->num_ftrace_callsites * sizeof(u32))
-> +		return NULL;
-> +
-> +	funcs =3D kvmalloc_array(ks->num_symtab, sizeof(*funcs), GFP_KERNEL);
-> +	if (!funcs)
-> +		return NULL;
-> +
-> +	for (i =3D 1; i < ks->num_symtab; i++)
-> +		if (ELF_ST_TYPE(ks->symtab[i].st_info) =3D=3D STT_FUNC)
-> +			funcs[nr++] =3D i;
-> +
-> +	suspects =3D kmalloc(struct_size(suspects, addr, FTRACE_MOD_MAX_SUSPECT=
-S),
-> +			   GFP_KERNEL);
-> +	if (!suspects)
-> +		return NULL;
-> +
-> +	suspects->nr =3D 0;
-> +	for (i =3D 0; i < mod->num_ftrace_callsites; i++) {
-> +		unsigned long ip =3D mod->ftrace_callsites[i];
-> +		u32 hint =3D get_unaligned((const u32 *)data + i);
-> +		const Elf_Sym *sym;
-> +		const char *name;
-> +
-> +		if (!ip)
-> +			continue;
-> +		if (!hint) {
-> +			if (suspects->nr =3D=3D FTRACE_MOD_MAX_SUSPECTS)
-> +				return NULL;
-> +			suspects->addr[suspects->nr++] =3D ip;
-> +			continue;
-> +		}
-
-[Severity: Low]
-Does ftrace_mod_check_hints() pay for a redundant kvmalloc_array() and full
-symtab scan whenever hint validation falls back?
-
-On modules stripped with --strip-unneeded, local STT_FUNC symbols are
-removed while .ftrace_sites remains intact and passes the size check.
-ftrace_mod_check_hints() then allocates funcs, walks all of ks->symtab,
-and returns NULL on the first mismatch (or on the 33rd zero hint), after
-which ftrace_module_enable() runs ftrace_mod_syms_alloc() and repeats both
-the kvmalloc() and the full symbol scan.
-
-[ ... ]
-
-> +static bool ftrace_mod_needs_lookup(const struct ftrace_mod_syms *suspec=
-ts, unsigned long ip)
-> +{
-> +	if (!suspects)
-> +		return true;
-> +
-> +	return suspects->nr && bsearch(&ip, suspects->addr, suspects->nr,
-> +				       sizeof(ip), ftrace_cmp_ips);
-> +}
-> +
-> +void ftrace_module_enable(struct module *mod, const struct ftrace_mod_sy=
-ms *suspects)
->  {
->  	struct ftrace_mod_syms *syms __free(kvfree) =3D
-> -		ftrace_disabled ? NULL : ftrace_mod_syms_alloc(mod);
-> +		ftrace_disabled || suspects ? NULL : ftrace_mod_syms_alloc(mod);
->  	struct dyn_ftrace *rec;
->  	struct ftrace_page *pg;
-> =20
-> @@ -8204,7 +8289,8 @@ void ftrace_module_enable(struct module *mod)
->  		cond_resched();
-> =20
->  		/* Weak functions should still be ignored */
-> -		if (!ftrace_mod_rec_is_valid(mod, syms, rec)) {
-> +		if (ftrace_mod_needs_lookup(suspects, rec->ip) &&
-> +		    !ftrace_mod_rec_is_valid(mod, syms, rec)) {
-
-[Severity: Medium]
-Can setting syms to NULL when suspects is non-NULL regress ftrace_lock and
-text_mutex hold times by running linear kallsyms scans under lock?
-
-When a module has 1 to 32 zero-hint entries, ftrace_mod_rec_is_valid() sees
-syms =3D=3D NULL and falls back to test_for_valid_rec() -> kallsyms_lookup(=
-) ->
-find_kallsyms_symbol(), which linearly scans ks->symtab while ftrace_lock
-(and text_mutex when ftrace_start_up is non-zero) is held.  On a large
-module like amdgpu (55,332 symbols), 32 suspects scan 1.77 million entries
-(~17 ms) under those global locks, over 10x longer than the 1.585 ms lock
-hold time from commit 976c208caaf2 ("ftrace: Speed up module enable by
-binary searching module symbols"), stalling concurrent module loads,
-tracing, and text patching.
-
-In addition, ftrace_mod_needs_lookup() invokes out-of-line bsearch() with
-an indirect comparator for every module record under lock, even though both
-pg->records[] and suspects->addr[] are already sorted and can be merged in
-O(1) amortized time.  Pre-validating suspects against mod->kallsyms before
-taking ftrace_lock would keep linear symbol scans out of the critical
-section.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-ftrace-mod=
--weak-rfc2-v2-0-07fc86074f69@gmail.com?part=3D2
+Thanks,
+Peder
