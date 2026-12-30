@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549284;
-	b=nxjJ/iRYXemyTfIIxxDk8EyEEcjSkyJZXh8jDJuTevo47zMIakuyrA3a/3YePiLWnVTZ
-	 5Ys7jS1qSiAvTaUpQjARgGfH64zuu/g7bmiO4NR9mhIax+n2utAmm8fT2KPlmyIV8ujlZ
-	 gRUWEkGx0uAJoQ4Js0ZTSzY3bgwfB5rUh6SktV7VVZuvp4DeBY2cDm3NOJ2Ygz+hoeQD3
-	 VLnzAYzAAP6lVLX4eKD/s61Wk5YihVgrebf1eRW8bShP1YCemeHWNEW0iJlLx1wms+z+u
-	 G7zYnGHEuNXy2+MY4g2mTnI/GCZHkST1NNNtkiLvdAz2Ui2NhrlK5Dx8GO7OfvXfxzw==
+	t=1798591781;
+	b=27RhjyQaKwi2VTJg4KPJB0CsibGszsR5SrwllZPlVTv45rNVRVIkK9hcCfUrZDrDzXbL
+	 synfrXzD83wOi9JqOfu62hx4T/r4/Z52il19z2llbuT+Dq3HuA/gqtcdRpFnkqoBoUsg7
+	 G/9pIjkNpxauX9MpSn6eFcpX4u45Ih4kSbzs4ksoDL1w47JHlx2nFPCE54zvjtN5EcHFt
+	 qd5EfHo4qSs9Wu5BCrDqzJ+ADwKhjZtxl45LtLry9gYOqBxBTw2lSRoefKL/S65gqKbbZ
+	 5ezVR6MRuKtH/au0tTv3BnjTyfudAqvZVBRhaQvYdz3Qtr4F4dgY7Hkm52WiiVDYnRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j3Sbs58u4UbtPzcCuIP65mPBFGHD435mj4a0qo5N+qk=;
-	b=XeW27NoHxbycZXUwtzIDG+4dYAPt9YY0CbyOYQbCibk8aNpRsZHOs/hAJ6bvjuoWKevr
-	 JYmcwe9ig5vFxStc/n47OtHxkU6iRsmGuaPoFgRn9hxOP6e3d1D+IWobjUMC2igXFxoyx
-	 qEymWRa25pFnqkwE5GNMA6AfjUHZUyN0//FRQJ2FgoqGVCN0oVuyFn6P12I+CJ/PMjNB4
-	 M4N6RC3s2hbMq/VXpPiI4zFYrsdMh0rnJruE5rrBfNLP1MNSwKnDJ/ojFzxRVnluCEKzV
-	 oRU5ld4RStJZWClGZUKh6m+H+Z77oZgI2fNE7k6/I0ycN8fhwt5Z+w9UgsSd2YTtYSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591781;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sgOM4sjrn5Wz83XrnC01j9spdCLsPu2A5peAMopST8w=;
+	b=Pu2jkZxfUkykn7MdCYVmtZLhkeEpVMTv/uoDFzs0tRFQfm+GzaUvnPXWldiKVAvhRNdb
+	 QIABdWXuu0EBSZfdGZimUuAKOph5Ws6P1et+QkAmgbJ6S/iTMKkSfF5ygpahCJrM7QD5n
+	 p8liczdBQExUJkFFQEkpIEdZoToqItMzGh7Xcn7uZxQD29Q9h/umTydgZKeizsiPQ8eLu
+	 TUJGFT5T0FrToonSTuhXX4VUCLwLmfpRagzMhgAtWUtpd0YlFv6OKtNP15oFuQTjimnT3
+	 PZLr0RgzEDCW7bJBKd++mr9Q6I3n11A55Q4NGyZVwbFyNAQPpANFTBe5xzOIiNtYeMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ge333GPO;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UcXdMOJw;
+	arc=none smtp.remote-ip=95.215.58.108
+Received: from out-108.mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BE4606A31F
-	for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 13:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BE4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC66606A31F
+	for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 00:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC66606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ge333GPO
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso44467065e9.3
-        for <linux-modules@vger.kernel.org>; Tue, 29 Dec 2026 05:01:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798549282; x=1799154082; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j3Sbs58u4UbtPzcCuIP65mPBFGHD435mj4a0qo5N+qk=;
-        b=ge333GPOvQnaHZOrI6f4gNK3g0kt3K6IavM4mQqpFbsZPx2BMBf/kLs99YztQwBW0b
-         whJr47WQl1vGWL2YC3gNhOZN2e57a/QeJ2r8AaLIkTgE5tHMZA6A6cMJyNocGvcfRO0w
-         2NiNH3hiP4YV2FCk6zo/Bq3GEhL4zCeUuZcdUuaRNxt8nVY18NToNfqjgGLU7zQ8NbUr
-         d8yw+bblM4BPJSKc10dPCIroiiDoOeyNNEiLD4QE8b+qelAboo1yx2wNfxuUFsm2N4lS
-         i2QQbDM9E5TzQU6FMn2fdzJFtD3sMvXGIeyWz4xmOExdz3g2Nw1xeONR4XbUh6upFAo7
-         gjYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798549282; x=1799154082;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j3Sbs58u4UbtPzcCuIP65mPBFGHD435mj4a0qo5N+qk=;
-        b=NgWtQvCVw+AGsIYFvU3emxuMatm5wmc+ayL3O+dwjukbwGp1wAFNPI5jIP+oKMYs00
-         ESjM9GzgeLAkD3VSRnE2M4KMr8FnSWtWAodx5nOo4BqwCxr+IKZJw538+FmUo2Kf760y
-         uLdPOGDbNGqv4fUqPyT82f799oXXGS3Ep+Sqrq3iReR6n3BnzkjrWqMqpsJ+amuQ5ECi
-         2pAOXcwo1MMnlwVb1VeJxokyOLQAx9RWO1x6Cl9eKMU/FHMh3iJL58bXkrqs7R+A9hvm
-         WGO/MvpJZtmTJYNuUSOtiuIX+cWdjwWUMvdjfdkavtnxUi0A0glyM/sFWwy0lryGJa0q
-         nWwg==
-X-Forwarded-Encrypted: i=1; AL+hErH5CSUJ12i2mzIsJZOK/ydirsf41byif/CfeRbZ29bSlI0qYbd+dMc4E2anFSTAZkMOUtjEwB8Ugt/elvgU@vger.kernel.org
-X-Gm-Message-State: AB4q+uGl6k0q8YQ4k4AxPXjInK8QdVXYvqECv0JHtCwJ45LMzQV+/GsP
-	GyFUzbVcfPEvbvPyoauGxyZLTXFOnhv1m2e04yFc6x2BuirRV/Sbei3ti/cNQHrc33I=
-X-Gm-Gg: AZFdTZdbKaITV1maBaF18/N6Bxm8sHvC9jAaD71gV0McCekfK3M1B+nvQePgAyY9oe2
-	83hYP+kdUbSFD/LAEq/zEflwJLMrUs3ob90c29SF9Kif9IshEshfKdD1ET5xl9hISIw7X0LOqVw
-	qyicBn2J5u2HuYXASBXX+iAKY9sCAXbZRSpqFgHyDSUuOKeVabSBLVoCirB1H81VXVV34hKzE2Z
-	5BHZRORiQuh7x6ZOSUnjyNnc8ZOt//IKNdQlY0ZRyJ1GrY8OJxAMjm1/yYbW70CTpU0r5RJgVgu
-	l+lj1kcy7eYYmYUX0Dr9IqCyQWUn/LmRgdfxSrNTZBVfCyu4y5TunXNdADGZ1cSk4imdnyPL31b
-	kOExRo9aQB8v0a8q4JARcMWF/l1sEhuSzTtquVzCN4DdK5UmYt0W9uJBgYHlBjQdxmTV+YQRJ0C
-	R1S0VHoHYk2OjxjkTGnqW8k4Dwo+f+6wQ4VV/vI7Qa38HbEog7T/c3duvxv5TqdTRk99SkoRB+g
-	tN+h+WqZ6Qagh+YVmxsgIRfQXPNeD988gVNCBi2gkA5IVnzq7GXArZRock4y2Z0JXZcCNg9wtqM
-	sBaaHikfAm5XT+OyTNDL1aH1ivAlNrP1P7h9wVkfDa9JFlYlttljNoMR2Tq1Ekg6JQIPGylLN2l
-	R5n2wqoCa5io=
-X-Received: by 2002:a05:600d:82c4:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bdcf8d7c60mr358907765e9.25.1798549281671;
-        Tue, 29 Dec 2026 05:01:21 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm730389115e9.15.2026.12.29.05.01.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 05:01:21 -0800 (PST)
-Message-ID: <ad2a705b-ffc1-4706-86fa-8e1f3b99411c@suse.com>
-Date: Tue, 29 Dec 2026 14:01:20 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UcXdMOJw
+X-Envelope-To: linux-modules@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aCRkH4NMCGn7CuGQ0B/v2Ng1MOH0Rqbl0LHeMJX4o4o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798591778; v=1; x=1799196578;
+ b=UcXdMOJwE3PuJ58tJJUEfVEPKes49LW7ce++IfhnG8x43CgYjiPHhWp/cUW4uRbJ/Vk9VNMU
+ QuWNJwX2Wlv8zUrOcURqPl2GYAY4FZSZ8C83fHR6Mj6iLerRR5PGqrS5seMqXt/ugXkKhvS9rml
+ Scdp67rQoh8bYlsqsR3kXTXc=
+X-Envelope-To: linux-modules@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id beb15adc066e534a;
+	Wed, 30 Dec 2026 00:49:38 +0000
+X-Mizu-Trace-ID: beb15adc066e534a
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 00:49:39 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: petr.pavlu@suse.com
+CC: akpm@linux-foundation.org, atomlin@atomlin.com, da.gomez@kernel.org,
+ linux-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mcgrof@kernel.org, samitolvanen@google.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_params=3A_Fix_a_module=5Fkobject_leak?=
+ =?US-ASCII?Q?_when_lookup=5For=5Fcreate=5Fmodule=5Fkobject=28=29_fails?=
+In-Reply-To: <20261229123803.622158-1-petr.pavlu@suse.com>
+Message-ID: <470CFFFC-5CA7-422E-BA39-23CA12EC8017@linux.dev>
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -92,92 +65,59 @@ List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] params: Fix a module_kobject leak when
- lookup_or_create_module_kobject() fails
-To: sashiko-reviews@lists.linux.dev, linux-modules@vger.kernel.org
-References: <20261229123803.622158-1-petr.pavlu@suse.com>
- <sashiko-outbox-291534@kernel.org>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <sashiko-outbox-291534@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 12/29/26 1:48 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] params: slab UAF in module_add_driver() via kfree() in
->   module_kobj_release()
-> --
-> 
-> commit 376f1cda60f6ddee637f0bc342e86123366dbb38
-> Author: Petr Pavlu <petr.pavlu@suse.com>
-> 
-> params: Fix a module_kobject leak when lookup_or_create_module_kobject() fails
-> 
-> This commit updates module_kobj_release() to free standalone module_kobject
-> instances belonging to built-in modules when mk->kobj_completion is NULL.
-> 
->> diff --git a/kernel/params.c b/kernel/params.c
->> index 8b25133fed242..49d8252782528 100644
->> --- a/kernel/params.c
->> +++ b/kernel/params.c
->> @@ -932,8 +932,15 @@ static void module_kobj_release(struct kobject *kobj)
->>  {
->>  	struct module_kobject *mk = to_module_kobject(kobj);
->>  
->> +	/*
->> +	 * Loadable modules embed the module_kobject in struct module, so signal
->> +	 * mod_kobject_put() that the module can now be freed. Built-in modules
->> +	 * allocate it separately, so free it directly.
->> +	 */
->>  	if (mk->kobj_completion)
->>  		complete(mk->kobj_completion);
->> +	else
->> +		kfree(mk);
->>  }
-> 
-> [Severity: Medium]
-> Can freeing mk here cause a slab use-after-free in module_add_driver()?
-> 
-> lookup_or_create_module_kobject() does not serialize lookup and creation, and
-> kobject_init_and_add() adds mk->kobj to module_kset before initialization
-> finishes.  module_add_driver() stores mk in drv->p->mkobj and drops its
-> kobject reference before using mk:
-> 
-> CPU0                                    CPU1
-> lookup_or_create_module_kobject()
->   kobject_init_and_add(&mk->kobj, ...)
->     kobj_kset_join(&mk->kobj)  [kref=1]
->                                         module_add_driver()
->                                           lookup_or_create_module_kobject()
->                                             kset_find_obj()    [kref=2]
->   sysfs_create_file() fails
->   kobject_put(&mk->kobj)       [kref=1]
->                                           drv->p->mkobj = mk
->                                           kobject_put(&mk->kobj) [kref=0]
->                                             module_kobj_release()
->                                               kfree(mk)
->                                           sysfs_create_link(..., &mk->kobj)
->                                             <-- use-after-free
-> 
-> Once mk is freed, sysfs_create_link() -> sysfs_do_create_link_sd() reads
-> target_kobj->sd from freed slab memory.  If the link succeeds before release
-> runs, module_create_drivers_dir() can also write mk->drivers_dir and leave a
-> dangling drv->p->mkobj for module_remove_driver().
-> 
-> Separately, if kernel_add_sysfs_param() hits this race and allocates mk->mp
-> and mk->mp->grp.attrs before dropping the last reference, freeing mk here
-> leaks those allocations.
-> 
-> Serializing lookup and creation in lookup_or_create_module_kobject(), or
-> holding the kobject reference across module_add_driver() until
-> module_remove_driver(), would prevent mk from being freed while still in use.
+On 29 December 2026 12:37:18 GMT, Petr Pavlu <petr.pavlu@suse.com> wrote:
+>If lookup_or_create_module_kobject() fails to create a standalone
+>module_kobject for a built-in module, it calls kobject_put() to release
+>the
+>allocated object, which eventually invokes module_kobj_release(). However,
+>module_kobj_release() assumes that the object is embedded in a module
+>struct. It only signals the module loader waiting in mod_kobject_put()
+>that
+>the module can now be freed. For a standalone module_kobject, the function
+>does nothing and the object is leaked.
+>
+>Fix this by freeing the module_kobject in module_kobj_release() when it is
+>a standalone object belonging to a built-in module.
+>
+>Fixes: 74c5b597e9c2 ("modules: better error messages when modules fail to load due to a sysfs problem.")
 
-This was fixed separately in 375ab03e4cda ("params: serialize
-lookup_or_create_module_kobject()").
+Cheers, 
 
-https://git.kernel.org/torvalds/c/375ab03e4cda
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
--- Petr
+I really need to catch up on my reviewing nowadays 
+
+>Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+>---
+> kernel/params.c | 7 +++++++
+> 1 file changed, 7 insertions(+)
+>
+>diff --git a/kernel/params.c b/kernel/params.c
+>index 8b25133fed24..49d825278252 100644
+>--- a/kernel/params.c
+>+++ b/kernel/params.c
+>@@ -932,8 +932,15 @@ static void module_kobj_release(struct kobject *kobj)
+> {
+> 	struct module_kobject *mk = to_module_kobject(kobj);
+> 
+>+	/*
+>+	 * Loadable modules embed the module_kobject in struct module, so signal
+>+	 * mod_kobject_put() that the module can now be freed. Built-in modules
+>+	 * allocate it separately, so free it directly.
+>+	 */
+> 	if (mk->kobj_completion)
+> 		complete(mk->kobj_completion);
+>+	else
+>+		kfree(mk);
+> }
+> 
+> const struct kobj_type module_ktype = {
+>
+>base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+>
+
+--- Thanks!
