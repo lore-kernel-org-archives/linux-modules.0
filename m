@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646574;
-	b=TIkHc5Inrxofenl/d0L3BqaDRAcEskmztCrMuX3PK0EDs54L0T3QVX1dSUGGNrimFQvj
-	 oz6awUWgFKZWDus5tQlK9dHwcsm9tm3mhTfhszCv1tyUe5vJr+ciMtPG3GSOpuDciT/1V
-	 PLmGpFE2tFOLYKXLNR/UER63jqpvmkvxffgHXC6X2cxj4DgE6ca4C+L7oKj0P9Pxyd5ft
-	 zZfbLFqCV/w3C/u8JvQ9U6leH3O9jUPo7kUWUl2XaPT847uptJUh2n3OgCidTGL7sTMiy
-	 sr9Mp5GKeRGZhhLhk99KPOsj/5HtsB00W0X7tcWfpLj0se3N2JgMOi3GfrFoocskWHQ==
+	t=1798649954;
+	b=4/Oci9zUEKCu7gWuFEIx6ihYatNdW9gP9FiMkNNNjv66VssMO0RtZBLyrwtKkWuJ5BOc
+	 iM9jNFtdakkC7ygcY00GfZHuDLoKusjz+HzIM3SJrPv/SLkwCoVcn3Yl1i+unD928ytcE
+	 zw0+/4UlB3UedqBSCrHNI02+XfIqZUbENud4pOzI+Eq/bvDH99rdIcukkqxp+9ExzT+DM
+	 /iEB/luNYSRwvB02WrFJH6J8AhF6p/mckrPS2gB+95pn89TWq33WzNuRvfA2Wv98+Ad64
+	 fUwbWC56/pN/vSPnT7gc0eLKjawpKTOvi2B9AYiTV0Az6BXOMN0J8NWQkl1fO7CgL1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-	b=C93zBxLj8yHak+1274n+eLOOe9b40ZhUPUBKB/ovvlUWBHqpbJcWYIYHGWLT/67orlCk
-	 lXIPX7U/jZFNpFQftDaZs4BH9376cUdxoKaTyVFsZ4cubF7LGJGFIE4ls4TErsdHi1+Ll
-	 ZNkHeAGzYMIPqjwohtSSmuvXb+3Cp9MYGIA6q8zaU8V8f8OfaMHpXEB20LP7g/TQ0a6QX
-	 iExqPD5TW2HoazGz6xx0oGiPgFj/kTH1sSN79JqLwzFH9WE5vUg74enbou/BjbeRLNeyZ
-	 k9NQ8iBAyESNIZ2mqWJXWRC6e5d1rF/KMEukGkmTkgMLBe8+67qcrgbUyC4o6udXDLQ==
+	bh=xs3IMF03cQGQVGv4mXwgwb/14VCrgz8wqyWEKn36Vkw=;
+	b=k90I39/cBetTSraFSREQil3nGv9DLQQpm9BBIpGmLYMz0vFiEA3b8wnKm90zirPqUI/D
+	 Gqcp5EQHvw2K99sClzTxiLrl2XuXxW1sGY3HX8Tbt2xG4Zdyt3SCGVZLH0Bi3mPkOw+u5
+	 eeTY3QbO1Q1k7MEI0d5HQvUCmfFpjmh7/DLcCIg4rPeDP8WGMniR4pd5sGd8OUq8ivccf
+	 FR13FUcLWfaK4s0R969AO6mNl2aauMC1+QCkx8TDV1eW+LA5HGtplchSB2/0mlR3m0VZj
+	 iXl7Sfudg/TLcMNHHXy4gspwdq9VtsfThFkFSWRtCYFsiQz/uVjf6jSmeJXbqquJpTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=epozrajo;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IrsOutDu;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07322606A684
-	for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 16:02:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07322606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FA2606A684
+	for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 16:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FA2606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=epozrajo
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so47958215e9.1
-        for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 08:02:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IrsOutDu
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so4160555e9.0
+        for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 08:59:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798646572; x=1799251372; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1798649952; x=1799254752; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-        b=epozrajobjehHFqI7tzV/HNeK72c/qsU/G8ooyzGzBzH3B9jD+3wZTe/+3EHhNBUjD
-         QXlVn+lylwhAHuo2n5o+hfpxOe8kfW/VSeLCcCpCEb+gXkhDRSBl3o3zhjrpIFsSXu7N
-         reDFYtROhJ9PzEf84BwQ4Fy0FmdrCe6uRkPgqkAWkQ43wOScOkJgXvOBJZZTy9VZ2EGV
-         TjZdLcqToZlvQ5T2mP2iPDvCRGUz2QgZ7M5ofjd3LlAQYnoGTAWYszoHjAC9HW7fZqM0
-         epBiLTzUk73AUdYQVDOsSiNEC+Jo4xOsjW8oI2WC9vzRgdW5s4EyLVIeTubSfeE0uKwr
-         sEvg==
+        bh=xs3IMF03cQGQVGv4mXwgwb/14VCrgz8wqyWEKn36Vkw=;
+        b=IrsOutDuKkdg9S/Twpfqm7RSupsXq5oxhPat6tZ2gn+Jhq72lzKbU3urvgrRwMWJqF
+         xXJ5t8TSecff10IvebI0cdFWrGwUvmAM+C6XJB/ycW1dni0gJYvrOAR63NMwZXi4Gz+2
+         my7GTUlluWWwa7MKwTpstAFiNyFcoNQUSgnmS1/VmtnJRIvnvD6poGNhJcZQsZ8k+Xa4
+         0qZCN2goyXBVQW6MjWO3gKVgbn1Dc45aGkAt0OWqp2Dm3HNrKyPqdWYtv/YAw6Fft0yW
+         kkUdHqOXPRpQO9ssrUjlqR026ZNzlCaft2qkjn9EQ3h/Gz1vFRSP8HrNpZ7c3UVpy2xx
+         6VkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646572; x=1799251372;
+        d=1e100.net; s=20260707; t=1798649952; x=1799254752;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-        b=21/h5/xhNaCZL3DKPONx5SjHqlfS6s17hes/TDpLd0I73u197PG2DGTgBOwPnOCACx
-         Cr4AmSrEaQxH6JFrDVnXXadCTAbDroaAj26+1s0tPKoYJ+Ap6uycX5/htSxAFqIgpsuz
-         LzHILRJBgdTNX4etn2dvwhYgy2u3iRQ6K9ONgtmzRYK083uPCJWgVD2G0OvV7l3DlvSb
-         AY7LQIs8hYxU+jr0sdmzFzqZQW+xdbmNcTlo5xQcz5czgzV7h7K1Zr8EZNO7NgnJnaUM
-         qS6qtzJy68SRJaSU6yx59E2OV9WIMLxO3iP0Ux7ysHwqDR7F5wI2cPjJQLRsfpkQahwz
-         So9w==
-X-Forwarded-Encrypted: i=1; AL+hErGFw9Nq6mOwlvR+EWfxsqWTSLVE7dZkFrFubQ16RF+p1CP85bs+gj0duCSxxgx2Pr2647LqlgMGDKeHEJNS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJR+VgxMyinqc6odQhLWBzgU3bKZtvVGj49VlQR6sHJ/RPPQuS
-	KtnMHCJD5Z24yB8wmcHOyAuUuwGqK2BsLQO6nJMfH4ddfo20aD80zSRuf4EeKHa47Jw=
-X-Gm-Gg: AZFdTZdhgkIxnpbgPaiX0GrkiIuex+EmFbXuI3LX1uzN2KUv4Uelzo0ACLvN1qFhNSc
-	MCW+eReAsXezRkwpntVHP9wEJnlrP21iblE7bcOCqgOEoGTC1ro5Z9Jr16IN69G6YfM1gYO6GlU
-	nt+kjBXQdpuaY20HhhaZPEjXGUyM6knru7BC0Aq0hiWQh4a/nsUtdtgoleUxiqTvQXpoKzR1qhr
-	S0ylWyS0ZaJq/YX7Q9KZFzFC0WDCL1jYIxmFS5ayN8W6MtEubDQAtYLp4xYuyZxmrKop0z1ifun
-	qznqyNLB1YzV7vHLFsvJdsy70gKlN9QgtImofDxUBsNFL3okLFpGl3QjVEEakhS37mbg2hypJ1d
-	ZZLAs3Bmu644SkmKVUH0x0Y7ZnL0KaPlsLJVHSwdnQOo2c++wDp+/XjB0bVRAiS6bpCUH4+Ok16
-	SoTrZmT1tLMfDLgsUJcEQrLXovlC68uLLCxNuUpKDN+L7farEZeY9cf0Lhpl+4CHjeWM207fgjh
-	rUKau/Y60YcvF3abWTevgESnl4xoupUtp1U0CMBiumEQQSOrbonFDgGteZNdNYt44lXS4UhWnbR
-	0PWGtADV59E0Z03wdi57+geUNbPlVgCPSJQ6NqMIuZydGncftG1BuG0v7dbPDgoKygoFpmelwl5
-	udv14N952v8E=
-X-Received: by 2002:a05:600c:4e4b:b0:4bd:d4b0:93f2 with SMTP id 5b1f17b1804b1-4bdd4b0941bmr399316475e9.16.1798646572249;
-        Wed, 30 Dec 2026 08:02:52 -0800 (PST)
+        bh=xs3IMF03cQGQVGv4mXwgwb/14VCrgz8wqyWEKn36Vkw=;
+        b=I2JIcJFzcGjlA1GtbmbxDIG4fQULvKikSKYBubPYYFTwJXIPY26f1N1g+yCzhiLE4c
+         THkGyZb1U72nWKcN/zWcUOD/F4QDoMsd5Xp4TV7lCCmtKP80J3qD0U2ucdByJzryIYZL
+         /tEUeYjkYJKbuo3PdSW2cO74MsuoEIWhNCeY/0kuGbn3sHmD2TKpCxqVzK7sDIZ8Zlrc
+         rFfqcpG0lz4wJpLlea7T9/+Kv5jldGAo/0OLQFr85c9h1sgLQSDuxy4SxClH/LiulzNh
+         K4d2m1dsKzz6K5+B7i6HdsevzpAUFAJs98wmhCuYoeoMlV1X+lFh+LEiL6azTsatm9uw
+         GE/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEXVPhpJ7gjx4adFWb6Du5RgCsaCTjzM4eTjUDsCqC8zii56L2EA9qDoc1ymxG31pIK7JIaoKU9Qrz69CEh@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpp/sbKpyw2buln+BeJ9542Qycrk16vyr1ct8LT0w+MR0xwyTX
+	BOznFQ2iz2OYPFjv2aZWsDrBIg8LXTxahZJFLIqQhE1E3yIFQKLGpI09wX1op4dSN50=
+X-Gm-Gg: AZFdTZd0LslfVvyCMgN/ByIjHJyGrKQtagwkVg1OshBzyW4RzcZC7VD1Fzw+MzfRoKq
+	v+eyFLRP5exem1UmMOnsOVtKXKK/WgIYh6QTK14F0dDwsSwSO6/LCUedEDiC1zPeyEOesowhee1
+	GL12GzNQgbYwm5CYg6rxW2aalKI9xCzzsPTAiA4fW11ZFy8zoGvSe00mmVpVrMcE3vmDWubcZ+x
+	d7Wd96alSP37+8Nk1HCzRPubuxXvEfJXrF3JibUPh9Y3p64PBNu2i3EtdbeUMI45BK1oODBzdhF
+	adD5VCvnMLbjQej9B6X5pjG18l0/PYAZgBGBpqggeNFWlB4YOdMtpWOMKzwrtjKjadDiPV8tX5i
+	xPMJL+3pDAhffwiU1hNWz3lUSBDOtQq4QkWHU2B1Cv8jqfutX3P+tA4K6HMzbfcOJ+G91XhnpHO
+	ycDifQrLR/W0/AnUXG/M657YZzpYXJSYp/Nl1GJKAFFtA1o0V5R8bVuXhexBqrxW/nGo7C22FgZ
+	usUsGHM44/hHi65TAwZYhKwd3wmYx5COmVCY5axc+L1jUAAuvvpbRB4adxZnbM50jRDoqZCkRLv
+	Q0kUvpJfS6+Yya3AT2kFHV6XcW3E7/Z7YlVlpp+CSe5INAyIt70CWdXoy70icZmXZxdof5kOfz3
+	9eufKk214uaA=
+X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr420707735e9.6.1798649952229;
+        Wed, 30 Dec 2026 08:59:12 -0800 (PST)
 Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm827783425e9.15.2026.12.30.08.02.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm663805105e9.2.2026.12.30.08.59.11
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 08:02:50 -0800 (PST)
-Message-ID: <40dc1f37-a04d-4a73-9405-31f80aec1c68@suse.com>
-Date: Wed, 30 Dec 2026 17:02:50 +0100
+        Wed, 30 Dec 2026 08:59:11 -0800 (PST)
+Message-ID: <e05e55f8-b5a5-45c6-9aaf-55fbed95d619@suse.com>
+Date: Wed, 30 Dec 2026 17:59:11 +0100
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -94,55 +94,65 @@ List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] module: load codetags before parsing parameters
-To: desmitry@gmail.com
-Cc: Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
+Subject: Re: [PATCH v3 5/6] dyndbg.lds.h: keep __dyndbg sections explicitly in
+ module linker script
+To: jim.cromie@gmail.com
+Cc: Arnd Bergmann <arnd@arndb.de>, Jason Baron <jbaron@akamai.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
  Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Suren Baghdasaryan <surenb@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kent Overstreet <kent.overstreet@linux.dev>, Hao Ge <hao.ge@linux.dev>,
- linux-mm@kvack.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+ Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-modules@vger.kernel.org,
+ Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>
+References: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
+ <20261226-vmlinux-lds-v3-5-245fba1c80de@gmail.com>
 Content-Language: en-US
 From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+In-Reply-To: <20261226-vmlinux-lds-v3-5-245fba1c80de@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/27/26 6:59 AM, Dmitry Bakhmatov via B4 Relay wrote:
-> From: Dmitry Bakhmatov <desmitry@gmail.com>
+On 12/26/26 7:35 PM, Jim Cromie via B4 Relay wrote:
+> From: Jim Cromie <jim.cromie@gmail.com>
 > 
-> The callback of a module parameter may allocate memory. With memory
-> allocation profiling enabled, the allocation is accounted to a tag of the
-> module, but load_module() calls parse_args() before codetag_load_module()
-> allocates the per-CPU counters of the tags. The kernel then writes through
-> a NULL per-CPU pointer:
+> Isolate dynamic-debug's linker script sections into
+> include/asm-generic/dyndbg.lds.h with 2 macros:
 > 
->   BUG: unable to handle page fault for address: ffff88809db24008
->   RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
->   Call Trace:
->    __kmalloc_noprof+0x17c/0x190
->    quirks_param_set+0xd7/0x340 [nvme]
->    parse_args+0x12c/0x260
->    load_module+0x168a/0x1890
+> - DYNDBG_SECTIONS(): move the 2 BOUNDED_SECTION_BY(__dyndbg*) calls
+>   out of vmlinux.lds.h DATA_DATA into dyndbg.lds.h, preserving their
+>   __dyndbg_classes then __dyndbg order.  vmlinux.lds.h now includes
+>   dyndbg.lds.h and calls DYNDBG_SECTIONS().  DYNDBG_SECTIONS() stays
+>   unguarded here to match existing vmlinux.lds.h behavior.
 > 
-> This one is nvme.quirks= with nvme built as a module. When it happens in
-> the initramfs, the machine doesn't find its root disk.
+> - MOD_DYNDBG_SECTIONS(): keeps the 2 sections by name with KEEP(),
+>   aligns them to 8 bytes, and sets the output section base address to
+>   0 for relocatable module linking.
 > 
-> Load the codetags right before parse_args(). Unload them when one of the
-> steps that follow fails; that wasn't needed as long as
-> codetag_load_module() came last.
+> dyndbg.lds.h includes bounded_sections.lds.h for BOUNDED_SECTION_BY().
 > 
-> Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-6
-> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+> scripts/module.lds.S now includes dyndbg.lds.h and calls
+> MOD_DYNDBG_SECTIONS() right before MOD_SEPARATE_CODETAG_SECTIONS()
+> (consistent with their placements in vmlinux.lds.h).
+> 
+> This isolates vmlinux.lds.h from further __dyndbg section additions.
+> 
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 
-Looks ok to me from the module loader's perspective.
+The subject line should be adjusted, as the patch is now primarily about
+isolating the dyndbg declarations into include/asm-generic/dyndbg.lds.h.
 
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+Looking at this again, there should currently be no need to explicitly
+keep any sections in modules, since they are not linked with
+--gc-sections. Strictly speaking, defining the dyndbg module sections in
+MOD_DYNDBG_SECTIONS() is unnecessary, as the default linker behavior
+should be sufficient.
+
+Nonetheless, if you prefer to define these sections explicitly in
+include/asm-generic/dyndbg.lds.h, I see no harm in adding
+MOD_DYNDBG_SECTIONS().
+
+Acked-by: Petr Pavlu <petr.pavlu@suse.com>
 
 -- 
-Thanks,
+Cheers,
 Petr
