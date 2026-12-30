@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637694;
-	b=iw1jcCDByC0BbX7XNv7THlN3xZCq1j14jWcuN6XbVQPUOJVZ9MdN1WIMyBcvytwgIR/Z
-	 TO6sJfuMcMCq2faaSR+UaI+7++SDSGgYNR0OdOzDWy3OjpNTCbRImmwpDmbHaohFmSkA1
-	 zWsz5BO+JOIfuCIRB3Dk3jfT/BJSKl6dTeNpPok7df9QowNySasqMisHWKZV3AWh8x3s/
-	 +TP47KPZXmzzxhBslCbmUOQQc1qHf/8Nc0CJDPXLOUTkTmSspisRz/6qbBUPWeDUBu+e9
-	 /qPuFsaxuI7p5ymvxRHTn75a6e0JmB+J9mC38brLpO7qriuEpCXJBpJDLP5YFbg6iIA==
+	t=1798641708;
+	b=DEVj0qpkaW+gsLVN2iY78e7Vr7BoAsU7i/x1VoeSNj9wZi9hzXZISEiVnPkU5sY7SKdU
+	 wVyLXRLscG2u+8z5A16pL8ahrYlzbZFDicsD2VaTC6PRXNdhbEEkx/Mgt+KVa82Kcp/YL
+	 8hvoumhnfBS1hKJM/eahzTv/YGhj+zX1tDAQp+fNYNnAcN4+PbzlIvjiwuoeGbORZYjCa
+	 Aami+a7tc8x0ikMu2NwPxuMdgOJSc9CFbGAg8AgCTR/zBJwmi1EYcWRWuOBnmiBQ+N1//
+	 QjbVm0Z5iYIdFx1QgHfPNTkwR04vDpUZYNlDJEXi4MZMltSswJalP1j6SrietuHvWcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+l93GdtstlRMJftMckCvzbUYNsGKaBB1J8crj+sJ7WI=;
-	b=FjPIUIe8YjFbGTDaNT86b8oUXXlDNJtuqTJzHGtx5+a3dQugT9gX/37DjFTLa6q7XryJ
-	 GOTRhWNDuUzWcQgQAUv27f+mZsosvyKibgMIcX7NC4CD2IIn6axayTk5TtzMMgOIA6S+4
-	 kNsKMzuc/rN+VYPRoes1oMockav6fbFUOlXX1DQG79koNx04AqIe5jbttDbWHE8gMkAss
-	 kEbYE2Z6M4acsDcXKz9U15VPUEj96PZvgVg4qD+jAIDCBoJ/nt9wuUZUU0zI3NtwRC412
-	 VPk+VwsHJ96/LHcrl/KVR4ZAPrMSwyYDfCLVVZJ158AGTUaauwECdv+K22fxBobCU5A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject;
+	bh=rutA3X2ZYHOPvQGeVILed2H3dbDyAOylkIiCPR8tPig=;
+	b=VF3ZC2NQ1wnyEvlHhLl4OhqpnvbjAw4Adkjjn8mH+k/rMIVjd7ct91wZhhBqoOaNFC/q
+	 7t+6WhoGdEDkTxZrC4TiKqTBNfODuWttXtcgfEQJ/m2PFvCoWTNxRy1E8y7UjRfoQB34U
+	 oAtFcppBPlHMGz/aawz1SwYiM+mPz58rNfufo9MZ5S3ter6+0IdEdv2xl64NDu8PYIo0D
+	 PEwj5KgW30mtkE8f7xFTo5TyqAujz1oOd0IxL3QLdgUOag/3uB7KMf6V9sgExUbwORh4M
+	 YllL0oHVlvuqJDx8+cUSbLtb98/1/Q71xRtTT6O6xZ/1weMzGGs/I+33hyCjHFVJgRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ckTPtL12;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=RouAEfwO;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECA5606A335
-	for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 13:34:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AECA5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFC5606A683
+	for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 14:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFC5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ckTPtL12
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so65363475e9.0
-        for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 05:34:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=RouAEfwO
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ac3fbf066so992443eec.0
+        for <linux-modules@vger.kernel.org>; Wed, 30 Dec 2026 06:41:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798637692; x=1799242492; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+l93GdtstlRMJftMckCvzbUYNsGKaBB1J8crj+sJ7WI=;
-        b=ckTPtL12w3BhMA3J3iAAzNwI2SrGHPMHu8uI0RTNHMUpY3M/zjTAP34T1XhqCIvWib
-         czK3f4K/eW5xUn6DBRpOMjQZBqcSemmgohuN9TceX/a66pYU1BLeWME5X9tewWo9kekd
-         G8TxQOO97F2Ff8sVR0MX86cYVWQ7dMcbK4QTR4pZpcoBEJuT1Xm0q14W/dCvAqCt3ChW
-         ta/SpOD2bKCEYEahAISBalikNjFXB/vBfK1KFVWIwC3bebhJrn6KsU5gWXZB/57UkC5N
-         eVJtgsL/chcpydm69W68SfXW8tYsLi3VwM+2IaxERHpSsF0v8Dpkq8wsogakTIJz5DzT
-         4NSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637692; x=1799242492;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=asu.edu; s=google; t=1798641707; x=1799246507; darn=vger.kernel.org;
+        h=subject:cc:to:from:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+l93GdtstlRMJftMckCvzbUYNsGKaBB1J8crj+sJ7WI=;
-        b=qFAGEoIxtGhUGQBHsgQV/k1YDO2jajIC+Ef35pWID00AqTNYkH+eQ9JlYetSJNs/fD
-         8vbV1ETAcRcAM2v6xi+uHywnDRB6FvbY75t0pXb68hOvUW9VDuQyKzYtbG/fvYqke09v
-         K2phPRv1HFqhr5sgZXzd6jW7DUjnpTqY7g07JsdzlHrgNzw5/V5eDCJka72x13pyQq2V
-         XF6DkvhptJPsanfoTvIG2gTgvK9ciIa4yXa8wqkjTxUfesML1Rl9L2Vx62YXvFKjhfgF
-         1u297TQS1rmUOBZAhPWb4Zc85Gr91DmmeQOzmWyQBJln7PjIvUIAuhxMRbX/VZUgxkGJ
-         uQTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkLC9iy1TbNdcGmjyFi9zcfFmGEr9SmwGO3oEGYO1Feoid/3gP9+HnDRvswQgB+8qaG0CkL1xYWpM6Qhpx@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnGFjRIg221nJBK8fTVZbX4/gpisWhxNeF2Q4ksX/qqsWm7Mbm
-	Dyrx9PouTKW/z4otwzonjPgJdkC53eACTl7CjUT8Tv0wW8NZgLqdyv5orObH/S7gsAM5NCW0saR
-	A22Xz60U=
-X-Gm-Gg: AZFdTZdaziG6KEAIgTwOskkCIGuUKuijKkfrwfDa2VemrxZeid/XByXcwQY9rGtoxyA
-	dv7xMqe4LD42YU0RcPRXQ9QjzJlZyvpMr84nFpbUC8Tr65ts5CE3xMZwmWtCdUIwLNYMRR7Qmw6
-	KS8XC7Rx+bJo9RvLx8puJ6QANHig6beOIttZIRkA3BT2q/vPRpAGU5sH3QFz2TlMhYa8j99X2E2
-	7fTQQzMw/gvOvvBJJ0pVlRPbaBFqCeGiK7hC+7/6t+/2WhCjyjM8tl84IQjmfn1shFEjYeDPL1d
-	C520kAJFU36NpflhDAgin0rwfX75F5xzL4ihZ45vrfsQ7jhepOB6II2giTDbG7hVEypmWd3v+EX
-	NGfS6Jn5T2gQ6OW6pROBQT8LwLh53PdS17dKE9A3sqEwRaokSYw/xXbAODJELg9P8eSPgNBwZOs
-	fcy5MSEB249t4f3you8fbF9VIfXkFVSeQitx3v4j794fGzh0a5RLmXc8hMnApfy/8G0q0b2gn6c
-	Cj8EudHbpU1Q+hEPbOMfWmBffE+e65hCBqznhf7+TFx1PrILC5DFQLzzk14y7dsehI5kNTz1tcJ
-	xqaGJrhZLBXoSi8oxU3MVMonBHxpN1bjIkXlQSBnlS/hZRr/2BGeJu2eqc2dPH3cOZKePhCULQB
-	MI0jLGhfc7ks=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr428746905e9.21.1798637692083;
-        Wed, 30 Dec 2026 05:34:52 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm72054684f8f.59.2026.12.30.05.34.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 05:34:51 -0800 (PST)
-Message-ID: <c81baf77-186a-4e62-bde6-a5d8bcedf684@suse.com>
-Date: Wed, 30 Dec 2026 14:34:51 +0100
+        bh=rutA3X2ZYHOPvQGeVILed2H3dbDyAOylkIiCPR8tPig=;
+        b=RouAEfwOHUGiFq5VgPnlL70MLmfZxnS9P3heoG0f/zrdTRM/pCfpAOZEcRYDjZFjVW
+         YZ+Z+HKtV8/9IfA6oS7oeinQtZ+4BKLVopFRJ9929Bs7R+r2LZBXrOKd9PDtPh3GJZio
+         znv1A5nexKGNYTsK8Y4wfXOLR6eR4lrd5amtZitQZAZqLl+rh0NlO4m1LETEOqlZLhkT
+         FGPqb6RvLHhguHC8L/6zFrgCyZpSCXPRxdDzoO6kbSlOQZjKacIh5tDdLRO9pku1+alt
+         fqh1t3lhCHGUtWOWwvq4hR2zrfkym+Gz8G2eD76r9eB+RmNWvptKhcGlTXUzIxSt/YAx
+         +6+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798641707; x=1799246507;
+        h=subject:cc:to:from:date:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rutA3X2ZYHOPvQGeVILed2H3dbDyAOylkIiCPR8tPig=;
+        b=REYWAwzSe6SI82jzFcUxnJIyqLJbzkwQrysSicU/Ay+g2rpiuepXgzY88kUBLezRMa
+         xPlVCr6H0qGd2HBMpDNdxgr9noInLv90oHpu93fO2GVkU15EEbVWQvTD3RN1ZxCLYOce
+         6l5cgtQtdxfC7ZjzcZ/xq8WUYHqy6+/GN6wbcp97w5PHNTabzPpGWmAtMg8GKYlNnb9b
+         IgyC1plHj5fCPHLAb/3r3Ee4gnNq5OlG0ymbAh+buUiwO7nsQQjbOErfgf9F/nvontKg
+         T85y//GWDGB0zUKFA4VP+gErY0GIF18gJaFheCEsycxHIiSJeajBNPZStaF+5+UepI4Z
+         IPwg==
+X-Gm-Message-State: AB4q+uHuAf3FMFbpBAtNL3JkJe1/ydx6Jn2PhmEhYU4mUpVvsUaw0taD
+	NXKjlCU83iGtXFihZwDLGBRKDcw/M0RNiTcjyzm2GC/J7sx6sZF0y5TLFZmsQ8EcwA==
+X-Gm-Gg: AZFdTZc9PWxQRu3/5wBUgvqbPHH8P/EUptLOrj785SB2PMMhaanIeVtkKz1FkyixboX
+	e3GhjP6NaXcUZ4aMbdEkb43fVyinzZWEX8TkCscWIFjlkND8Ctg1omorpGQxIYpKqSoD9O30BaP
+	KmiJSSKU/VIZs3uzclreHPaVskvU2r5ayXPtbsaInpJoLBZY2BhfpkTHR2IF3knjJFFfSy05JgE
+	n9/oZie91HwTxBx62WHCR9HEXIClEZyyqYxRds2BzDksZlkp3l2ac/yqOV3LiQdFXYG58N6l4Pe
+	qiA5bzG1Kl3aHgZy2Egxs50xihRRX+w7jkb+qjTfg0klt5zFpbAnf4H0j5JIt+whzRXLpfgwghQ
+	zYARodMKb2tv4f8/glKiCpqG2gFc7htAnAKtplLDvfqcfMiTzwVi6wrFx8KXxfkAvIKEpLktsho
+	+LLAkUbLDyN04jW2eU1pVczJK1G+OA/J8ftfLadv8X3sWv4eIFNKCjrcvxxFvbrxNcF659bJ1DF
+	m5XaK+bZdQiOY8+hhE5aMZcv1DPHT8Q0WgAOfIf8KKJXKPVA88Y6XVUckgHScUR/dGsggxIVsN5
+	c5qwGbqXwENdBBknVsZEkMpeBHLu8q8=
+X-Received: by 2002:a05:693c:87c2:10b0:38d:33a3:754b with SMTP id 5a478bee46e88-38d33a383edmr22531689eec.2.1798641707198;
+        Wed, 30 Dec 2026 06:41:47 -0800 (PST)
+Received: from 19-modprobe-path-rewrite.eml ([2607:fb91:4185:7cd1:5f20:2b64:a0bc:3a59])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm127710431eec.24.2026.12.30.06.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:41:46 -0800 (PST)
+Message-ID: <6b35182a.4e338e4d.35c78d.1a08@mx.google.com>
+Date: Wed, 30 Dec 2026 06:41:46 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Daniel Gomez" <da.gomez@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "Aaron Tomlin" <atomlin@atomlin.com>
+Cc: linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] module: helper invocation can observe a mixed modprobe_path
 X-Mailing-List: linux-modules@vger.kernel.org
 List-Id: <linux-modules.vger.kernel.org>
 List-Post: <mailto:linux-modules@vger.kernel.org>
@@ -93,59 +91,75 @@ List-Subscribe: <mailto:linux-modules+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-modules+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-modules+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] module: do not BUG on an address lookup that races with
- the end of init
-To: Sasha Levin <sashal@kernel.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Peter Zijlstra <peterz@infradead.org>, Rusty Russell
- <rusty@rustcorp.com.au>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261227010903.3143006-1-sashal@kernel.org>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261227010903.3143006-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/27/26 2:09 AM, Sasha Levin wrote:
-> diff --git a/kernel/module/main.c b/kernel/module/main.c
-> index 296a3c57adf60..b19a67f33a844 100644
-> --- a/kernel/module/main.c
-> +++ b/kernel/module/main.c
-> @@ -3963,8 +3963,14 @@ struct module *__module_address(unsigned long addr)
->  lookup:
->  	mod = mod_find(addr, &mod_tree);
->  	if (mod) {
-> -		BUG_ON(!within_module(addr, mod));
-> -		if (mod->state == MODULE_STATE_UNFORMED)
-> +		/*
-> +		 * do_init_module() takes the init ranges of a module out of
-> +		 * the tree and clears them right away. It does not wait for
-> +		 * a lookup that already found the module by one of them, and
-> +		 * for that one the address is in no module anymore.
-> +		 */
-> +		if (!within_module(addr, mod) ||
-> +		    mod->state == MODULE_STATE_UNFORMED)
->  			mod = NULL;
->  	}
->  	return mod;
+Hello,
 
-If the previous 'BUG_ON(!within_module())' can legitimately trigger,
-what is the reason for keeping the condition as an if-check? What if
-a concurrent do_init_module() clears mod->mem[MOD_INIT_*] right after
-this check?
+We have identified a race in the module helper path. A module request
+overlapping a change to kernel.modprobe can invoke the helper with a
+mixed pathname.
 
-If I understand correctly, a __module_address() caller can currently
-obtain a mod pointer for which the result of within_module(addr, mod)
-may change while the caller is still in the RCU read-side critical
-section. This might be acceptable, in which case the
-'if (!within_module())' check in __module_address() doesn't add much, or
-it isn't, in which case the synchronization to free the init data should
-be revisited.
+call_modprobe() stores the global modprobe_path array itself as
+argv[0] and as the helper path, without copying it or holding a
+lock. The kernel.modprobe handler, proc_dostring(), rewrites that
+same array in place, byte by byte, and the helper thread only
+copies the path later, when it execs. A rewrite overlapping that
+copy can therefore leave the copied path with bytes from both the
+old and the new settings.
 
--- 
-Thanks,
-Petr
+  T1: request_module()               T2: write kernel.modprobe
+    |                                    |
+    |-- call_modprobe()                  |
+    |   argv[0] = modprobe_path          |
+    |   path = modprobe_path             |
+    |   helper thread:                   |
+    |   copied_path[first] =             |
+    |     modprobe_path[first]           |
+    |                                    |
+    |                                    |-- proc_dostring():
+    |                                    |   modprobe_path[...] =
+    |                                    |     new bytes, in place
+    |                                    |
+    |-- helper thread:                   |
+    |   copied_path[rest] =              |
+    |     modprobe_path[rest]            |
+
+The copied path can mix old and new bytes.
+
+We reproduced the issue on v7.4 (87b69755cfd3) using x86_64 KVM guests.
+On v7.4, 66 helper invocations used a mixed pathname in 60 seconds when
+the two settings had the same length (55,558 helper triggers).
+
+We found the following data race on v7.4:
+
+[   18.931486][ T5049] BUG: KCSAN: data-race in __request_module / proc_dostring
+[   18.931494][ T5049] 
+[   18.931496][ T5049] write to 0xffffffff8ae28bf0 of 1 bytes by task 5045 on cpu 2:
+[   18.931501][ T5049]  proc_dostring+0x2db/0x440
+[   18.931507][ T5049]  proc_sys_call_handler+0x34f/0x580
+[   18.931514][ T5049]  proc_sys_write+0x2c/0x40
+[   18.931519][ T5049]  vfs_write+0x775/0x800
+[   18.931525][ T5049]  ksys_write+0xe9/0x1b0
+[   18.931531][ T5049]  __x64_sys_write+0x4a/0x60
+[   18.931537][ T5049]  x64_sys_call+0x1565/0x2660
+[   18.931543][ T5049]  do_syscall_64+0x171/0x590
+[   18.931550][ T5049]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   18.931555][ T5049] 
+[   18.931556][ T5049] read (reordered) to 0xffffffff8ae28bf0 of 1 bytes by task 5049 on cpu 3:
+[   18.931561][ T5049]  __request_module+0x9c/0x4d0
+[   18.931566][ T5049]  __sock_create+0x28e/0x7d0
+[   18.931574][ T5049]  __sys_socket+0xb9/0x190
+[   18.931580][ T5049]  __x64_sys_socket+0x49/0x60
+[   18.931587][ T5049]  x64_sys_call+0x254e/0x2660
+[   18.931593][ T5049]  do_syscall_64+0x171/0x590
+[   18.931599][ T5049]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   18.931604][ T5049]   |
+[   18.931604][ T5049]   +-> reordered to: __request_module+0xed/0x4d0
+[   18.931609][ T5049] 
+[   18.931610][ T5049] Reported by Kernel Concurrency Sanitizer on:
+[   18.931614][ T5049] CPU: 3 UID: 0 PID: 5049 Comm: modprobe-path-r Not tainted 7.4.0 #1 PREEMPT(full) 
+[   18.931621][ T5049] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+
+Could you please confirm this finding in the module helper?
+
+Thank you,
+Rahul Priolkar
